@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+graphify-out/
+.codex/
+.husky/
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+
+# Shared reference documents are maintained in the documentation repository.
+AGENTS.md
+GRAPHIFY_AGENT_SETUP.md

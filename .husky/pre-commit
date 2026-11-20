@@ -1,0 +1,10 @@
+echo "Running lint-staged checks..."
+npm run lint-staged || { echo "Staged checks failed. Fix the issues and try again."; exit 1; }
+
+echo "Checking code format..."
+npm run check-format || { echo "Formatting failed. Run 'npm run format' and commit again."; exit 1; }
+
+echo "Running lint checks..."
+npm run check-lint || { echo "Lint failed. Run 'npx eslint . --fix' and commit again."; exit 1; }
+
+echo "All checks passed."
