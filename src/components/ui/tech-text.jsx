@@ -114,6 +114,7 @@ const TechText = ({
     )?.matches;
     let width = 1;
     let height = 1;
+    let topInset = 0;
     let dpr = 1;
     let raf = 0;
     let last = performance.now();
@@ -220,6 +221,7 @@ const TechText = ({
         s.lineStyle,
         width,
         height,
+        topInset,
         dpr,
       ].join("|");
       if (key === layoutKey && word) return word;
@@ -233,13 +235,14 @@ const TechText = ({
       }
 
       const probe = scratchCtx;
+      const textHeight = height - topInset;
       setFont(probe, s, s.fontSize);
       let m = probe.measureText(s.text);
       const fit = Math.min(
         1,
         (width * 0.9) /
           Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
-        (height * 0.66) /
+        (textHeight * 0.66) /
           Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1),
       );
       const size = s.fontSize * fit;
@@ -255,7 +258,8 @@ const TechText = ({
             ? width - margin - inkWidth
             : (width - inkWidth) / 2;
       const x = start + m.actualBoundingBoxLeft;
-      const baseline = (height - inkHeight) / 2 + m.actualBoundingBoxAscent;
+      const baseline =
+        topInset + (textHeight - inkHeight) / 2 + m.actualBoundingBoxAscent;
       const xHeight = baseline - probe.measureText("x").actualBoundingBoxAscent;
       const capHeight =
         baseline - probe.measureText("H").actualBoundingBoxAscent;
@@ -766,6 +770,17 @@ const TechText = ({
         sizeDirty = false;
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
+        topInset = Math.min(
+          height / 2,
+          Math.max(
+            0,
+            Number.parseFloat(
+              getComputedStyle(container).getPropertyValue(
+                "--tech-text-top-inset",
+              ),
+            ) || 0,
+          ),
+        );
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         const pixelWidth = Math.round(width * dpr);
         const pixelHeight = Math.round(height * dpr);

@@ -11,6 +11,10 @@ import { HeroTechnologyCloud } from "@/components/hero/hero-technology-cloud";
 import { TactileButton } from "@/components/ui/shader-button";
 import { heroData } from "@/constants/hero-data";
 import { useHeroAnimation } from "@/hooks/use-hero-animation";
+import { cn } from "@/lib/utils";
+
+const heroActionClassName =
+  "h-11 gap-2 rounded-xl px-3.5 text-xs whitespace-nowrap sm:px-4 md:h-12 md:px-5 md:text-sm [&_svg]:size-3.5 md:[&_svg]:size-4";
 
 export function Hero() {
   const { sectionRef, effectsEnabled } = useHeroAnimation();
@@ -31,14 +35,15 @@ export function Hero() {
           <div className="hero__actions" data-hero-reveal>
             <TactileButton
               href={heroData.primary.href}
-              className="h-12 rounded-xl px-5 sm:h-14 sm:px-6"
+              className={heroActionClassName}
             >
-              {heroData.primary.label}{" "}
-              <ArrowUpRight size={17} aria-hidden="true" />
+              {heroData.primary.label} <ArrowUpRight aria-hidden="true" />
             </TactileButton>
-            <Link className="hero__secondary" href={heroData.secondary.href}>
-              {heroData.secondary.label}{" "}
-              <ArrowDownRight size={17} aria-hidden="true" />
+            <Link
+              className={cn("hero__secondary", heroActionClassName)}
+              href={heroData.secondary.href}
+            >
+              {heroData.secondary.label} <ArrowDownRight aria-hidden="true" />
             </Link>
           </div>
         </div>

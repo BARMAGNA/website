@@ -15,6 +15,12 @@ export const heroDisciplines = [
   "Motion & digital production",
 ] as const;
 
+export const heroDescriptions = [
+  "We design and build web and mobile apps, connect your systems, and automate repetitive work.",
+  "We turn early ideas into web and mobile products your customers and team can use every day.",
+  "We build APIs that keep your tools in sync and automate the handoffs between them.",
+] as const;
+
 export const technologyGroups: readonly {
   label: string;
   logos: readonly { name: string; icon: string }[];
@@ -84,11 +90,8 @@ export const technologyGroups: readonly {
 export const studioPages = [
   {
     slug: "about",
-    title: "Who we are",
-    summary:
-      "Barmagna is an independent team in Egypt working across software engineering and creative technology.",
-    intro:
-      "We work with teams that need to turn an idea into a working product, improve an existing system, or bring a digital experience to life.",
+    title: aboutData.label,
+    summary: aboutData.summary,
   },
   {
     slug: "projects",
@@ -152,3 +155,4 @@ export const studioServices = [
     description: "Interactive visuals, 3D, and motion for digital experiences.",
   },
 ] as const;
+import { aboutData } from "@/constants/about-data";

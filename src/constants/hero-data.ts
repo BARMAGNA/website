@@ -1,8 +1,6 @@
 export const heroData = {
   title: "We build software",
   accent: "that fits your work.",
-  description:
-    "From web and mobile apps to APIs and automation, we build the software behind the way your team works.",
   primary: { label: "Explore our work", href: "/projects" },
   secondary: { label: "Our services", href: "/services" },
 } as const;

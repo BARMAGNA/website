@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
+import { AboutSection } from "@/components/sections/about";
 import { studioPages, studioServices } from "@/constants/layout-data";
 
 export function generateStaticParams() {
@@ -27,16 +28,21 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
         tabIndex={-1}
         className="studio-container studio-page"
       >
-        <header>
-          <p className="hero__discipline">BARMAGNA</p>
-          <h1>{content.title}</h1>
-          <p>{content.intro}</p>
-          {"link" in content && (
-            <a href={content.link.href}>
-              {content.link.label} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
-        </header>
+        {content.slug === "about" ? (
+          <AboutSection standalone />
+        ) : (
+          <header>
+            <p className="hero__discipline">BARMAGNA</p>
+            <h1>{content.title}</h1>
+            <p>{content.intro}</p>
+            {"link" in content && (
+              <a href={content.link.href}>
+                {content.link.label}{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+          </header>
+        )}
         {page === "services" &&
           studioServices.map(({ id, label, description }) => (
             <section key={id} id={id} className="studio-section">
