@@ -1,46 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePageEntrance } from "@/components/layouts/page-entrance";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export function useNavbarAnimation() {
-  const phase = usePageEntrance();
   const headerRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuTimeline = useRef<gsap.core.Timeline | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useGSAP(
-    () => {
-      if (phase !== "scene") return;
-
-      const select = gsap.utils.selector(headerRef);
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .fromTo(
-          select("[data-nav-shell]"),
-          { y: -32, scale: 0.91, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.7 },
-          0.83,
-        )
-        .fromTo(
-          select("[data-nav-link]"),
-          { y: 8, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.42, stagger: 0.058 },
-          1.06,
-        );
-    },
-    { scope: headerRef, dependencies: [phase], revertOnUpdate: true },
-  );
 
   useEffect(() => {
     let frame = 0;
 
     function update() {
       frame = 0;
-      if (headerRef.current)
-        headerRef.current.dataset.scrolled = String(window.scrollY > 32);
+      const header = headerRef.current;
+      if (!header) return;
+
+      const wasCompact = header.dataset.scrolled === "true";
+      const compact = wasCompact ? window.scrollY > 18 : window.scrollY >= 64;
+      if (compact !== wasCompact) header.dataset.scrolled = String(compact);
     }
 
     function schedule() {

@@ -12,8 +12,8 @@ export default function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <AboutSection />
         <div className="studio-container studio-overview">
-          <AboutSection />
           {studioPages
             .filter(({ slug }) => slug !== "about")
             .map(({ slug, title, summary }) => (

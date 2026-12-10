@@ -26,7 +26,11 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="studio-container studio-page"
+        className={
+          content.slug === "about"
+            ? "studio-page"
+            : "studio-container studio-page"
+        }
       >
         {content.slug === "about" ? (
           <AboutSection standalone />

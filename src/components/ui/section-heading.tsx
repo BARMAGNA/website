@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment, type CSSProperties } from "react";
-import { useInViewport } from "@/hooks/use-in-viewport";
+import { Fragment, useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export function SectionHeading({
   id,
@@ -12,7 +12,31 @@ export function SectionHeading({
   lines: readonly string[];
   as?: "h1" | "h2";
 }) {
-  const { ref, inView } = useInViewport<HTMLHeadingElement>(true);
+  const ref = useRef<HTMLHeadingElement>(null);
+  useGSAP(
+    () => {
+      const heading = ref.current;
+      if (!heading) return;
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(heading.querySelectorAll("[data-heading-word]"), {
+          opacity: 0.16,
+          filter: "blur(7px)",
+          yPercent: 22,
+          stagger: 0.055,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 92%",
+            end: "top 62%",
+            scrub: 0.35,
+          },
+        });
+      });
+      return () => media.revert();
+    },
+    { scope: ref },
+  );
 
   return (
     <Heading
@@ -20,21 +44,13 @@ export function SectionHeading({
       id={id}
       className="section-heading"
       aria-label={lines.join(" ")}
-      data-in-view={inView}
     >
-      {lines.map((line, lineIndex) => (
-        <span
-          key={line}
-          className="section-heading__line"
-          aria-hidden="true"
-          style={{ "--heading-line": lineIndex } as CSSProperties}
-        >
+      {lines.map((line) => (
+        <span key={line} className="section-heading__line" aria-hidden="true">
           {line.split(" ").map((word, wordIndex) => (
             <Fragment key={wordIndex}>
               {wordIndex > 0 && " "}
-              <span style={{ "--heading-word": wordIndex } as CSSProperties}>
-                {word}
-              </span>
+              <span data-heading-word>{word}</span>
             </Fragment>
           ))}
         </span>

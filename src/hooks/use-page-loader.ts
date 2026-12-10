@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type EntrancePhase = "intro" | "scene" | "ready" | "static";
 
@@ -77,9 +77,9 @@ export function usePageLoader() {
     };
   }, []);
 
-  function finishScene() {
+  const finishScene = useCallback(() => {
     setPhase((current) => (current === "scene" ? "ready" : current));
-  }
+  }, []);
 
   return { phase, finishScene, videoRef, skipRef };
 }

@@ -22,6 +22,7 @@ export function Navbar() {
         <div data-nav-shell className="studio-container studio-nav__shell">
           <Link
             className="studio-nav__brand"
+            data-nav-reveal
             href="/"
             aria-label="Barmagna home"
           >
@@ -38,7 +39,7 @@ export function Navbar() {
               <Link
                 key={href}
                 href={href}
-                data-nav-link
+                data-nav-reveal
                 aria-current={activePath === href ? "page" : undefined}
               >
                 {label}
@@ -46,12 +47,17 @@ export function Navbar() {
             ))}
           </nav>
           <div className="studio-nav__actions">
-            <InductionButton href="/contact" className="studio-nav__contact">
+            <InductionButton
+              href="/contact"
+              className="studio-nav__contact"
+              data-nav-reveal
+            >
               Let’s talk <ArrowUpRight size={15} aria-hidden="true" />
             </InductionButton>
             <button
               type="button"
               className="studio-nav__menu-button"
+              data-nav-reveal
               onClick={openMenu}
               aria-label="Open navigation"
               aria-controls="mobile-navigation"
@@ -64,6 +70,7 @@ export function Navbar() {
       </header>
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         id="mobile-navigation"
         className="studio-menu"
         aria-labelledby="mobile-menu-title"

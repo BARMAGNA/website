@@ -51,15 +51,15 @@ The vision is an ambition, not a claim about achievements already made.
 
 The website must support both the team's development and its external professional presence.
 
-| Objective | What the website should achieve |
-| --- | --- |
-| Establish identity | Make it immediately clear what BARMAGNA is, who it represents, and why it exists. |
-| Demonstrate capability | Present real projects, experiments, technical decisions, and digital experiences as evidence of skills. |
-| Attract opportunities | Help potential clients understand relevant services and contact the team about a project. |
-| Represent the people | Show real team members, their roles, and how their contributions complement one another. |
-| Communicate ideas | Provide a place for internal products, early concepts, and work in progress to be shared honestly. |
-| Demonstrate quality | Make the website itself a credible example of frontend engineering, design systems, motion, accessibility, and responsive implementation. |
-| Support growth | Allow projects, services, team profiles, and content to evolve without requiring a complete website redesign. |
+| Objective              | What the website should achieve                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Establish identity     | Make it immediately clear what BARMAGNA is, who it represents, and why it exists.                                                         |
+| Demonstrate capability | Present real projects, experiments, technical decisions, and digital experiences as evidence of skills.                                   |
+| Attract opportunities  | Help potential clients understand relevant services and contact the team about a project.                                                 |
+| Represent the people   | Show real team members, their roles, and how their contributions complement one another.                                                  |
+| Communicate ideas      | Provide a place for internal products, early concepts, and work in progress to be shared honestly.                                        |
+| Demonstrate quality    | Make the website itself a credible example of frontend engineering, design systems, motion, accessibility, and responsive implementation. |
+| Support growth         | Allow projects, services, team profiles, and content to evolve without requiring a complete website redesign.                             |
 
 ### Desired visitor journey
 
@@ -69,13 +69,13 @@ Visitors should also be able to enter through any dedicated page and understand 
 
 ## 4. Intended audiences
 
-| Audience | Primary need |
-| --- | --- |
-| Founders and small businesses | Understand whether the team can help turn an idea into a digital product or improve an existing workflow. |
-| Organizations and product teams | Discover relevant development, integration, automation, or creative technology capabilities. |
-| Potential collaborators | Understand the team's interests, skills, approach, and current projects. |
-| Developers and creative professionals | Explore genuine technical work and the people contributing to it. |
-| Existing team members and contributors | Have a consistent place to represent their work and share the studio's direction. |
+| Audience                               | Primary need                                                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Founders and small businesses          | Understand whether the team can help turn an idea into a digital product or improve an existing workflow. |
+| Organizations and product teams        | Discover relevant development, integration, automation, or creative technology capabilities.              |
+| Potential collaborators                | Understand the team's interests, skills, approach, and current projects.                                  |
+| Developers and creative professionals  | Explore genuine technical work and the people contributing to it.                                         |
+| Existing team members and contributors | Have a consistent place to represent their work and share the studio's direction.                         |
 
 These are intended audience segments, not verified customer demographics.
 
@@ -105,14 +105,14 @@ Product thinking and interface design are cross-cutting disciplines that contrib
 
 The site uses a homepage with concise previews and dedicated routes for deeper information.
 
-| Navigation label | Route | Homepage anchor | Purpose |
-| --- | --- | --- | --- |
-| Home | / | #home | Introduce BARMAGNA and guide visitors toward relevant content. |
-| Who we are | /about | #about | Explain the team's origin, identity, mindset, and collaborative approach. |
-| Projects | /projects | #projects | Showcase actual work and its development status. |
-| Services | /services | #services | Explain capabilities and potential deliverables. |
-| Meet the team | /team | #team | Introduce real people and their responsibilities. |
-| Contact | /contact | #contact | Provide verified ways to start a conversation. |
+| Navigation label | Route     | Homepage anchor | Purpose                                                                   |
+| ---------------- | --------- | --------------- | ------------------------------------------------------------------------- |
+| Home             | /         | #home           | Introduce BARMAGNA and guide visitors toward relevant content.            |
+| Who we are       | /about    | #about          | Explain the team's origin, identity, mindset, and collaborative approach. |
+| Projects         | /projects | #projects       | Showcase actual work and its development status.                          |
+| Services         | /services | #services       | Explain capabilities and potential deliverables.                          |
+| Meet the team    | /team     | #team           | Introduce real people and their responsibilities.                         |
+| Contact          | /contact  | #contact        | Provide verified ways to start a conversation.                            |
 
 The primary navigation currently links to dedicated routes. Homepage sections retain meaningful anchors for in-page links and navigation where appropriate. Do not silently replace route-based navigation with anchor-only navigation.
 
@@ -201,35 +201,35 @@ Arabic and RTL support are potential future considerations, not a claim of an im
 
 This section describes the repository as reviewed on 2026-12-09 (base commit 7b84f13c2c5fe2620a3427f9b66dba5d45101121). It is a snapshot, not a permanent dependency lock. Always inspect the current branch, package.json, and lockfile before implementing changes.
 
-| Area | Repository baseline |
-| --- | --- |
-| Framework | Next.js App Router, React, TypeScript |
-| Styling and UI | Tailwind CSS, shadcn tooling, Base UI, project semantic tokens |
-| Animation | GSAP, Motion, Lenis, existing CSS and animation hooks |
-| Interactive graphics | Three.js, React Three Fiber, Drei, three-globe, OGL |
-| Icons and media | Lucide, local brand and technology assets, Next.js image and font tooling, Cloudinary integration dependency |
-| Form tooling | React Hook Form and Zod are installed; this does not establish a working contact backend |
-| Engineering tooling | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify |
+| Area                 | Repository baseline                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Framework            | Next.js App Router, React, TypeScript                                                                        |
+| Styling and UI       | Tailwind CSS, shadcn tooling, Base UI, project semantic tokens                                               |
+| Animation            | GSAP, Motion, Lenis, existing CSS and animation hooks                                                        |
+| Interactive graphics | Three.js, React Three Fiber, Drei, three-globe, OGL                                                          |
+| Icons and media      | Lucide, local brand and technology assets, Next.js image and font tooling, Cloudinary integration dependency |
+| Form tooling         | React Hook Form and Zod are installed; this does not establish a working contact backend                     |
+| Engineering tooling  | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify                                |
 
 The presence of a dependency does not mean it is actively used in every feature. Avoid unnecessary additional libraries.
 
 ### Existing architecture
 
-| Location | Responsibility |
-| --- | --- |
-| src/app/page.tsx | Homepage composition |
-| src/app/[page]/page.tsx | Dedicated studio routes and route metadata |
-| src/app/layout.tsx | Root document, fonts, and default metadata |
-| src/app/globals.css | Shared styles and design tokens |
-| src/components/sections/ | Dedicated homepage sections |
-| src/components/hero/ | Hero-specific components and visuals |
-| src/components/about/ | About-specific workflow visual |
-| src/components/layouts/ | Navigation and page entrance |
-| src/components/ui/ | Reusable UI and motion primitives, including SectionHeading |
-| src/constants/ | Navigation, hero, about, service, and other structured content |
-| src/hooks/ | Reusable animation and viewport behavior |
-| src/lib/ and src/utils/ | Shared technical utilities |
-| public/ | Brand assets, intro video, technology icons, and other static media |
+| Location                 | Responsibility                                                      |
+| ------------------------ | ------------------------------------------------------------------- |
+| src/app/page.tsx         | Homepage composition                                                |
+| src/app/[page]/page.tsx  | Dedicated studio routes and route metadata                          |
+| src/app/layout.tsx       | Root document, fonts, and default metadata                          |
+| src/app/globals.css      | Shared styles and design tokens                                     |
+| src/components/sections/ | Dedicated homepage sections                                         |
+| src/components/hero/     | Hero-specific components and visuals                                |
+| src/components/about/    | About-specific workflow visual                                      |
+| src/components/layouts/  | Navigation and page entrance                                        |
+| src/components/ui/       | Reusable UI and motion primitives, including SectionHeading         |
+| src/constants/           | Navigation, hero, about, service, and other structured content      |
+| src/hooks/               | Reusable animation and viewport behavior                            |
+| src/lib/ and src/utils/  | Shared technical utilities                                          |
+| public/                  | Brand assets, intro video, technology icons, and other static media |
 
 The current homepage contains independently implemented Hero and About sections. Projects, Services, Meet the Team, and Contact are still presented through a shared summary-section pattern. Dedicated routes exist through the dynamic page structure; most remain initial content layouts. The About component is reused on its dedicated page.
 
@@ -239,14 +239,14 @@ The current implementation is not a finished website. Local, uncommitted work ma
 
 The roadmap describes intended work, not a completion claim or fixed delivery schedule.
 
-| Phase | Scope |
-| --- | --- |
-| 1. Foundation | Establish brand assets, design system, navigation, documentation, and engineering tooling. |
-| 2. Homepage | Refine Hero and About; implement purposeful Projects, Services, Team, and Contact previews. |
-| 3. Dedicated pages | Expand each route with appropriate detailed content and its own visual hierarchy. |
-| 4. Content and contact | Gather verified project records, team profiles, media, and contact details; implement real inquiry delivery if required. |
-| 5. Launch readiness | Validate accessibility, responsiveness, performance, SEO, metadata, asset rights, error handling, and deployment configuration. |
-| 6. Ongoing evolution | Maintain content accuracy, improve the experience, and add genuine work as the team grows. |
+| Phase                  | Scope                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Foundation          | Establish brand assets, design system, navigation, documentation, and engineering tooling.                                      |
+| 2. Homepage            | Refine Hero and About; implement purposeful Projects, Services, Team, and Contact previews.                                     |
+| 3. Dedicated pages     | Expand each route with appropriate detailed content and its own visual hierarchy.                                               |
+| 4. Content and contact | Gather verified project records, team profiles, media, and contact details; implement real inquiry delivery if required.        |
+| 5. Launch readiness    | Validate accessibility, responsiveness, performance, SEO, metadata, asset rights, error handling, and deployment configuration. |
+| 6. Ongoing evolution   | Maintain content accuracy, improve the experience, and add genuine work as the team grows.                                      |
 
 ### Out of scope for the initial website unless separately approved
 
@@ -303,15 +303,15 @@ The following still require team confirmation before being published as facts or
 
 ## 15. Documentation map
 
-| File | Authority and responsibility |
-| --- | --- |
-| [PROJECT.md](./PROJECT.md) | Product purpose, studio identity, audiences, site scope, content architecture, and roadmap |
-| [DESIGN.md](./DESIGN.md) | Approved brand identity, design language, semantic tokens, and proposed UI standards |
-| [AGENTS.md](./AGENTS.md) | Engineering constitution, architecture and implementation rules, and agent workflow |
-| [README.md](./README.md) | Repository setup, development commands, and operational instructions |
-| [GRAPHIFY_AGENT_SETUP.md](./GRAPHIFY_AGENT_SETUP.md) | Knowledge graph and agent integration workflow |
-| package.json and lockfile | Actual dependency and script definitions |
-| Application source and content constants | Current implemented behavior and published copy |
+| File                                                 | Authority and responsibility                                                               |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [PROJECT.md](./PROJECT.md)                           | Product purpose, studio identity, audiences, site scope, content architecture, and roadmap |
+| [DESIGN.md](./DESIGN.md)                             | Approved brand identity, design language, semantic tokens, and proposed UI standards       |
+| [AGENTS.md](./AGENTS.md)                             | Engineering constitution, architecture and implementation rules, and agent workflow        |
+| [README.md](./README.md)                             | Repository setup, development commands, and operational instructions                       |
+| [GRAPHIFY_AGENT_SETUP.md](./GRAPHIFY_AGENT_SETUP.md) | Knowledge graph and agent integration workflow                                             |
+| package.json and lockfile                            | Actual dependency and script definitions                                                   |
+| Application source and content constants             | Current implemented behavior and published copy                                            |
 
 Keep this document updated when the project direction, scope, or information architecture changes. Detailed technical choices belong in the relevant source or technical documentation; detailed brand rules belong in DESIGN.md. Do not use this overview to override explicit user decisions or approved project constraints.
 
