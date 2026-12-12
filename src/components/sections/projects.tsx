@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ProjectCard } from "@/components/projects/project-card";
+import FadeContent from "@/components/ui/fade-content";
 import ScrollStack, { ScrollStackItem } from "@/components/ui/scroll-stack";
 import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -23,13 +24,17 @@ export function ProjectsSection({
     >
       <header className="studio-about__header">
         <SectionBackdrop text={projectSection.label} />
-        <span className="studio-about__eyebrow">{projectSection.label}</span>
+        <FadeContent as="span" className="studio-about__eyebrow">
+          {projectSection.label}
+        </FadeContent>
         <SectionHeading
           id="projects-title"
           lines={projectSection.heading}
           as={standalone ? "h1" : "h2"}
         />
-        <p>{projectSection.summary}</p>
+        <FadeContent as="p" delay={0.1}>
+          {projectSection.summary}
+        </FadeContent>
       </header>
       <ScrollStack
         className="studio-projects__deck"
@@ -48,16 +53,18 @@ export function ProjectsSection({
       >
         {displayedProjects.map((project) => (
           <ScrollStackItem key={project.id}>
-            <ProjectCard project={project} />
+            <FadeContent exit={false}>
+              <ProjectCard project={project} />
+            </FadeContent>
           </ScrollStackItem>
         ))}
       </ScrollStack>
       {!standalone && displayedProjects.length < projects.length && (
-        <div className="studio-projects__footer">
+        <FadeContent className="studio-projects__footer">
           <Link href="/projects">
             View all projects <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
-        </div>
+        </FadeContent>
       )}
     </section>
   );

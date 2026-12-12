@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FadeContent from "@/components/ui/fade-content";
 import { technologyGroups } from "@/constants/layout-data";
 import { useHeroRotation } from "@/hooks/use-hero-rotation";
 
@@ -15,8 +16,8 @@ export function HeroTechnologyCloud({
   const group = technologyGroups[index];
 
   return (
-    <div className="hero-stack" ref={ref} data-hero-technology>
-      <p className="hero-stack__label" data-hero-technology-item>
+    <FadeContent className="hero-stack" ref={ref}>
+      <p className="hero-stack__label">
         Technology stack
         <span aria-hidden="true">{group.label}</span>
       </p>
@@ -34,7 +35,7 @@ export function HeroTechnologyCloud({
         data-technology-group={index}
       >
         {group.logos.map(({ name, icon }) => (
-          <li key={icon} data-hero-technology-item>
+          <li key={icon}>
             <Image
               alt=""
               src={`/tech/${icon}.svg`}
@@ -46,6 +47,6 @@ export function HeroTechnologyCloud({
           </li>
         ))}
       </ul>
-    </div>
+    </FadeContent>
   );
 }

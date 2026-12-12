@@ -11,11 +11,7 @@ export function AiToolsStrip({ active }: { active: boolean }) {
       </div>
       <ul aria-label="AI tools">
         {tools.map(({ label, Logo }, index) => (
-          <li
-            key={label}
-            data-bento-detail
-            style={{ "--tool-index": index } as CSSProperties}
-          >
+          <li key={label} style={{ "--tool-index": index } as CSSProperties}>
             <span aria-hidden="true">
               <Logo />
             </span>

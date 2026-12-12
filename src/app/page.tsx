@@ -5,6 +5,8 @@ import { PageEntrance } from "@/components/layouts/page-entrance";
 import { AboutSection } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 import { ProjectsSection } from "@/components/sections/projects";
+import { ServicesSection } from "@/components/sections/services";
+import FadeContent from "@/components/ui/fade-content";
 import { studioPages } from "@/constants/layout-data";
 
 export default function Home() {
@@ -15,11 +17,13 @@ export default function Home() {
         <Hero />
         <AboutSection />
         <ProjectsSection />
+        <ServicesSection />
         <div className="studio-container studio-overview">
           {studioPages
-            .filter(({ slug }) => slug !== "about" && slug !== "projects")
+            .filter(({ slug }) => slug === "team" || slug === "contact")
             .map(({ slug, title, summary }) => (
-              <section
+              <FadeContent
+                as="section"
                 className="studio-section"
                 id={slug}
                 key={slug}
@@ -32,7 +36,7 @@ export default function Home() {
                     {title} <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
-              </section>
+              </FadeContent>
             ))}
         </div>
       </main>

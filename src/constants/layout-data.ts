@@ -7,6 +7,13 @@ export const projectSection = {
     "Explore the products our members have worked on, from operations dashboards to public platforms.",
 } as const;
 
+export const serviceSection = {
+  label: "Services",
+  heading: ["Build the product.", "Connect the systems."],
+  summary:
+    "We design web and mobile products, build the systems behind them, and use automation and motion where they help people work.",
+} as const;
+
 export const navData = [
   { label: "Home", href: "/" },
   { label: "Who we are", href: "/about" },
@@ -109,11 +116,8 @@ export const studioPages = [
   },
   {
     slug: "services",
-    title: "Services",
-    summary:
-      "Design, engineering and production for digital products and the systems behind them.",
-    intro:
-      "From customer-facing apps to the tools your team uses every day, we can help you design, build, and connect the pieces.",
+    title: serviceSection.label,
+    summary: serviceSection.summary,
   },
   {
     slug: "team",
@@ -129,31 +133,5 @@ export const studioPages = [
     summary: "Tell us what you want to build or where you need a hand.",
     intro: "Find Barmagna on GitHub for our public projects and team profile.",
     link: { label: "Barmagna on GitHub", href: "https://github.com/BARMAGNA" },
-  },
-] as const;
-
-export const studioServices = [
-  {
-    id: "service-products",
-    label: "Web & mobile applications",
-    description:
-      "Customer-facing products and internal tools, from the first workflow to release.",
-  },
-  {
-    id: "service-systems",
-    label: "APIs & backend systems",
-    description:
-      "Connect platforms, design data flows, and build the services your product depends on.",
-  },
-  {
-    id: "service-automation",
-    label: "AI & automation",
-    description:
-      "Automate recurring work with workflows your team can understand and review.",
-  },
-  {
-    id: "service-motion",
-    label: "Motion & digital production",
-    description: "Interactive visuals, 3D, and motion for digital experiences.",
   },
 ] as const;

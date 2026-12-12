@@ -77,7 +77,7 @@ export function AboutBento() {
           <>
             <ul className="about-products__services">
               {products.map(({ title, detail, Icon }) => (
-                <li key={title} data-bento-detail>
+                <li key={title}>
                   <Icon size={18} aria-hidden="true" />
                   <div>
                     <strong>{title}</strong>

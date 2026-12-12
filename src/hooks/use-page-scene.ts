@@ -50,16 +50,6 @@ export function usePageScene(phase: EntrancePhase, finishScene: () => void) {
           select("[data-hero-action]"),
           { opacity: 0, y: 12, duration: 0.56, stagger: 0.09 },
           0.69,
-        )
-        .from(
-          select("[data-hero-technology]"),
-          { opacity: 0, duration: 0.45 },
-          0.77,
-        )
-        .from(
-          select("[data-hero-technology-item]"),
-          { opacity: 0, y: 9, duration: 0.4, stagger: 0.06 },
-          0.8,
         );
     },
     {

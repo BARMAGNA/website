@@ -1,0 +1,42 @@
+[
+  {
+    "id": "service-products",
+    "image": "https://www.crafterui.com/art/neon-cave-portal-silhouette.jpg",
+    "title": "Web & mobile applications",
+    "shortTitle": "Web & mobile",
+    "description": "We build customer-facing applications and internal tools around the workflows people rely on every day.",
+    "deliverables": ["Customer portals", "Mobile apps", "Operations dashboards"]
+  },
+  {
+    "id": "service-systems",
+    "image": "https://www.crafterui.com/art/indigo-liquid-marble.jpg",
+    "title": "APIs & backend systems",
+    "shortTitle": "APIs & backend",
+    "description": "We build the services behind your product and connect the tools and data your team already uses.",
+    "deliverables": [
+      "API development",
+      "System integrations",
+      "Data and access models"
+    ]
+  },
+  {
+    "id": "service-automation",
+    "image": "https://www.crafterui.com/art/prismatic-rift-anime.jpg",
+    "title": "AI & automation",
+    "shortTitle": "AI & automation",
+    "description": "We automate repeatable work and build AI-assisted workflows that keep your team in control of the decisions.",
+    "deliverables": [
+      "Workflow automation",
+      "Document processing",
+      "AI-assisted tools"
+    ]
+  },
+  {
+    "id": "service-motion",
+    "image": "https://www.crafterui.com/art/rocket-launch-gradient.jpg",
+    "title": "Motion & digital production",
+    "shortTitle": "Motion & 3D",
+    "description": "We design motion and interactive visuals to explain how products work and give digital experiences a distinct identity.",
+    "deliverables": ["Interface motion", "Interactive 3D", "Product explainers"]
+  }
+]

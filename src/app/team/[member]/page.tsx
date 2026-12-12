@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
+import FadeContent from "@/components/ui/fade-content";
 import { getPublicMember, members, projects } from "@/constants/projects-data";
 
 export function generateStaticParams() {
@@ -43,7 +44,7 @@ export default async function TeamMemberPage({
         <Link href="/team" className="team-profile__back">
           <ArrowLeft size={16} aria-hidden="true" /> Back to the team
         </Link>
-        <div className="team-profile__intro">
+        <FadeContent className="team-profile__intro">
           {member.avatar && (
             <Image
               src={member.avatar.src}
@@ -75,9 +76,10 @@ export default async function TeamMemberPage({
               </ul>
             )}
           </div>
-        </div>
+        </FadeContent>
         {member.skills.length > 0 && (
-          <section
+          <FadeContent
+            as="section"
             className="team-profile__section"
             aria-labelledby="member-skills"
           >
@@ -87,10 +89,11 @@ export default async function TeamMemberPage({
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
-          </section>
+          </FadeContent>
         )}
         {contributions.length > 0 && (
-          <section
+          <FadeContent
+            as="section"
             className="team-profile__section"
             aria-labelledby="member-projects"
           >
@@ -105,7 +108,7 @@ export default async function TeamMemberPage({
                 </li>
               ))}
             </ul>
-          </section>
+          </FadeContent>
         )}
       </main>
     </div>

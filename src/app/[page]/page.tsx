@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
 import { AboutSection } from "@/components/sections/about";
 import { ProjectsSection } from "@/components/sections/projects";
+import { ServicesSection } from "@/components/sections/services";
 import { TeamDirectory } from "@/components/team/team-directory";
-import { studioPages, studioServices } from "@/constants/layout-data";
+import FadeContent from "@/components/ui/fade-content";
+import { studioPages } from "@/constants/layout-data";
 
 export function generateStaticParams() {
   return studioPages.map(({ slug }) => ({ page: slug }));
@@ -29,7 +31,9 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
         id="main-content"
         tabIndex={-1}
         className={
-          content.slug === "about" || content.slug === "projects"
+          content.slug === "about" ||
+          content.slug === "projects" ||
+          content.slug === "services"
             ? "studio-page"
             : "studio-container studio-page"
         }
@@ -38,8 +42,10 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
           <AboutSection standalone />
         ) : content.slug === "projects" ? (
           <ProjectsSection standalone />
+        ) : content.slug === "services" ? (
+          <ServicesSection standalone />
         ) : (
-          <header>
+          <FadeContent as="header" stagger={0.075}>
             <p className="hero__discipline">BARMAGNA</p>
             <h1>{content.title}</h1>
             <p>{content.intro}</p>
@@ -49,16 +55,9 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             )}
-          </header>
+          </FadeContent>
         )}
         {page === "team" && <TeamDirectory />}
-        {page === "services" &&
-          studioServices.map(({ id, label, description }) => (
-            <section key={id} id={id} className="studio-section">
-              <h2>{label}</h2>
-              <p>{description}</p>
-            </section>
-          ))}
       </main>
     </div>
   );

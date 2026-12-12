@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { MemberAvatar } from "@/components/team/member-avatar";
+import FadeContent from "@/components/ui/fade-content";
 import { members } from "@/constants/projects-data";
 
 export function TeamDirectory() {
@@ -11,7 +12,7 @@ export function TeamDirectory() {
   return (
     <ul className="team-directory" aria-label="Team members">
       {publishedMembers.map((member) => (
-        <li key={member.id}>
+        <FadeContent as="li" key={member.id}>
           <Link href={`/team/${member.id}`} className="team-directory__link">
             <MemberAvatar member={member} size={52} />
             <span>
@@ -20,7 +21,7 @@ export function TeamDirectory() {
             </span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-        </li>
+        </FadeContent>
       ))}
     </ul>
   );

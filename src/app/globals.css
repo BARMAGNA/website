@@ -477,6 +477,11 @@
   outline-offset: 4px;
 }
 
+[data-fade-content]:focus-within,
+[data-fade-stagger]:focus-within > * {
+  opacity: 1 !important;
+}
+
 .studio-section {
   display: grid;
   grid-template-columns: minmax(12rem, 1fr) 1.25fr;

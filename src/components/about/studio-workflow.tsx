@@ -100,13 +100,13 @@ export function StudioWorkflow({
         )}
         <ul className="studio-workflow__nodes">
           {disciplines.map(({ label, icon: Icon }) => (
-            <li key={label} className="studio-workflow__node" data-bento-detail>
+            <li key={label} className="studio-workflow__node">
               <Icon />
               {label}
             </li>
           ))}
         </ul>
-        <div className="studio-workflow__studio" data-bento-detail>
+        <div className="studio-workflow__studio">
           <div className="studio-workflow__hub">
             <Image {...symbol} alt="" />
             {revealed && (
@@ -127,7 +127,7 @@ export function StudioWorkflow({
           </div>
           <span>Shared brief</span>
         </div>
-        <div className="studio-workflow__stack" data-bento-detail>
+        <div className="studio-workflow__stack">
           <div className="studio-workflow__sheet" key={deliverable.title}>
             <span className="studio-workflow__sheet-title">
               {deliverable.title}
