@@ -1,0 +1,77 @@
+[
+  {
+    "id": "mohamed-mahmoud",
+    "name": "Mohamed Mahmoud",
+    "role": "Full-stack developer",
+    "location": "Cairo, Egypt",
+    "bio": "I connect the experience people see with the systems that make it work. My work spans expressive interfaces, backend services and data-driven business workflows.",
+    "avatar": {
+      "src": "/members/mohamed-mahmoud.webp",
+      "alt": "Portrait of Mohamed Mahmoud"
+    },
+    "skills": ["React", "Next.js", "TypeScript", "Laravel", "Express"],
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/Mohamed-Leo" },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/mohamed-mahmoud90/"
+      }
+    ],
+    "placeholder": false
+  },
+  {
+    "id": "pending-member-02",
+    "name": null,
+    "role": null,
+    "location": null,
+    "bio": null,
+    "avatar": null,
+    "skills": [],
+    "socials": [],
+    "placeholder": true
+  },
+  {
+    "id": "pending-member-03",
+    "name": null,
+    "role": null,
+    "location": null,
+    "bio": null,
+    "avatar": null,
+    "skills": [],
+    "socials": [],
+    "placeholder": true
+  },
+  {
+    "id": "pending-member-04",
+    "name": null,
+    "role": null,
+    "location": null,
+    "bio": null,
+    "avatar": null,
+    "skills": [],
+    "socials": [],
+    "placeholder": true
+  },
+  {
+    "id": "pending-member-05",
+    "name": null,
+    "role": null,
+    "location": null,
+    "bio": null,
+    "avatar": null,
+    "skills": [],
+    "socials": [],
+    "placeholder": true
+  },
+  {
+    "id": "pending-member-06",
+    "name": null,
+    "role": null,
+    "location": null,
+    "bio": null,
+    "avatar": null,
+    "skills": [],
+    "socials": [],
+    "placeholder": true
+  }
+]

@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layouts/navbar";
 import { PageEntrance } from "@/components/layouts/page-entrance";
 import { AboutSection } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
+import { ProjectsSection } from "@/components/sections/projects";
 import { studioPages } from "@/constants/layout-data";
 
 export default function Home() {
@@ -13,9 +14,10 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <AboutSection />
+        <ProjectsSection />
         <div className="studio-container studio-overview">
           {studioPages
-            .filter(({ slug }) => slug !== "about")
+            .filter(({ slug }) => slug !== "about" && slug !== "projects")
             .map(({ slug, title, summary }) => (
               <section
                 className="studio-section"

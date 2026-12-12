@@ -1059,6 +1059,274 @@
   }
 }
 
+/* Projects and the linked member profiles. */
+.studio-projects {
+  max-width: var(--studio-content-width);
+}
+
+.studio-projects__deck {
+  @apply mt-4 sm:mt-7;
+}
+
+.studio-projects__footer {
+  @apply mt-7 flex justify-end;
+}
+
+.studio-projects__footer a,
+.team-profile__back {
+  @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--studio-sage)] hover:text-[var(--studio-ivory)];
+}
+
+.scroll-stack,
+.scroll-stack__inner,
+.scroll-stack-card {
+  @apply relative min-w-0;
+}
+
+.scroll-stack--contained {
+  @apply h-full overflow-x-hidden overflow-y-auto;
+}
+
+.scroll-stack:not([data-stack-active]) .scroll-stack__inner {
+  @apply grid gap-5 sm:gap-7;
+}
+
+.scroll-stack:not([data-stack-active])
+  :is(.scroll-stack__gap, .scroll-stack__end) {
+  @apply hidden;
+}
+
+.scroll-stack[data-stack-active] .scroll-stack__slot {
+  @apply sticky;
+  z-index: var(--scroll-stack-z);
+  margin-block-end: var(--scroll-stack-offset);
+}
+
+.scroll-stack[data-stack-active] .scroll-stack__slot:has(:focus-visible) {
+  z-index: 20;
+}
+
+.scroll-stack-card {
+  @apply origin-top rounded-2xl sm:rounded-3xl;
+}
+
+.scroll-stack-card__shade {
+  @apply pointer-events-none absolute inset-0 rounded-[inherit] bg-black;
+  opacity: var(--scroll-stack-dim, 0);
+}
+
+.scroll-stack__slot:has(:focus-visible) .scroll-stack-card__shade {
+  opacity: 0;
+}
+
+.project-card {
+  @apply relative isolate grid min-w-0 gap-0 overflow-hidden rounded-2xl border border-[var(--studio-line)] bg-[#141b18] p-0 text-[var(--studio-ivory)] ring-0 sm:rounded-3xl lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)];
+  scroll-margin-block-start: 8rem;
+  box-shadow: 0 16px 36px -25px #0009;
+}
+
+.project-card__visual {
+  @apply relative isolate min-h-0 overflow-hidden;
+  aspect-ratio: 1.57;
+  background: radial-gradient(
+    ellipse at 44% 48%,
+    #344b3e,
+    #15201b 68%,
+    #0f1412
+  );
+}
+
+.project-card__frame {
+  @apply absolute inset-0 overflow-hidden;
+  transition:
+    inset 420ms cubic-bezier(0.2, 0.72, 0.25, 1),
+    border-radius 420ms ease,
+    box-shadow 420ms ease;
+}
+
+.project-card__image {
+  @apply object-cover;
+  transition: transform 460ms cubic-bezier(0.2, 0.72, 0.25, 1);
+}
+
+.project-card:has(:focus-visible) .project-card__frame {
+  inset: clamp(0.65rem, 1.35vw, 1.25rem);
+  border-radius: 0.85rem;
+  box-shadow: 0 14px 28px #0005;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card__frame {
+    inset: clamp(0.65rem, 1.35vw, 1.25rem);
+    border-radius: 0.85rem;
+    box-shadow: 0 14px 28px #0005;
+  }
+
+  .project-card:hover .project-card__image {
+    transform: scale(1.045);
+  }
+}
+
+@media (width >= 64rem) {
+  .project-card__visual {
+    aspect-ratio: auto;
+    min-height: clamp(23rem, 33vw, 30rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__frame,
+  .project-card__image {
+    transition: none;
+  }
+}
+
+.project-card__body {
+  @apply min-w-0 justify-center gap-4 p-5 sm:gap-5 sm:p-7 xl:p-9;
+}
+
+.project-card__heading {
+  @apply grid gap-1.5;
+}
+
+.project-card__category {
+  @apply font-mono text-[0.66rem] leading-normal font-medium tracking-[0.11em] text-[var(--studio-sage)] uppercase sm:text-[0.72rem];
+}
+
+.project-card__heading h3 {
+  @apply text-[clamp(1.55rem,3.2vw,3.25rem)] leading-[1.04] font-semibold tracking-[-0.05em] text-balance;
+}
+
+.project-card__summary {
+  @apply text-sm font-medium text-[var(--studio-sage)] sm:text-base;
+}
+
+.project-card__description {
+  @apply max-w-[58ch] text-sm leading-relaxed text-pretty text-[var(--studio-muted)] sm:text-[0.94rem];
+}
+
+.project-card__technologies {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.project-card__technologies li {
+  @apply grid size-8 place-items-center rounded-lg border border-[var(--studio-line)] bg-[#1d2822] font-mono text-[0.61rem] text-[var(--studio-ivory)] sm:size-9;
+}
+
+.project-card__technologies img {
+  filter: brightness(0) invert(0.87);
+}
+
+.project-card__footer {
+  @apply flex flex-wrap items-start justify-between gap-3 border-t border-[var(--studio-line)] pt-3;
+}
+
+.project-card__contributors {
+  @apply grid min-w-0 gap-1.5;
+}
+
+.project-card__contributor {
+  @apply inline-flex min-h-10 items-center gap-2 rounded-lg pe-2 text-xs font-medium text-[var(--studio-ivory)] hover:text-[var(--studio-sage)];
+}
+
+.project-card__contributor svg,
+.project-card__actions svg {
+  @apply shrink-0 text-[var(--studio-sage)];
+}
+
+.project-card__actions {
+  @apply flex shrink-0 flex-wrap gap-1.5;
+}
+
+.project-card__actions a {
+  @apply grid size-10 place-items-center rounded-lg border border-[var(--studio-line)] bg-[#1b2521] hover:border-[var(--studio-sage)];
+}
+
+.member-avatar {
+  @apply aspect-square shrink-0 rounded-full border border-[var(--studio-line)] bg-[#23332a] object-cover;
+}
+
+.member-avatar--initials {
+  @apply grid place-items-center text-xs font-medium text-[var(--studio-ivory)];
+}
+
+.team-directory {
+  @apply grid max-w-4xl gap-3 sm:grid-cols-2;
+}
+
+.team-directory__link {
+  @apply grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-[var(--studio-line)] bg-[#171f1b] p-4 hover:border-[var(--studio-sage)];
+}
+
+.team-directory__link > span {
+  @apply grid gap-1;
+}
+
+.team-directory__link > span > span {
+  @apply text-sm text-[var(--studio-muted)];
+}
+
+.team-directory__link > svg {
+  @apply text-[var(--studio-sage)];
+}
+
+.team-profile {
+  @apply max-w-5xl;
+}
+
+.team-profile__intro {
+  @apply mt-5 grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9;
+}
+
+.team-profile__portrait {
+  @apply size-32 rounded-2xl sm:size-46 lg:size-52;
+}
+
+.team-profile__intro h1 {
+  @apply mt-2 text-4xl leading-none font-semibold tracking-tight sm:text-6xl;
+}
+
+.team-profile__intro p:not(.project-card__category) {
+  @apply mt-3 max-w-[60ch] leading-relaxed text-[var(--studio-muted)];
+}
+
+.team-profile__location,
+.team-profile__links a,
+.team-profile__projects a {
+  @apply flex items-center gap-2;
+}
+
+.team-profile__links,
+.team-profile__skills {
+  @apply mt-4 flex flex-wrap gap-2;
+}
+
+.team-profile__links a,
+.team-profile__skills li {
+  @apply rounded-lg border border-[var(--studio-line)] px-3 py-2 text-sm;
+}
+
+.team-profile__links a:hover,
+.team-profile__projects a:hover {
+  @apply text-[var(--studio-sage)];
+}
+
+.team-profile__section {
+  @apply mt-9 border-t border-[var(--studio-line)] pt-5;
+}
+
+.team-profile__section h2 {
+  @apply text-xl font-semibold;
+}
+
+.team-profile__projects {
+  @apply mt-3 grid gap-2 sm:grid-cols-2;
+}
+
+.team-profile__projects a {
+  @apply min-h-11 justify-between rounded-lg border border-[var(--studio-line)] px-3 text-sm;
+}
+
 @keyframes workflow-sheet-arrive {
   from {
     opacity: 0;

@@ -1,3 +1,12 @@
+import { aboutData } from "@/constants/about-data";
+
+export const projectSection = {
+  label: "Projects",
+  heading: ["Software in practice.", "The work behind it."],
+  summary:
+    "Explore the products our members have worked on, from operations dashboards to public platforms.",
+} as const;
+
 export const navData = [
   { label: "Home", href: "/" },
   { label: "Who we are", href: "/about" },
@@ -95,15 +104,8 @@ export const studioPages = [
   },
   {
     slug: "projects",
-    title: "Projects",
-    summary:
-      "This website is one of our team projects. Follow its development on GitHub.",
-    intro:
-      "Explore the work we've built together, starting with the site you're on.",
-    link: {
-      label: "Website repository",
-      href: "https://github.com/BARMAGNA/website",
-    },
+    title: projectSection.label,
+    summary: projectSection.summary,
   },
   {
     slug: "services",
@@ -155,4 +157,3 @@ export const studioServices = [
     description: "Interactive visuals, 3D, and motion for digital experiences.",
   },
 ] as const;
-import { aboutData } from "@/constants/about-data";
