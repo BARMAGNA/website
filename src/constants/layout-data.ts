@@ -1,5 +1,8 @@
 import { aboutData } from "@/constants/about-data";
 
+export const brandWordmarkUrl =
+  "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-logo-light.png";
+
 export const projectSection = {
   label: "Projects",
   heading: ["Software in practice.", "The work behind it."],

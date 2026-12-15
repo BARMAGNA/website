@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navData } from "@/constants/layout-data";
+import { brandWordmarkUrl, navData } from "@/constants/layout-data";
 import { useNavbarAnimation } from "@/hooks/use-navbar-animation";
 import { InductionButton } from "@/components/ui/shader-button";
 
@@ -27,7 +27,7 @@ export function Navbar() {
             aria-label="Barmagna home"
           >
             <Image
-              src="/barmagna-logo-light.png"
+              src={brandWordmarkUrl}
               alt=""
               width={165}
               height={55}

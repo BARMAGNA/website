@@ -11,6 +11,7 @@
 // The whole thing is one number - `turn` - read by a single rAF pass that writes
 // transforms straight to the DOM. 0 is the ring, 1 is the drum with item 0 at
 // the front, and every whole number after that is one more item turned past.
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import * as React from "react";
 
@@ -42,8 +43,6 @@ export interface WorksWheelProps extends Omit<
    swinging on a huge drum. The three that matter are tuned together: STEP
    against DRUM sets how hard the neighbours rotate away, and DRUM against LENS
    decides whether they land inside the frame or run off it. */
-const CARD_H = 0.38; // front card height, of the stage
-const CARD_MAX_W = 0.34; // ... but never wider than this much of the stage
 const CARD_RATIO = 1.45; // card width / height
 const STEP = 40; // degrees between cards on the drum
 const DRUM = 2.22; // drum radius, in card heights - and everything below likewise
@@ -56,22 +55,22 @@ const RING_R = 1.14; // ring radius
    makes the difference between a stack of cards and a wheel seen side on. */
 const BOW = 1.82;
 const TITLE = 0.124; // ring label and front-card title
-const INDEX = 0.04; // the index down the right-hand side
-/** Items either side of the front still worth drawing. Past this a card is
-    edge-on, and further round it would stack up on the vanishing point. */
-const CULL = 1.6;
 
 /** How much of a wheel-notch or a dragged pixel counts as one item. */
-const WHEEL_UNITS = 900;
+const WHEEL_UNITS = 480;
 const DRAG_UNITS = 420;
 /** Quiet time after the last wheel event before the wheel settles on an item. */
-const SETTLE = 140;
-/** Fraction of the remaining distance closed each frame. 1 = no smoothing. */
-const EASE = 0.12;
+const SETTLE = 120;
+const EASING_MS = 92;
+const MAX_TURNS_PER_SECOND = 7;
 
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const smoothstep = (start: number, end: number, value: number) => {
+  const t = clamp((value - start) / (end - start), 0, 1);
+  return t * t * (3 - 2 * t);
+};
 
 type Stage = { w: number; h: number };
 
@@ -113,6 +112,7 @@ export function WorksWheel({
   const cardRefs = React.useRef<(HTMLElement | null)[]>([]);
   const labelRef = React.useRef<HTMLDivElement>(null);
   const titleRef = React.useRef<HTMLDivElement>(null);
+  const activeIndex = React.useRef(0);
   const wheelId = React.useId();
 
   // The wheel's position, and where it is heading. Only `active` is state -
@@ -156,13 +156,11 @@ export function WorksWheel({
 
   const metrics = React.useMemo(() => {
     const { w, h } = stage;
-    const cardW = Math.min(
-      h * CARD_H * CARD_RATIO,
-      w * (w < 640 ? 0.43 : CARD_MAX_W),
-    );
+    const compact = w < 1024;
+    const cardW = Math.min(h * 0.56, w * (compact ? 0.66 : 0.36), 740);
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
-    const ringR = cardH * RING_R;
+    const ringR = Math.min(cardH * RING_R, w * 0.32, h * 0.29);
     // Shrink the ring's cards until the circle reads as a closed loop rather
     // than beads on a wire, however many pieces the wheel is given.
     const ringScale = count
@@ -177,7 +175,6 @@ export function WorksWheel({
       bow: cardH * BOW,
       depth: cardH * LENS,
       title: cardH * TITLE,
-      index: cardH * INDEX,
     };
   }, [stage, count]);
 
@@ -185,16 +182,24 @@ export function WorksWheel({
   React.useEffect(() => {
     if (!stage.h) return;
     let frame = 0;
+    let previousTime = 0;
     const { ringR, ringScale, drumR, bow } = metrics;
 
-    const draw = () => {
+    const draw = (time: number) => {
       frame = 0;
+      const elapsed = previousTime ? clamp(time - previousTime, 1, 32) : 16;
+      previousTime = time;
       const gap = target.current - turn.current;
-      if (Math.abs(gap) < 0.0005) turn.current = target.current;
-      else turn.current += gap * (reduced ? 1 : EASE);
+      if (reduced || Math.abs(gap) < 0.001) {
+        turn.current = target.current;
+      } else {
+        const maxStep = (elapsed * MAX_TURNS_PER_SECOND) / 1000;
+        const step = gap * (1 - Math.exp(-elapsed / EASING_MS));
+        turn.current += clamp(step, -maxStep, maxStep);
+      }
 
       const t = turn.current;
-      const m = clamp(t, 0, 1);
+      const m = smoothstep(0, 1, t);
       const pos = Math.max(0, t - 1);
 
       // The drum is pulled back so its front face lands on the picture plane.
@@ -202,6 +207,7 @@ export function WorksWheel({
       // far side of the perspective and render at half its size.
       if (wheelRef.current) {
         wheelRef.current.style.transform = `translateZ(${-m * drumR}px)`;
+        wheelRef.current.style.setProperty("--wheel-open", String(m));
       }
 
       for (let i = 0; i < count; i++) {
@@ -209,6 +215,12 @@ export function WorksWheel({
         const drumDeg = d * STEP;
         const card = cardRefs.current[i];
         if (card) {
+          const opacity =
+            1 - smoothstep(0.13, 0.75, m) * smoothstep(1.15, 2.1, Math.abs(d));
+          card.style.opacity = String(opacity);
+          card.style.pointerEvents =
+            opacity > 0.4 && (m < 0.1 || Math.abs(d) < 0.65) ? "" : "none";
+          if (!opacity) continue;
           card.style.transform = place(
             d * (360 / count),
             drumDeg,
@@ -217,10 +229,6 @@ export function WorksWheel({
             bow,
             m,
           );
-          // Culled by distance, not by angle: at a full turn the far side comes
-          // back round to face us, and everything past the neighbours lands on
-          // the vanishing point in a heap.
-          card.style.opacity = m > 0.5 && Math.abs(d) > CULL ? "0" : "1";
           card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
         }
         const face = card?.firstElementChild as HTMLElement | null;
@@ -230,8 +238,12 @@ export function WorksWheel({
       if (labelRef.current) labelRef.current.style.opacity = String(1 - m);
       if (titleRef.current) titleRef.current.style.opacity = String(m);
       const near = clamp(Math.round(pos), 0, last);
-      setActive((prev) => (prev === near ? prev : near));
+      if (activeIndex.current !== near) {
+        activeIndex.current = near;
+        setActive(near);
+      }
       if (turn.current !== target.current) scheduleDraw();
+      else previousTime = 0;
     };
 
     const scheduleDraw = () => {
@@ -261,13 +273,25 @@ export function WorksWheel({
     if (!el) return;
     const onWheel = (event: WheelEvent) => {
       const { deltaMode, deltaX, deltaY } = event;
-      if (event.ctrlKey || Math.abs(deltaX) > Math.abs(deltaY) || !deltaY)
+      if (
+        !count ||
+        !event.cancelable ||
+        event.ctrlKey ||
+        Math.abs(deltaX) > Math.abs(deltaY) ||
+        !deltaY
+      )
+        return;
+      const bounds = el.getBoundingClientRect();
+      const center = bounds.top + bounds.height / 2;
+      if (Math.abs(center - window.innerHeight / 2) > window.innerHeight * 0.3)
         return;
       const current = target.current;
       if ((deltaY < 0 && current === 0) || (deltaY > 0 && current === last + 1))
         return;
 
       event.preventDefault();
+      // Lenis should handle only the wheel events this stage releases.
+      event.stopPropagation();
       const units =
         deltaMode === 1 ? 16 : deltaMode === 2 ? el.clientHeight : 1;
       to(current + (deltaY * units) / WHEEL_UNITS);
@@ -292,7 +316,7 @@ export function WorksWheel({
       window.clearTimeout(wheelGesture.current?.timeout);
       wheelGesture.current = null;
     };
-  }, [to, last]);
+  }, [count, to, last]);
 
   return (
     <section
@@ -305,12 +329,11 @@ export function WorksWheel({
     >
       <div
         ref={stageRef}
-        data-lenis-prevent-wheel
         tabIndex={0}
         role="listbox"
         aria-label={label}
         aria-activedescendant={count ? `${wheelId}-${active}` : undefined}
-        className="focus-visible:outline-foreground absolute inset-0 cursor-grab touch-pan-y outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
+        className="focus-visible:outline-foreground absolute inset-0 cursor-grab [touch-action:pan-y_pinch-zoom] outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           if (event.button !== 0 || !event.isPrimary) return;
@@ -351,13 +374,20 @@ export function WorksWheel({
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
           else if (event.key === "ArrowUp") to(Math.round(target.current) - 1);
+          else if (event.key === "Home") to(0);
+          else if (event.key === "End") to(count);
+          else if (
+            event.key === "Enter" &&
+            event.target === event.currentTarget
+          )
+            cardRefs.current[active]?.click();
           else return;
           event.preventDefault();
         }}
       >
         <div
           ref={wheelRef}
-          className="absolute top-1/2 left-1/2 [transform-style:preserve-3d]"
+          className="absolute top-[45%] left-1/2 [transform-style:preserve-3d] lg:top-1/2"
         >
           {items.map((item, i) => {
             const Tag = (item.href ? "a" : "div") as "a";
@@ -389,11 +419,11 @@ export function WorksWheel({
                       alt={item.title}
                       draggable={false}
                       fill
-                      unoptimized
+                      sizes="(max-width: 1023px) 66vw, (max-width: 2055px) 36vw, 740px"
                       className="object-cover"
                     />
                     {action && item.href ? (
-                      <span className="bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] opacity-0 backdrop-blur-sm transition group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs opacity-[var(--wheel-open,0)] backdrop-blur-sm lg:translate-y-1 lg:opacity-0 lg:transition lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                         <svg
                           viewBox="0 0 12 12"
                           className="size-2.5"
@@ -424,27 +454,25 @@ export function WorksWheel({
           proportions inside a card as well as at full bleed. */}
       <div
         ref={labelRef}
-        className="pointer-events-none absolute inset-0 grid place-items-center tracking-tight"
+        className="pointer-events-none absolute inset-x-0 top-[45%] -translate-y-1/2 text-center tracking-tight lg:top-1/2"
         style={{ fontSize: Math.max(16, metrics.title) }}
       >
         {label}
       </div>
       <div
         ref={titleRef}
-        className="pointer-events-none absolute inset-x-4 bottom-[10%] text-center leading-tight tracking-tight opacity-0 lg:inset-x-auto lg:top-1/2 lg:bottom-auto lg:left-[8%] lg:max-w-[22%] lg:-translate-y-1/2 lg:text-start"
-        style={{ fontSize: metrics.title }}
+        className="pointer-events-none absolute top-1/2 left-[7%] hidden max-w-[23%] -translate-y-1/2 text-start leading-tight tracking-tight opacity-0 lg:block"
+        style={{ fontSize: Math.max(20, metrics.title) }}
       >
         {items[active]?.title}
       </div>
 
-      <ol
-        className="absolute top-[7.5%] right-[2.5%] text-right leading-[1.75] text-(--studio-muted,var(--muted-foreground))"
-        style={{ fontSize: Math.max(14, metrics.index) }}
-      >
+      <ol className="absolute top-[12%] right-[4%] hidden text-right text-sm leading-[1.6] text-(--studio-muted,var(--muted-foreground)) lg:block">
         {items.map((item, i) => (
           <li key={item.title}>
             <button
               type="button"
+              aria-current={i === active ? "true" : undefined}
               onClick={() => to(i + 1)}
               className={cn(
                 "focus-visible:outline-foreground cursor-pointer py-1 transition-colors outline-none focus-visible:outline-1 pointer-coarse:min-h-11 pointer-coarse:py-0",
@@ -456,6 +484,34 @@ export function WorksWheel({
           </li>
         ))}
       </ol>
+      {count > 0 && (
+        <div className="absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] mx-auto grid max-w-md grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2 rounded-full border border-(--studio-line) bg-background/90 p-1.5 text-center lg:hidden">
+          <button
+            type="button"
+            aria-label="Previous service"
+            disabled={active === 0}
+            onClick={() => to(Math.max(1, Math.round(target.current)) - 1)}
+            className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-foreground/10 disabled:cursor-default disabled:opacity-30"
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <div className="min-w-0">
+            <p className="text-sm font-medium">{items[active]?.title}</p>
+            <p className="text-xs tabular-nums text-(--studio-muted,var(--muted-foreground))">
+              {active + 1} / {count}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label="Next service"
+            disabled={active === last}
+            onClick={() => to(Math.max(1, Math.round(target.current)) + 1)}
+            className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-foreground/10 disabled:cursor-default disabled:opacity-30"
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

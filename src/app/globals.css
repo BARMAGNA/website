@@ -957,7 +957,8 @@
     )::before {
     content: "";
     @apply pointer-events-none absolute inset-0;
-    background: url("/about-web-threads.webp") center / 100% 100% no-repeat;
+    background: url("https://res.cloudinary.com/skv3wekt/image/upload/v1797356326/about-web-threads.webp")
+      center / 100% 100% no-repeat;
   }
 
   .about-products__threads {
@@ -1130,6 +1131,22 @@
   box-shadow: 0 16px 36px -25px #0009;
 }
 
+.electric-border {
+  @apply relative isolate;
+}
+
+.electric-border__canvas {
+  @apply pointer-events-none absolute z-1 block;
+}
+
+.electric-border.project-card__electric {
+  @apply pointer-events-none absolute inset-0.5 z-10;
+}
+
+.project-card:has(:focus-visible) {
+  border-color: var(--studio-sage);
+}
+
 .project-card__visual {
   @apply relative isolate min-h-0 overflow-hidden;
   aspect-ratio: 1.57;
@@ -1161,6 +1178,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: var(--studio-sage);
+  }
+
   .project-card:hover .project-card__frame {
     inset: clamp(0.65rem, 1.35vw, 1.25rem);
     border-radius: 0.85rem;
@@ -1183,6 +1204,10 @@
   .project-card__frame,
   .project-card__image {
     transition: none;
+  }
+
+  .project-card:hover .project-card__image {
+    transform: none;
   }
 }
 
@@ -1252,7 +1277,7 @@
 }
 
 .member-avatar--initials {
-  @apply grid place-items-center text-xs font-medium text-[var(--studio-ivory)];
+  @apply grid size-(--member-avatar-size) place-items-center text-xs font-medium text-[var(--studio-ivory)];
 }
 
 .team-directory {
@@ -1285,6 +1310,10 @@
 
 .team-profile__portrait {
   @apply size-32 rounded-2xl sm:size-46 lg:size-52;
+}
+
+.team-profile__portrait.member-avatar--initials {
+  @apply text-3xl sm:text-4xl;
 }
 
 .team-profile__intro h1 {

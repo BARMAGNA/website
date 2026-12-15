@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { createContext, useContext, type ReactNode } from "react";
+import { brandWordmarkUrl } from "@/constants/layout-data";
 import { usePageLoader, type EntrancePhase } from "@/hooks/use-page-loader";
 import { usePageScene } from "@/hooks/use-page-scene";
 
@@ -28,7 +29,7 @@ export function PageEntrance({ children }: { children: ReactNode }) {
           >
             <Image
               className="page-intro__logo"
-              src="/barmagna-logo-light.png"
+              src={brandWordmarkUrl}
               alt="Barmagna"
               width={324}
               height={108}

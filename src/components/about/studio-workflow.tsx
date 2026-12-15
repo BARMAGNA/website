@@ -9,7 +9,11 @@ import { aboutWorkflowDeliverables } from "@/constants/about-data";
 const ElectricLogo = dynamic(() => import("@/components/ui/electric-logo"), {
   ssr: false,
 });
-const symbol = { src: "/barmagna-symbol.png", width: 72, height: 72 };
+const symbol = {
+  src: "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-symbol.png",
+  width: 72,
+  height: 72,
+};
 const electricSymbol = getImageProps({ ...symbol, alt: "" }).props.src;
 
 const disciplines = [

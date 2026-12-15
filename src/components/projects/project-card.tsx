@@ -1,8 +1,9 @@
 import { ArrowUpRight, ExternalLink, PanelsTopLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectCardSurface } from "@/components/projects/project-card-surface";
 import { MemberAvatar } from "@/components/team/member-avatar";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
 import { getPublicMember, type Project } from "@/constants/projects-data";
 import { technologyGroups } from "@/constants/layout-data";
 
@@ -35,14 +36,17 @@ export function ProjectCard({ project }: { project: Project }) {
     project.repository && !project.repository.private
       ? project.repository.url
       : null;
+  const overviewHost = project.overviewUrl
+    ? URL.parse(project.overviewUrl)?.hostname
+    : undefined;
+  const githubOverview =
+    overviewHost === "github.com" || overviewHost === "www.github.com";
+  const githubIcon = (
+    <Image src="/tech/github.svg" width={18} height={18} alt="" />
+  );
 
   return (
-    <Card
-      id={project.id}
-      role="article"
-      aria-labelledby={`${project.id}-title`}
-      className="project-card"
-    >
+    <ProjectCardSurface id={project.id}>
       <div className="project-card__visual">
         <div className="project-card__frame">
           <Image
@@ -118,7 +122,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   aria-label={`${project.title} repository`}
                   title="GitHub repository"
                 >
-                  <Image src="/tech/github.svg" width={18} height={18} alt="" />
+                  {githubIcon}
                 </a>
               )}
               {project.overviewUrl && (
@@ -126,10 +130,20 @@ export function ProjectCard({ project }: { project: Project }) {
                   href={project.overviewUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${project.title} project overview`}
-                  title="Project overview"
+                  aria-label={
+                    githubOverview
+                      ? `${project.title} organization on GitHub`
+                      : `${project.title} project overview`
+                  }
+                  title={
+                    githubOverview ? "GitHub organization" : "Project overview"
+                  }
                 >
-                  <PanelsTopLeft size={18} aria-hidden="true" />
+                  {githubOverview ? (
+                    githubIcon
+                  ) : (
+                    <PanelsTopLeft size={18} aria-hidden="true" />
+                  )}
                 </a>
               )}
               {project.liveUrl && (
@@ -147,6 +161,6 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </CardContent>
-    </Card>
+    </ProjectCardSurface>
   );
 }

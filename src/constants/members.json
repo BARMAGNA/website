@@ -6,12 +6,15 @@
     "location": "Cairo, Egypt",
     "bio": "I connect the experience people see with the systems that make it work. My work spans expressive interfaces, backend services and data-driven business workflows.",
     "avatar": {
-      "src": "/members/mohamed-mahmoud.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357402/mohamed-mahmoud-avatar.webp",
       "alt": "Portrait of Mohamed Mahmoud"
     },
     "skills": ["React", "Next.js", "TypeScript", "Laravel", "Express"],
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/Mohamed-Leo" },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Mohamed-Leo"
+      },
       {
         "label": "LinkedIn",
         "url": "https://www.linkedin.com/in/mohamed-mahmoud90/"
@@ -20,48 +23,81 @@
     "placeholder": false
   },
   {
-    "id": "pending-member-02",
-    "name": null,
-    "role": null,
-    "location": null,
-    "bio": null,
-    "avatar": null,
-    "skills": [],
-    "socials": [],
-    "placeholder": true
+    "id": "omar-elfar",
+    "name": "Omar Elfar",
+    "role": "Frontend Developer",
+    "location": "Cairo, Egypt",
+    "bio": "I turn ideas into intuitive, responsive and engaging web experiences. My work focuses on building modern interfaces that balance visual design, performance and usability.",
+    "avatar": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357728/omar-elfar-avatar.png",
+      "alt": "Portrait of Omar Elfar"
+    },
+    "skills": ["React", "Next.js", "TypeScript"],
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/omarrr14"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/omar-elfar-a91844223/"
+      }
+    ],
+    "placeholder": false
   },
   {
-    "id": "pending-member-03",
-    "name": null,
-    "role": null,
-    "location": null,
-    "bio": null,
-    "avatar": null,
-    "skills": [],
-    "socials": [],
-    "placeholder": true
+    "id": "verena-wahed",
+    "name": "Verena Wahed",
+    "role": "Frontend React Developer",
+    "location": "Cairo, Egypt",
+    "bio": "I build modern, responsive and engaging web experiences using React and Next.js. I enjoy transforming ideas into clean, intuitive interfaces with a strong focus on user experience, performance and creative interactions.",
+    "avatar": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357411/verena-wahed-avatar.png",
+      "alt": "Portrait of Verena Wahed"
+    },
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion",
+      "shadcn/ui"
+    ],
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/verenawahed"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/verena-wahed-375337216/"
+      }
+    ],
+    "placeholder": false
   },
   {
-    "id": "pending-member-04",
-    "name": null,
-    "role": null,
+    "id": "mostafa-tamer",
+    "name": "Mostafa Tamer",
+    "role": "Backend Developer",
     "location": null,
-    "bio": null,
+    "bio": "Mostafa is part of Barmagna’s backend team. More profile details are coming soon.",
     "avatar": null,
     "skills": [],
     "socials": [],
-    "placeholder": true
+    "placeholder": false
   },
   {
-    "id": "pending-member-05",
-    "name": null,
-    "role": null,
+    "id": "dana-madney",
+    "name": "Dana Madney",
+    "role": "Frontend Developer",
     "location": null,
-    "bio": null,
+    "bio": "Dana is part of Barmagna’s frontend team. More profile details are coming soon.",
     "avatar": null,
     "skills": [],
     "socials": [],
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "pending-member-06",

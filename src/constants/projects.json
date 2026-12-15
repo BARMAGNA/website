@@ -19,7 +19,7 @@
       "Tailwind CSS"
     ],
     "image": {
-      "src": "/projects/basic-diet.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797356327/basic-diet.webp",
       "alt": "Basic Diet operations platform project banner"
     },
     "repository": {
@@ -56,7 +56,7 @@
       "Better Auth"
     ],
     "image": {
-      "src": "/projects/noor-elrahma.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797356329/noor-elrahma.webp",
       "alt": "Noor Elrahma charity platform project banner"
     },
     "repository": {
@@ -94,7 +94,7 @@
       "Tailwind CSS"
     ],
     "image": {
-      "src": "/projects/tof-ksa.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797356329/tof-ksa.webp",
       "alt": "TOF-KSA people-counting and analytics project banner"
     },
     "repository": {
@@ -131,7 +131,7 @@
       "GSAP"
     ],
     "image": {
-      "src": "/projects/ministry.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/ministry.webp",
       "alt": "Ministry of Youth and Sports digital platform project banner"
     },
     "repository": {
@@ -163,7 +163,7 @@
     ],
     "technologies": ["Laravel", "PHP", "MySQL", "Blade", "Livewire"],
     "image": {
-      "src": "/projects/bistro-bliss.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/bistro-bliss.webp",
       "alt": "Bistro Bliss restaurant booking and management project banner"
     },
     "repository": {

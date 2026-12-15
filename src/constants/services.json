@@ -1,42 +1,98 @@
 [
   {
+    "id": "service-websites",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-websites.webp",
+    "title": "Websites & digital experiences",
+    "shortTitle": "Websites",
+    "description": "We design and build responsive websites that explain what you offer and make it easy for visitors to take the next step.",
+    "deliverables": [
+      "Company websites",
+      "Product landing pages",
+      "Content-managed sites"
+    ]
+  },
+  {
     "id": "service-products",
-    "image": "https://www.crafterui.com/art/neon-cave-portal-silhouette.jpg",
-    "title": "Web & mobile applications",
-    "shortTitle": "Web & mobile",
-    "description": "We build customer-facing applications and internal tools around the workflows people rely on every day.",
-    "deliverables": ["Customer portals", "Mobile apps", "Operations dashboards"]
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-products.webp",
+    "title": "Web applications & dashboards",
+    "shortTitle": "Web applications",
+    "description": "We build browser-based products and internal tools around the tasks your customers and team do every day.",
+    "deliverables": [
+      "Customer portals",
+      "Operations dashboards",
+      "Internal tools"
+    ]
+  },
+  {
+    "id": "service-mobile",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-mobile.webp",
+    "title": "Mobile applications",
+    "shortTitle": "Mobile apps",
+    "description": "We design and build mobile apps for customers and field teams, connected to the systems they need on the move.",
+    "deliverables": ["Customer apps", "Field workflows", "Mobile interfaces"]
+  },
+  {
+    "id": "service-erp",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-erp.webp",
+    "title": "ERP & business operations",
+    "shortTitle": "ERP systems",
+    "description": "We build software that gives teams a shared view of inventory, orders, and the work that moves them through the business.",
+    "deliverables": [
+      "Inventory tracking",
+      "Order management",
+      "Operational reporting"
+    ]
   },
   {
     "id": "service-systems",
-    "image": "https://www.crafterui.com/art/indigo-liquid-marble.jpg",
-    "title": "APIs & backend systems",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-systems.webp",
+    "title": "APIs, backend & integrations",
     "shortTitle": "APIs & backend",
-    "description": "We build the services behind your product and connect the tools and data your team already uses.",
+    "description": "We build the backend behind your product and connect the tools and data your team already uses.",
     "deliverables": [
       "API development",
       "System integrations",
-      "Data and access models"
+      "Database and access models"
+    ]
+  },
+  {
+    "id": "service-workflows",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-workflows.webp",
+    "title": "Workflow automation",
+    "shortTitle": "Workflow automation",
+    "description": "We connect recurring steps across tools so records stay in sync, approvals reach the right person, and routine handoffs need less manual work.",
+    "deliverables": [
+      "Approval flows",
+      "Data synchronization",
+      "Scheduled tasks"
     ]
   },
   {
     "id": "service-automation",
-    "image": "https://www.crafterui.com/art/prismatic-rift-anime.jpg",
-    "title": "AI & automation",
-    "shortTitle": "AI & automation",
-    "description": "We automate repeatable work and build AI-assisted workflows that keep your team in control of the decisions.",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-automation.webp",
+    "title": "AI-assisted features & tools",
+    "shortTitle": "AI tools",
+    "description": "We add AI where it can help people find information, process documents, or draft outputs they can review before using.",
     "deliverables": [
-      "Workflow automation",
       "Document processing",
-      "AI-assisted tools"
+      "Knowledge assistants",
+      "Human review workflows"
     ]
   },
   {
     "id": "service-motion",
-    "image": "https://www.crafterui.com/art/rocket-launch-gradient.jpg",
-    "title": "Motion & digital production",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-motion.webp",
+    "title": "Motion design & interactive 3D",
     "shortTitle": "Motion & 3D",
-    "description": "We design motion and interactive visuals to explain how products work and give digital experiences a distinct identity.",
-    "deliverables": ["Interface motion", "Interactive 3D", "Product explainers"]
+    "description": "We use motion to explain interactions and create 3D experiences visitors can explore directly in the browser.",
+    "deliverables": ["Interface motion", "Interactive 3D", "Animated visuals"]
+  },
+  {
+    "id": "service-production",
+    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-production.webp",
+    "title": "Video & digital production",
+    "shortTitle": "Video production",
+    "description": "We turn product ideas and features into clear visual stories for demos, launches, and websites.",
+    "deliverables": ["Product explainers", "Demo videos", "Video editing"]
   }
 ]

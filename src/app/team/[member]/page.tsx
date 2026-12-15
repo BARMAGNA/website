@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
+import { MemberAvatar } from "@/components/team/member-avatar";
 import FadeContent from "@/components/ui/fade-content";
 import { getPublicMember, members, projects } from "@/constants/projects-data";
 
@@ -45,15 +45,12 @@ export default async function TeamMemberPage({
           <ArrowLeft size={16} aria-hidden="true" /> Back to the team
         </Link>
         <FadeContent className="team-profile__intro">
-          {member.avatar && (
-            <Image
-              src={member.avatar.src}
-              alt={member.avatar.alt}
-              width={280}
-              height={280}
-              className="member-avatar team-profile__portrait"
-            />
-          )}
+          <MemberAvatar
+            member={member}
+            alt={member.avatar?.alt}
+            size={280}
+            className="team-profile__portrait"
+          />
           <div>
             <p className="project-card__category">{member.role}</p>
             <h1>{member.name}</h1>
