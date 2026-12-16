@@ -51,6 +51,7 @@ export function Bento2Tile({
         data-revealed={revealed}
         data-active={active}
         delay={delay}
+        blur={false}
         onStart={() => setRevealed(true)}
         onReducedMotion={() => setRevealed(false)}
       >

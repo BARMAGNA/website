@@ -1,12 +1,19 @@
-import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
 import { AboutSection } from "@/components/sections/about";
+import { ContactSection } from "@/components/sections/contact";
 import { ProjectsSection } from "@/components/sections/projects";
 import { ServicesSection } from "@/components/sections/services";
-import { TeamDirectory } from "@/components/team/team-directory";
-import FadeContent from "@/components/ui/fade-content";
+import { TeamSection } from "@/components/sections/team";
 import { studioPages } from "@/constants/layout-data";
+
+const sections = {
+  about: AboutSection,
+  projects: ProjectsSection,
+  services: ServicesSection,
+  team: TeamSection,
+  contact: ContactSection,
+};
 
 export function generateStaticParams() {
   return studioPages.map(({ slug }) => ({ page: slug }));
@@ -23,41 +30,13 @@ export default async function StudioPage({ params }: PageProps<"/[page]">) {
   const { page } = await params;
   const content = studioPages.find(({ slug }) => slug === page);
   if (!content) notFound();
+  const Section = sections[content.slug];
 
   return (
     <div className="studio-home min-h-svh">
       <Navbar />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className={
-          content.slug === "about" ||
-          content.slug === "projects" ||
-          content.slug === "services"
-            ? "studio-page"
-            : "studio-container studio-page"
-        }
-      >
-        {content.slug === "about" ? (
-          <AboutSection standalone />
-        ) : content.slug === "projects" ? (
-          <ProjectsSection standalone />
-        ) : content.slug === "services" ? (
-          <ServicesSection standalone />
-        ) : (
-          <FadeContent as="header" stagger={0.075}>
-            <p className="hero__discipline">BARMAGNA</p>
-            <h1>{content.title}</h1>
-            <p>{content.intro}</p>
-            {"link" in content && (
-              <a href={content.link.href}>
-                {content.link.label}{" "}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-          </FadeContent>
-        )}
-        {page === "team" && <TeamDirectory />}
+      <main id="main-content" tabIndex={-1} className="studio-page">
+        <Section standalone />
       </main>
     </div>
   );

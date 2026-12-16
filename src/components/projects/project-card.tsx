@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProjectCardSurface } from "@/components/projects/project-card-surface";
 import { MemberAvatar } from "@/components/team/member-avatar";
 import { CardContent } from "@/components/ui/card";
+import { AvatarStack } from "@/components/ui/xevrion-avatar-stack";
 import { getPublicMember, type Project } from "@/constants/projects-data";
 import { technologyGroups } from "@/constants/layout-data";
 
@@ -30,7 +31,7 @@ const technologyShortNames: Readonly<Record<string, string>> = {
 export function ProjectCard({ project }: { project: Project }) {
   const credits = project.members.flatMap(({ memberId, role }) => {
     const member = getPublicMember(memberId);
-    return member ? [{ member, role }] : [];
+    return member?.name ? [{ member, role, name: member.name }] : [];
   });
   const repositoryUrl =
     project.repository && !project.repository.private
@@ -92,26 +93,37 @@ export function ProjectCard({ project }: { project: Project }) {
           project.overviewUrl ||
           project.liveUrl) && (
           <div className="project-card__footer">
-            {credits.length > 0 && (
-              <ul
-                className="project-card__contributors"
-                aria-label="Contributors"
-              >
-                {credits.map(({ member, role }) => (
-                  <li key={member.id}>
-                    <Link
-                      href={`/team/${member.id}`}
-                      className="project-card__contributor"
-                      aria-label={`View ${member.name}'s profile`}
-                      title={role}
-                    >
-                      <MemberAvatar member={member} />
-                      <span>{member.name}</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            {credits.length > 1 ? (
+              <AvatarStack
+                label="Contributors"
+                people={credits.map(({ member, name }) => ({
+                  name,
+                  href: `/team/${member.id}`,
+                  avatar: member.avatar?.src,
+                }))}
+              />
+            ) : (
+              credits.length === 1 && (
+                <ul
+                  className="project-card__contributors"
+                  aria-label="Contributors"
+                >
+                  {credits.map(({ member, role, name }) => (
+                    <li key={member.id}>
+                      <Link
+                        href={`/team/${member.id}`}
+                        className="project-card__contributor"
+                        aria-label={`View ${name}'s profile`}
+                        title={role}
+                      >
+                        <MemberAvatar member={member} />
+                        <span>{name}</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )
             )}
             <div className="project-card__actions">
               {repositoryUrl && (

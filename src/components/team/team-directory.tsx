@@ -1,28 +1,31 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { MemberAvatar } from "@/components/team/member-avatar";
-import FadeContent from "@/components/ui/fade-content";
+import {
+  TeamLanyardRail,
+  type LanyardMember,
+} from "@/components/ui/team-lanyard-rail";
 import { members } from "@/constants/projects-data";
 
 export function TeamDirectory() {
-  const publishedMembers = members.filter(
-    ({ name, placeholder }) => name && !placeholder,
-  );
+  const items = members.flatMap<LanyardMember>((member) => {
+    if (member.placeholder || !member.name || !member.role) return [];
+
+    return [
+      {
+        id: member.id,
+        name: member.name,
+        role: member.role,
+        image: member.avatar?.src,
+        bio: member.bio ?? undefined,
+        links: [{ label: "View profile", href: `/team/${member.id}` }],
+      },
+    ];
+  });
 
   return (
-    <ul className="team-directory" aria-label="Team members">
-      {publishedMembers.map((member) => (
-        <FadeContent as="li" key={member.id}>
-          <Link href={`/team/${member.id}`} className="team-directory__link">
-            <MemberAvatar member={member} size={52} />
-            <span>
-              <strong>{member.name}</strong>
-              <span>{member.role}</span>
-            </span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </FadeContent>
-      ))}
-    </ul>
+    <TeamLanyardRail
+      className="studio-team__rail"
+      aria-label="Team badges"
+      items={items}
+      caption="Select a badge to see the person behind it."
+    />
   );
 }

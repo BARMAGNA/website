@@ -6,7 +6,7 @@
     "location": "Cairo, Egypt",
     "bio": "I connect the experience people see with the systems that make it work. My work spans expressive interfaces, backend services and data-driven business workflows.",
     "avatar": {
-      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357402/mohamed-mahmoud-avatar.webp",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/mohamed-mahmoud-avatar.webp",
       "alt": "Portrait of Mohamed Mahmoud"
     },
     "skills": ["React", "Next.js", "TypeScript", "Laravel", "Express"],
@@ -29,7 +29,7 @@
     "location": "Cairo, Egypt",
     "bio": "I turn ideas into intuitive, responsive and engaging web experiences. My work focuses on building modern interfaces that balance visual design, performance and usability.",
     "avatar": {
-      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357728/omar-elfar-avatar.png",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/omar-elfar-avatar.webp",
       "alt": "Portrait of Omar Elfar"
     },
     "skills": ["React", "Next.js", "TypeScript"],
@@ -52,7 +52,7 @@
     "location": "Cairo, Egypt",
     "bio": "I build modern, responsive and engaging web experiences using React and Next.js. I enjoy transforming ideas into clean, intuitive interfaces with a strong focus on user experience, performance and creative interactions.",
     "avatar": {
-      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797357411/verena-wahed-avatar.png",
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/verena-wahed-avatar.webp",
       "alt": "Portrait of Verena Wahed"
     },
     "skills": [
@@ -78,11 +78,43 @@
     "placeholder": false
   },
   {
+    "id": "sama-tarek",
+    "name": "Sama Tarek",
+    "role": "Full-Stack Developer",
+    "location": "Cairo, Egypt",
+    "bio": "I build responsive and user-friendly web applications, connecting thoughtful UI design with clean and maintainable code. My experience spans React.js, Next.js, JavaScript, and backend technologies, with a focus on creating reusable components and seamless user experiences.",
+    "avatar": null,
+    "skills": [
+      "React.js",
+      "Next.js",
+      "JavaScript",
+      "TypeScript",
+      "Redux",
+      "Tailwind CSS",
+      "Node.js",
+      "PHP",
+      "REST APIs",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/sama12tarek"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sama-tarek3/"
+      }
+    ],
+    "placeholder": false
+  },
+  {
     "id": "mostafa-tamer",
     "name": "Mostafa Tamer",
     "role": "Backend Developer",
     "location": null,
-    "bio": "Mostafa is part of Barmagna’s backend team. More profile details are coming soon.",
+    "bio": null,
     "avatar": null,
     "skills": [],
     "socials": [],
@@ -93,7 +125,7 @@
     "name": "Dana Madney",
     "role": "Frontend Developer",
     "location": null,
-    "bio": "Dana is part of Barmagna’s frontend team. More profile details are coming soon.",
+    "bio": null,
     "avatar": null,
     "skills": [],
     "socials": [],

@@ -1,4 +1,5 @@
 import { aboutData } from "@/constants/about-data";
+import { contactData } from "@/constants/contact-data";
 
 export const brandWordmarkUrl =
   "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-logo-light.png";
@@ -25,6 +26,12 @@ export const navData = [
   { label: "Meet the team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+export const teamSection = {
+  title: "Meet the team",
+  summary:
+    "We bring together frontend, backend and creative disciplines to design and build as one team.",
+} as const;
 
 export const heroDisciplines = [
   "Software engineering studio",
@@ -124,17 +131,11 @@ export const studioPages = [
   },
   {
     slug: "team",
-    title: "Meet the team",
-    summary:
-      "We bring together frontend, backend and creative disciplines to design and build as one team.",
-    intro:
-      "Our work spans product interfaces, software systems, and creative production.",
+    ...teamSection,
   },
   {
     slug: "contact",
-    title: "Contact",
-    summary: "Tell us what you want to build or where you need a hand.",
-    intro: "Find Barmagna on GitHub for our public projects and team profile.",
-    link: { label: "Barmagna on GitHub", href: "https://github.com/BARMAGNA" },
+    title: contactData.title,
+    summary: contactData.summary,
   },
 ] as const;

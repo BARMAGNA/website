@@ -53,7 +53,7 @@ export function ProjectsSection({
       >
         {displayedProjects.map((project) => (
           <ScrollStackItem key={project.id}>
-            <FadeContent exit={false}>
+            <FadeContent exit={false} blur={false}>
               <ProjectCard project={project} />
             </FadeContent>
           </ScrollStackItem>

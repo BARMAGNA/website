@@ -40,8 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col">
-        <SmoothScroll />
         {children}
+        <SmoothScroll />
       </body>
     </html>
   );

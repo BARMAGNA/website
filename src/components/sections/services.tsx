@@ -38,9 +38,9 @@ export function ServicesSection({
           {serviceSection.summary}
         </FadeContent>
       </header>
-      <div className="h-svh w-full">
+      <FadeContent className="h-svh w-full" blur={false}>
         <WorksWheel items={items} label="Our services" action="View" />
-      </div>
+      </FadeContent>
       {standalone && (
         <div className="studio-container grid gap-x-16 gap-y-10 pt-12 sm:grid-cols-2">
           {services.map((service) => (

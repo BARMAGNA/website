@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layouts/navbar";
-import { MemberAvatar } from "@/components/team/member-avatar";
 import FadeContent from "@/components/ui/fade-content";
+import ProfileCard from "@/components/ui/profile-card";
 import { getPublicMember, members, projects } from "@/constants/projects-data";
 
 export function generateStaticParams() {
@@ -29,9 +30,12 @@ export default async function TeamMemberPage({
 }: PageProps<"/team/[member]">) {
   const member = getPublicMember((await params).member);
   if (!member?.name) notFound();
-  const contributions = projects.filter(({ members }) =>
-    members.some(({ memberId }) => memberId === member.id),
-  );
+  const contributions = projects.flatMap((project) => {
+    const credit = project.members.find(
+      ({ memberId }) => memberId === member.id,
+    );
+    return credit ? [{ project, role: credit.role }] : [];
+  });
 
   return (
     <div className="studio-home min-h-svh">
@@ -41,26 +45,47 @@ export default async function TeamMemberPage({
         tabIndex={-1}
         className="studio-container studio-page team-profile"
       >
-        <Link href="/team" className="team-profile__back">
-          <ArrowLeft size={16} aria-hidden="true" /> Back to the team
-        </Link>
-        <FadeContent className="team-profile__intro">
-          <MemberAvatar
-            member={member}
-            alt={member.avatar?.alt}
-            size={280}
-            className="team-profile__portrait"
-          />
-          <div>
-            <p className="project-card__category">{member.role}</p>
-            <h1>{member.name}</h1>
+        <FadeContent trigger="mount">
+          <Link href="/team" className="team-profile__back">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to the team
+          </Link>
+        </FadeContent>
+        <header className="team-profile__intro" aria-labelledby="member-name">
+          <FadeContent
+            trigger="mount"
+            className="team-profile__card"
+            delay={0.08}
+            blur={false}
+          >
+            <ProfileCard
+              name={member.name}
+              title={member.role ?? ""}
+              avatarUrl={member.avatar?.src}
+              showUserInfo={false}
+              backdropColor="#192722"
+              tiltStrength={7}
+              parallax={5}
+              radius={20}
+              glare={0.3}
+            />
+          </FadeContent>
+          <FadeContent
+            trigger="mount"
+            className="team-profile__identity"
+            stagger={0.09}
+            delay={0.18}
+          >
+            {member.role && (
+              <p className="project-card__category">{member.role}</p>
+            )}
+            <h1 id="member-name">{member.name}</h1>
             {member.location && (
               <p className="team-profile__location">
                 <MapPin size={15} aria-hidden="true" />
                 {member.location}
               </p>
             )}
-            {member.bio && <p>{member.bio}</p>}
+            {member.bio && <p className="team-profile__bio">{member.bio}</p>}
             {member.socials.length > 0 && (
               <ul className="team-profile__links" aria-label="Social profiles">
                 {member.socials.map(({ label, url }) => (
@@ -72,8 +97,8 @@ export default async function TeamMemberPage({
                 ))}
               </ul>
             )}
-          </div>
-        </FadeContent>
+          </FadeContent>
+        </header>
         {member.skills.length > 0 && (
           <FadeContent
             as="section"
@@ -96,11 +121,24 @@ export default async function TeamMemberPage({
           >
             <h2 id="member-projects">Project contributions</h2>
             <ul className="team-profile__projects">
-              {contributions.map((project) => (
+              {contributions.map(({ project, role }) => (
                 <li key={project.id}>
                   <Link href={`/projects#${project.id}`}>
-                    <span>{project.title}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <div className="team-profile__project-image">
+                      <Image
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        fill
+                        sizes="(max-width: 640px) 90vw, 40vw"
+                      />
+                    </div>
+                    <div className="team-profile__project-copy">
+                      <div>
+                        <h3>{project.title}</h3>
+                        <p>{role}</p>
+                      </div>
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </div>
                   </Link>
                 </li>
               ))}

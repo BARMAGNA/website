@@ -163,6 +163,56 @@
   margin-inline: auto;
 }
 
+.studio-back-to-top {
+  @apply invisible pointer-events-none fixed z-30 translate-y-2 scale-95 opacity-0 transition-[opacity,translate,scale,visibility] duration-250 ease-out motion-reduce:transform-none motion-reduce:transition-none;
+  inset-inline-end: max(clamp(1rem, 2vw, 2rem), env(safe-area-inset-right));
+  inset-block-end: max(clamp(1rem, 2vw, 2rem), env(safe-area-inset-bottom));
+}
+
+.studio-back-to-top:dir(rtl) {
+  inset-inline-end: max(clamp(1rem, 2vw, 2rem), env(safe-area-inset-left));
+}
+
+.studio-back-to-top[data-visible] {
+  @apply pointer-events-auto visible translate-y-0 scale-100 opacity-100;
+}
+
+.page-entrance:is([data-page-stage="intro"], [data-page-stage="scene"])
+  ~ .studio-back-to-top {
+  @apply invisible pointer-events-none opacity-0 transition-none;
+}
+
+.studio-back-to-top__control {
+  @apply relative grid size-13 cursor-pointer place-items-center rounded-full text-(--brand-ivory) shadow-[0_5px_20px_rgb(0_0_0/35%)] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-sage) motion-safe:transition-colors sm:size-14;
+  background-color: color-mix(
+    in oklab,
+    var(--brand-graphite) 88%,
+    var(--brand-sage)
+  );
+}
+
+.studio-back-to-top__control:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--brand-graphite) 77%,
+    var(--brand-sage)
+  );
+}
+
+.studio-back-to-top__ring {
+  @apply pointer-events-none absolute inset-0 size-full -rotate-90 fill-none text-(--brand-sage);
+}
+
+.studio-back-to-top__arrow {
+  @apply relative motion-safe:transition-transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-back-to-top__control:hover .studio-back-to-top__arrow {
+    translate: 0 -2px;
+  }
+}
+
 .page-intro {
   position: fixed;
   z-index: 100;
@@ -482,67 +532,8 @@
   opacity: 1 !important;
 }
 
-.studio-section {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) 1.25fr;
-  gap: 1rem 2.5rem;
-  align-items: start;
-  padding-block: clamp(1.8rem, 4vw, 3.6rem);
-  scroll-margin-top: 7.55rem;
-}
-
-.studio-overview {
-  padding-block-end: 5rem;
-}
-
 .studio-page {
   @apply py-32;
-}
-
-.studio-page > header {
-  @apply max-w-3xl pb-12;
-}
-
-.studio-page > header h1 {
-  @apply mb-5 text-5xl leading-none font-semibold tracking-tight sm:text-7xl;
-}
-
-.studio-page > header > p:last-of-type {
-  @apply max-w-[60ch] text-lg leading-relaxed text-[var(--studio-muted)];
-}
-
-.studio-page > header > a {
-  @apply mt-6 inline-flex items-center gap-2 text-[var(--brand-sage)] hover:underline;
-}
-
-.studio-section h2 {
-  font-size: clamp(1.6rem, 3.4vw, 3.15rem);
-  font-weight: 630;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
-}
-.studio-section p,
-.studio-section ul {
-  max-width: 36rem;
-  color: var(--studio-muted);
-  line-height: 1.6;
-}
-.studio-section ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 1rem;
-}
-.studio-section li {
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--studio-line);
-}
-.studio-section a {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  min-height: 2.75rem;
-  gap: 0.5rem;
-  color: var(--studio-sage);
 }
 
 /* About introduction and Bento 2 tiles. */
@@ -1280,53 +1271,261 @@
   @apply grid size-(--member-avatar-size) place-items-center text-xs font-medium text-[var(--studio-ivory)];
 }
 
-.team-directory {
-  @apply grid max-w-4xl gap-3 sm:grid-cols-2;
+.studio-team__rail {
+  @apply block w-full max-w-none border-y border-(--studio-line) pt-5 sm:pt-8;
+  --card-foreground: var(--studio-ivory);
+  --muted: color-mix(in oklab, var(--studio-sage) 14%, var(--studio-bg));
+  --muted-foreground: var(--studio-muted);
+  --border: var(--studio-line);
+  --ring: var(--studio-sage);
+  --chart-1: var(--studio-sage);
+  --chart-2: color-mix(in oklab, var(--studio-sage) 64%, var(--studio-bg));
+  --chart-3: color-mix(in oklab, var(--brand-amber) 72%, var(--studio-sage));
+  --chart-4: color-mix(in oklab, var(--studio-sage) 42%, var(--studio-bg));
+  --chart-5: color-mix(in oklab, var(--brand-amber) 68%, var(--studio-bg));
 }
 
-.team-directory__link {
-  @apply grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-[var(--studio-line)] bg-[#171f1b] p-4 hover:border-[var(--studio-sage)];
+/* Contact section and email draft form. */
+.studio-contact-section {
+  background: radial-gradient(
+    ellipse at 28% 0%,
+    color-mix(in oklab, var(--studio-sage) 7%, transparent),
+    transparent 65%
+  );
 }
 
-.team-directory__link > span {
-  @apply grid gap-1;
+.studio-contact {
+  @apply relative isolate grid items-start gap-y-6 pt-6 sm:pt-8 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16;
 }
 
-.team-directory__link > span > span {
-  @apply text-sm text-[var(--studio-muted)];
+.studio-contact__intro,
+.studio-contact__panel {
+  @apply min-w-0;
 }
 
-.team-directory__link > svg {
-  @apply text-[var(--studio-sage)];
+@media (width >= 64rem) {
+  .studio-contact {
+    grid-template-areas: "intro form" "map form";
+    grid-template-rows: auto 1fr;
+  }
+
+  .studio-contact__intro {
+    grid-area: intro;
+  }
+  .studio-contact__panel {
+    grid-area: form;
+  }
+  .studio-contact__location {
+    grid-area: map;
+  }
+}
+
+.studio-contact > .section-backdrop {
+  font-size: clamp(3rem, 15.2vw, 17rem);
+}
+
+.studio-contact__eyebrow {
+  @apply mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3.5 py-2 font-mono text-[0.65rem] font-medium tracking-[0.15em] text-(--studio-sage) uppercase sm:mb-7;
+}
+
+.studio-contact .section-heading {
+  font-size: clamp(2.35rem, 5.4vw, 5.65rem);
+  line-height: 1.03;
+}
+
+.studio-contact__summary {
+  @apply mt-5 max-w-[49ch] text-base leading-relaxed text-pretty text-(--studio-muted) sm:mt-7 sm:text-lg;
+}
+
+.studio-contact__channels {
+  @apply mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3;
+}
+
+.studio-contact__channels a {
+  @apply relative flex min-h-27 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-(--studio-line) bg-card px-2 py-4 text-center hover:border-primary/65 hover:bg-primary/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:transition-colors sm:min-h-30 sm:rounded-[1.25rem] sm:px-4;
+}
+
+.studio-contact__channels strong {
+  @apply text-sm font-semibold text-(--studio-ivory);
+}
+
+.studio-contact__channels a > span {
+  @apply max-w-full text-xs wrap-anywhere text-(--studio-muted) sm:text-sm;
+}
+
+.studio-contact__channel-icon {
+  @apply mb-1 size-6 text-(--studio-sage);
+}
+
+.studio-contact__channel-arrow {
+  @apply absolute end-3 top-3 size-3 text-(--studio-sage);
+}
+
+.studio-contact__location {
+  @apply min-w-0 rounded-2xl border border-(--studio-line) bg-card/35 p-4 sm:rounded-[1.25rem] sm:p-5;
+}
+
+.studio-contact__location figcaption {
+  @apply flex items-center gap-2 font-mono text-[0.68rem] tracking-wider text-(--studio-muted) uppercase;
+}
+
+.studio-contact__location figcaption svg {
+  @apply text-(--brand-amber);
+}
+
+.studio-contact__map {
+  @apply relative mx-auto mt-3 aspect-[2000/857] max-w-[32rem];
+}
+
+.studio-contact__map::before {
+  @apply absolute inset-0 opacity-65;
+  content: "";
+  background: radial-gradient(
+      circle,
+      var(--studio-sage) 0.7px,
+      transparent 1.2px
+    )
+    0 0 / 4px 4px;
+  mask: url("/contact/world-map.svg") center / contain no-repeat;
+}
+
+.studio-contact__map-dot {
+  @apply absolute top-[36%] left-[57.6%] grid size-2 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-amber);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--brand-amber) 65%, transparent);
+}
+
+.studio-contact__map-dot::before {
+  @apply absolute size-5 rounded-full border border-(--brand-amber)/45 motion-safe:animate-ping;
+  content: "";
+  animation-duration: 2.8s;
+}
+
+.studio-contact__form {
+  @apply relative isolate grid min-w-0 gap-5 rounded-2xl border border-primary/45 p-5 focus-within:border-primary/75 sm:gap-6 sm:rounded-3xl sm:p-8 xl:p-10;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in oklab, var(--studio-sage) 14%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(145deg, var(--card), var(--studio-bg));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--studio-sage) 10%, transparent),
+    0 14px 55px -34px color-mix(in oklab, var(--studio-sage) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--studio-ivory) 9%, transparent);
+}
+
+.studio-contact__form::before {
+  @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit];
+  content: "";
+  --contact-grid-line: color-mix(in oklab, var(--studio-sage) 6%, transparent);
+  background-image:
+    linear-gradient(to right, var(--contact-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--contact-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(#000, transparent 75%);
+}
+
+.studio-contact__electric {
+  @apply pointer-events-none absolute top-1/2 left-1/2 z-10 block size-0 -translate-x-1/2 -translate-y-1/2 text-(--studio-sage) motion-reduce:hidden;
+}
+
+.studio-contact__form-title {
+  @apply border-b border-(--studio-line) pb-4 font-mono text-xs font-medium tracking-[0.11em] text-(--studio-sage) uppercase sm:pb-5;
+}
+
+.studio-contact__fields {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.studio-contact__field {
+  @apply grid min-w-0 content-start gap-2 text-sm;
+}
+
+.studio-contact__field:nth-child(n + 3) {
+  @apply sm:col-span-2;
+}
+
+.studio-contact__field label {
+  @apply font-medium text-(--studio-ivory);
+}
+
+.studio-contact__field :is(input, textarea) {
+  @apply min-h-12 w-full rounded-xl border border-(--studio-line) bg-(--studio-bg) px-3.5 py-2.5 text-base text-(--studio-ivory) placeholder:text-(--studio-muted)/75 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary/70;
+}
+
+.studio-contact__field textarea {
+  @apply min-h-36 resize-y sm:min-h-40;
+}
+
+.studio-contact__field [aria-invalid="true"] {
+  @apply border-red-300/55;
+}
+
+.studio-contact__field p {
+  @apply text-red-300;
+}
+
+.studio-contact__actions {
+  @apply grid justify-items-start gap-1;
+}
+
+.studio-contact__submit {
+  @apply h-13 w-full border-primary/60 bg-primary/10 text-(--studio-ivory);
+}
+
+.studio-contact__submit > span:last-child > svg {
+  @apply absolute end-0;
+}
+
+.studio-contact__actions > a {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-(--studio-sage) underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+}
+
+.studio-contact__hint {
+  @apply -mt-2 text-sm leading-relaxed text-(--studio-muted);
+}
+
+.studio-contact__hint a {
+  @apply font-medium text-(--studio-sage) underline underline-offset-3;
 }
 
 .team-profile {
-  @apply max-w-5xl;
+  @apply max-w-6xl;
 }
 
 .team-profile__intro {
-  @apply mt-5 grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-9;
+  @apply mt-7 grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12 lg:gap-16;
 }
 
-.team-profile__portrait {
-  @apply size-32 rounded-2xl sm:size-46 lg:size-52;
+.team-profile__card {
+  @apply relative isolate flex min-w-0 justify-center rounded-3xl px-4 py-7 sm:px-7 sm:py-9;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--studio-sage) 17%, transparent),
+    transparent 72%
+  );
 }
 
-.team-profile__portrait.member-avatar--initials {
-  @apply text-3xl sm:text-4xl;
+.team-profile__card .profile-card {
+  @apply w-full max-w-[21.25rem];
 }
 
-.team-profile__intro h1 {
-  @apply mt-2 text-4xl leading-none font-semibold tracking-tight sm:text-6xl;
+.team-profile__identity h1 {
+  @apply mt-3 text-balance font-semibold tracking-[-0.055em];
+  font-size: clamp(2.65rem, 6vw, 5.4rem);
+  line-height: 0.98;
 }
 
-.team-profile__intro p:not(.project-card__category) {
-  @apply mt-3 max-w-[60ch] leading-relaxed text-[var(--studio-muted)];
+.team-profile__bio {
+  @apply mt-5 max-w-[60ch] text-base leading-relaxed text-pretty text-(--studio-muted) sm:text-lg;
 }
 
-.team-profile__location,
-.team-profile__links a,
-.team-profile__projects a {
+.team-profile__location {
+  @apply mt-5 flex items-center gap-2 text-sm text-(--studio-sage);
+}
+
+.team-profile__links a {
   @apply flex items-center gap-2;
 }
 
@@ -1346,19 +1545,43 @@
 }
 
 .team-profile__section {
-  @apply mt-9 border-t border-[var(--studio-line)] pt-5;
+  @apply mt-10 border-t border-(--studio-line) pt-6 sm:mt-14;
 }
 
 .team-profile__section h2 {
-  @apply text-xl font-semibold;
+  @apply text-2xl font-semibold tracking-tight sm:text-3xl;
 }
 
 .team-profile__projects {
-  @apply mt-3 grid gap-2 sm:grid-cols-2;
+  @apply mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
 }
 
 .team-profile__projects a {
-  @apply min-h-11 justify-between rounded-lg border border-[var(--studio-line)] px-3 text-sm;
+  @apply flex h-full flex-col overflow-hidden rounded-2xl border border-(--studio-line) bg-card hover:border-primary/65 motion-safe:transition-colors;
+}
+
+.team-profile__project-image {
+  @apply relative aspect-video overflow-hidden bg-(--studio-bg);
+}
+
+.team-profile__project-image img {
+  @apply object-cover;
+}
+
+.team-profile__project-copy {
+  @apply flex items-start justify-between gap-3 p-4;
+}
+
+.team-profile__project-copy h3 {
+  @apply text-lg font-semibold tracking-tight;
+}
+
+.team-profile__project-copy p {
+  @apply mt-1 text-sm leading-snug text-(--studio-muted);
+}
+
+.team-profile__project-copy svg {
+  @apply mt-1 shrink-0 text-(--studio-sage);
 }
 
 @keyframes workflow-sheet-arrive {
@@ -1467,10 +1690,6 @@
     height: 2.75rem;
     padding-inline: 0.68rem;
     font-size: 0.75rem;
-  }
-  .studio-section,
-  .studio-section ul {
-    grid-template-columns: 1fr;
   }
 }
 @media (width < 345px) {
@@ -1964,5 +2183,391 @@
 @media (width < 360px) {
   .hero-globe {
     --globe-size: min(143vw, 100svh);
+  }
+}
+
+/* React Bits ProfileCard */
+.profile-card {
+  --pc-light-x: 50%;
+  --pc-light-y: 50%;
+  --pc-pointer-x: 50%;
+  --pc-pointer-y: 50%;
+  --pc-band-x: 50%;
+  --pc-band-y: 50%;
+  --pc-reach: 0;
+  --pc-rotate-x: 0deg;
+  --pc-rotate-y: 0deg;
+  --pc-shift-x: 0px;
+  --pc-shift-y: 0px;
+  --pc-tilt: 0;
+  --pc-active: 0;
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  perspective: 1000px;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: calc(var(--pc-radius) + 10px);
+  background: var(--pc-frame);
+  box-shadow: var(--pc-frame-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  transform: rotateX(var(--pc-rotate-x)) rotateY(var(--pc-rotate-y));
+  will-change: transform;
+}
+
+.profile-card__tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pc-radius);
+  background: var(--pc-backdrop);
+  box-shadow: var(--pc-tile-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.profile-card__sheen,
+.profile-card__holo,
+.profile-card__scrim,
+.profile-card__tile-rim,
+.profile-card__glare,
+.profile-card__shade,
+.profile-card__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.profile-card__sheen {
+  background: radial-gradient(
+    farthest-corner circle at calc(var(--pc-light-x) - 10px)
+      calc(var(--pc-light-y) - 10px),
+    var(--pc-sheen) 0%,
+    transparent 55%
+  );
+  opacity: calc(var(--pc-holo) * var(--pc-active));
+}
+
+.profile-card__holo {
+  --pc-spectrum: repeating-linear-gradient(
+    0deg,
+    hsl(2, 100%, 73%) 5%,
+    hsl(53, 100%, 69%) 10%,
+    hsl(93, 100%, 69%) 15%,
+    hsl(176, 100%, 76%) 20%,
+    hsl(228, 100%, 74%) 25%,
+    hsl(260, 100%, 76%) 30%,
+    hsl(2, 100%, 73%) 35%
+  );
+  --pc-bars: repeating-linear-gradient(
+    -45deg,
+    #0e152e 0%,
+    hsl(180, 10%, 60%) 3.8%,
+    hsl(180, 29%, 66%) 4.5%,
+    hsl(180, 10%, 60%) 5.2%,
+    #0e152e 10%,
+    #0e152e 12%
+  );
+  --pc-falloff: radial-gradient(
+    farthest-corner circle at var(--pc-pointer-x) var(--pc-pointer-y),
+    hsla(0, 0%, 0%, 0.1) 12%,
+    hsla(0, 0%, 0%, 0.15) 20%,
+    hsla(0, 0%, 0%, 0.25) 120%
+  );
+  background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+  background-position:
+    0 var(--pc-band-y),
+    var(--pc-band-x) var(--pc-band-y),
+    center;
+  background-size:
+    500% 500%,
+    300% 300%,
+    200% 200%;
+  background-blend-mode: color, hard-light;
+  mix-blend-mode: var(--pc-blend);
+  filter: brightness(calc(0.66 + 0.19 * var(--pc-active)))
+    contrast(calc(1.33 + 0.17 * var(--pc-active)))
+    saturate(calc(0.33 + 0.17 * var(--pc-active))) var(--pc-holo-filter);
+  opacity: calc(
+    var(--pc-holo) * var(--pc-holo-gain) * (0.5 + 0.5 * var(--pc-active))
+  );
+  -webkit-mask-image: var(--pc-pattern);
+  -webkit-mask-size: var(--pc-pattern-size);
+  -webkit-mask-position: calc(50% - var(--pc-shift-x) * 1.5)
+    calc(65% - var(--pc-shift-y) * 1.5);
+  -webkit-mask-repeat: repeat;
+  mask-image: var(--pc-pattern);
+  mask-size: var(--pc-pattern-size);
+  mask-position: calc(50% - var(--pc-shift-x) * 1.5)
+    calc(65% - var(--pc-shift-y) * 1.5);
+  mask-repeat: repeat;
+}
+
+.profile-card__holo-glow,
+.profile-card__holo-shift {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--pc-active) * var(--pc-holo-detail));
+}
+
+.profile-card__holo-glow {
+  background-image:
+    linear-gradient(
+      45deg,
+      hsl(176, 100%, 76%),
+      hsl(228, 100%, 74%),
+      hsl(260, 100%, 76%),
+      hsl(2, 100%, 73%),
+      hsl(53, 100%, 69%),
+      hsl(93, 100%, 69%)
+    ),
+    radial-gradient(
+      circle at var(--pc-pointer-x) var(--pc-pointer-y),
+      hsl(0, 0%, 70%) 0%,
+      hsla(0, 0%, 30%, 0.2) 90%
+    ),
+    var(--pc-grain);
+  background-size:
+    250% 250%,
+    100% 100%,
+    220px 220px;
+  background-position:
+    var(--pc-pointer-x) var(--pc-pointer-y),
+    center,
+    0 0;
+  background-blend-mode: color-dodge;
+  filter: brightness(calc(2 - var(--pc-reach)))
+    contrast(calc(var(--pc-reach) + 2)) saturate(calc(0.5 + var(--pc-reach)));
+  mix-blend-mode: luminosity;
+}
+
+.profile-card__holo-shift {
+  background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+  background-position:
+    0 var(--pc-band-y),
+    calc(var(--pc-band-x) * 0.4) calc(var(--pc-band-y) * 0.5),
+    center;
+  background-size:
+    200% 300%,
+    700% 700%,
+    100% 100%;
+  background-blend-mode: color, hard-light;
+  mix-blend-mode: difference;
+  filter: brightness(0.8) contrast(1.5);
+}
+
+.profile-card__photo {
+  position: absolute;
+  inset: calc(var(--pc-parallax) * -1);
+  width: calc(100% + var(--pc-parallax) * 2);
+  height: calc(100% + var(--pc-parallax) * 2);
+  object-fit: cover;
+  object-position: center 38%;
+  transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.profile-card__initials {
+  @apply absolute inset-0 grid place-items-center font-mono font-medium text-(--studio-sage);
+  font-size: clamp(3.2rem, 10vw, 6rem);
+  transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+}
+
+.profile-card__scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.57) 6%,
+    rgba(0, 0, 0, 0.5) 12%,
+    rgba(0, 0, 0, 0.4) 19%,
+    rgba(0, 0, 0, 0.28) 26%,
+    rgba(0, 0, 0, 0.16) 33%,
+    rgba(0, 0, 0, 0.07) 40%,
+    rgba(0, 0, 0, 0.02) 46%,
+    rgba(0, 0, 0, 0) 52%
+  );
+}
+
+.profile-card__info {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  color: #ffffff;
+}
+
+.profile-card__name {
+  display: block;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.profile-card__title {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.profile-card__tile-rim {
+  box-shadow:
+    inset 0 0 0 1px var(--pc-tile-edge),
+    inset 0 1px 0 var(--pc-tile-highlight);
+}
+
+.profile-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 20px 8px;
+}
+
+.profile-card__avatar {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pc-tile);
+  overflow: hidden;
+}
+
+.profile-card__avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--pc-tile-edge);
+}
+
+.profile-card__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile-card__meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.profile-card__handle {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--pc-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.profile-card__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--pc-muted);
+  white-space: nowrap;
+}
+
+.profile-card__status::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pc-status);
+}
+
+.profile-card__contact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: calc(var(--pc-radius) * 0.75);
+  background: var(--pc-tile);
+  box-shadow:
+    inset 0 0 0 1px var(--pc-tile-edge),
+    inset 0 1px 0 var(--pc-tile-highlight),
+    var(--pc-tile-shadow);
+  color: var(--pc-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-card__contact:active {
+  filter: var(--pc-press);
+  transform: scale(0.96);
+  transition-duration: 0s;
+}
+
+.profile-card__contact:focus-visible {
+  outline: 2px solid var(--pc-ink);
+  outline-offset: 2px;
+}
+
+.profile-card__glare {
+  background: radial-gradient(
+    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.36) 20%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(var(--pc-glare) * var(--pc-active));
+}
+
+.profile-card__shade {
+  background: radial-gradient(
+    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+    transparent 30%,
+    var(--pc-shade) 100%
+  );
+  opacity: calc(var(--pc-glare) * var(--pc-tilt));
+}
+
+.profile-card__rim {
+  box-shadow:
+    inset 0 0 0 1px var(--pc-frame-edge),
+    inset 0 1px 0 var(--pc-frame-highlight);
+}
+
+@media (hover: hover) {
+  .profile-card__contact:hover {
+    filter: var(--pc-hover);
+  }
+
+  .profile-card__contact:hover:active {
+    filter: var(--pc-press);
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef } from "react";
+import { usePageEntrance } from "@/components/layouts/page-entrance";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const useIsomorphicLayoutEffect =
@@ -265,11 +266,11 @@ const FadeContent = ({
   children,
   container,
   effect = "fade",
-  blur = false,
-  duration = 0.65,
-  ease = "power3.out",
+  blur = 4,
+  duration = 0.85,
+  ease = "power2.out",
   delay = 0,
-  threshold = 0.1,
+  threshold = 0.14,
   initialOpacity = 0,
   stagger = 0,
   staggerFrom = "start",
@@ -288,6 +289,8 @@ const FadeContent = ({
   style,
   ...props
 }) => {
+  const phase = usePageEntrance();
+  const canReveal = phase === "ready" || phase === "static";
   const ref = useRef(null);
   const callbacksRef = useRef({});
   useImperativeHandle(forwardedRef, () => ref.current, []);
@@ -302,7 +305,7 @@ const FadeContent = ({
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || !canReveal) return undefined;
 
     const scroller =
       typeof container === "string"
@@ -495,6 +498,7 @@ const FadeContent = ({
             return;
           }
 
+          const startReveal = () => tl.play();
           ScrollTrigger.create({
             trigger: el,
             scroller,
@@ -505,11 +509,15 @@ const FadeContent = ({
             },
             end: exit ? `bottom ${threshold * 100}%` : undefined,
             once: !replaying,
-            onEnter: () => tl.play(),
+            onEnter: startReveal,
             onLeave: exit ? () => tl.reverse() : undefined,
-            onEnterBack: exit ? () => tl.play() : undefined,
+            onEnterBack: exit ? startReveal : undefined,
             onLeaveBack: once ? undefined : () => tl.reverse(),
           });
+          const { top, bottom, scrolled, height } = measure();
+          if (bottom > scrolled && top < scrolled + height * (1 - threshold)) {
+            startReveal();
+          }
         }, el);
 
         return () => {
@@ -521,6 +529,7 @@ const FadeContent = ({
     );
     return () => media.revert();
   }, [
+    canReveal,
     container,
     effect,
     blur,
