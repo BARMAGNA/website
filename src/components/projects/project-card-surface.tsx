@@ -2,13 +2,17 @@
 
 import { useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 
 const ElectricBorder = dynamic(
   () => import("@/components/ui/electric-border"),
   { ssr: false },
 );
+
+// Long enough that cards passing under a still cursor while the page scrolls
+// do not each start a WebGL border.
+const hoverIntentMs = 120;
 
 export function ProjectCardSurface({
   id,
@@ -19,6 +23,14 @@ export function ProjectCardSurface({
 }) {
   const [radius, setRadius] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
+  const hoverTimer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  function stopHover() {
+    window.clearTimeout(hoverTimer.current);
+    setRadius(null);
+  }
 
   return (
     <Card
@@ -35,13 +47,15 @@ export function ProjectCardSurface({
           return;
         }
 
-        const corner = getComputedStyle(
-          event.currentTarget,
-        ).borderTopLeftRadius;
-        setRadius(Number.parseFloat(corner));
+        const card = event.currentTarget;
+        window.clearTimeout(hoverTimer.current);
+        hoverTimer.current = window.setTimeout(() => {
+          const corner = getComputedStyle(card).borderTopLeftRadius;
+          setRadius(Number.parseFloat(corner));
+        }, hoverIntentMs);
       }}
-      onPointerLeave={() => setRadius(null)}
-      onPointerCancel={() => setRadius(null)}
+      onPointerLeave={stopHover}
+      onPointerCancel={stopHover}
     >
       {children}
       {radius !== null && !reducedMotion && (

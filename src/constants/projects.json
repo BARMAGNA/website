@@ -3,7 +3,6 @@
     "id": "basic-diet",
     "title": "Basic Diet",
     "category": "Business operations",
-    "role": "Front-end developer · operations dashboard",
     "summary": "One workspace. The whole operation.",
     "description": "An operations dashboard for meal subscriptions, customers, payments and fulfilment. I built and improved the interfaces behind subscription creation, meal planning, financial reports and day-to-day restaurant operations.",
     "highlights": [
@@ -26,6 +25,7 @@
       "url": "https://github.com/Basic-Diet/client_dashbourd",
       "private": false
     },
+    "overviewUrl": null,
     "liveUrl": null,
     "categoryId": "dashboard",
     "sortOrder": 0,
@@ -40,7 +40,6 @@
     "id": "noor-elrahma",
     "title": "Noor Elrahma",
     "category": "Digital platform",
-    "role": "Front-end developer · public platform & dashboard",
     "summary": "A clearer path from intention to impact.",
     "description": "A multilingual charity experience connecting project discovery, donor accounts and donations with an administration dashboard. I built public and admin features, localized content flows and API-driven workflows.",
     "highlights": [
@@ -90,7 +89,6 @@
     "id": "tof-ksa",
     "title": "TOF–KSA",
     "category": "IoT & analytics",
-    "role": "Front-end development",
     "summary": "From device signals to decisions.",
     "description": "The analytics interface for the TOF-KSA / AlMajed4Oud people-counting system. I connect device data and Spring Boot APIs to live monitoring, occupancy insights and practical reporting tools.",
     "highlights": [
@@ -113,6 +111,7 @@
       "url": "https://github.com/Mohamed-Leo/TOF-device",
       "private": true
     },
+    "overviewUrl": null,
     "liveUrl": null,
     "categoryId": "dashboard",
     "sortOrder": 2,
@@ -127,7 +126,6 @@
     "id": "ministry",
     "title": "Ministry of Youth & Sports",
     "category": "Public services",
-    "role": "Front-end developer · cross-functional team",
     "summary": "Connecting people, places and services.",
     "description": "A public-information and administration platform for youth and sports facilities, activities and news. I worked with backend and mobile developers to connect geographic discovery and protected content management.",
     "highlights": [
@@ -165,7 +163,6 @@
     "id": "bistro-bliss",
     "title": "Bistro Bliss",
     "category": "Full-stack application",
-    "role": "Full-stack Laravel development",
     "summary": "The table is only the beginning.",
     "description": "A complete restaurant booking and management application. I bring the customer journey and daily administration together, from browsing menus and reserving tables to managing bookings and notifications.",
     "highlights": [
@@ -182,6 +179,7 @@
       "url": "https://github.com/Mohamed-Leo/Bistro_Bliss",
       "private": false
     },
+    "overviewUrl": null,
     "liveUrl": null,
     "categoryId": "web-application",
     "sortOrder": 4,

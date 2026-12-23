@@ -3,7 +3,10 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
-import { usePageEntrance } from "@/components/layouts/page-entrance";
+import {
+  usePageEntrance,
+  useVisualsWarm,
+} from "@/components/layouts/page-entrance";
 import { HeroBackground } from "@/components/hero/hero-background";
 import { HeroDiscipline } from "@/components/hero/hero-discipline";
 import { HeroGlobe } from "@/components/hero/hero-globe";
@@ -19,11 +22,13 @@ const heroActionClassName =
 export function Hero() {
   const phase = usePageEntrance();
   const effectsEnabled = phase === "scene" || phase === "ready";
+  const visualsWarm = useVisualsWarm();
+  const sceneEnabled = effectsEnabled || (phase === "intro" && visualsWarm);
   const horizonRef = useRef<HTMLDivElement>(null);
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
-      <HeroBackground effectsEnabled={effectsEnabled} horizonRef={horizonRef} />
+      <HeroBackground effectsEnabled={sceneEnabled} horizonRef={horizonRef} />
       <div className="hero__stage">
         <div className="studio-container hero__content">
           <HeroDiscipline effectsEnabled={effectsEnabled} />
@@ -45,7 +50,7 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <HeroGlobe effectsEnabled={effectsEnabled} horizonRef={horizonRef} />
+        <HeroGlobe effectsEnabled={sceneEnabled} horizonRef={horizonRef} />
       </div>
       <HeroTechnologyCloud effectsEnabled={effectsEnabled} />
     </section>

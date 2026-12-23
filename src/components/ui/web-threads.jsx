@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const ROOT = "web-threads-container";
 const CANVAS = "web-threads-canvas";
@@ -303,10 +304,6 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
   return shader;
 };
 
@@ -439,11 +436,6 @@ export default function WebThreads({
     gl.linkProgram(program);
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program);
-      canvas.remove();
-      return undefined;
-    }
     const names = [
       "uResolution",
       "uPhase",
@@ -479,9 +471,7 @@ export default function WebThreads({
       "uSurges",
     ];
     const u = {};
-    names.forEach((name) => {
-      u[name] = gl.getUniformLocation(program, name);
-    });
+    let ready = false;
 
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
@@ -494,7 +484,6 @@ export default function WebThreads({
     );
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.useProgram(program);
 
     const colorData = new Float32Array(MAX_COLORS * 3);
     const surgeData = new Float32Array(MAX_SURGES * 4);
@@ -639,7 +628,8 @@ export default function WebThreads({
 
     const tick = (now) => {
       state.raf = 0;
-      if (!state.visible || document.hidden || state.contextLost) return;
+      if (!ready || !state.visible || document.hidden || state.contextLost)
+        return;
       state.raf = requestAnimationFrame(tick);
       const s = settingsRef.current;
       if (state.last && now - state.last < s.minFrameTime - 1) return;
@@ -674,7 +664,7 @@ export default function WebThreads({
     };
 
     const syncAnimation = () => {
-      if (!state.visible || document.hidden || state.contextLost) {
+      if (!ready || !state.visible || document.hidden || state.contextLost) {
         cancelAnimationFrame(state.raf);
         state.raf = 0;
         state.last = 0;
@@ -763,8 +753,21 @@ export default function WebThreads({
     window.addEventListener("pointerdown", onDown);
     document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", syncAnimation);
+    const cancelLink = whenProgramsLinked(gl, [program], () => {
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+      names.forEach((name) => {
+        u[name] = gl.getUniformLocation(program, name);
+      });
+      gl.useProgram(program);
+      ready = true;
+      // The first draw is the slow one, so spend it before scrolling here.
+      resize();
+      render(prefersReduced());
+      syncAnimation();
+    });
 
     return () => {
+      cancelLink();
       cancelAnimationFrame(state.raf);
       visibility.disconnect();
       sizes.disconnect();

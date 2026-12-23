@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Renderer, Program, Mesh, Triangle, Texture } from "ogl";
+import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const BOLT = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M39 3 12 37h17l-4 24 27-34H35z" fill="#fff"/></svg>',
@@ -600,6 +601,29 @@ void main() {
 }
 `;
 
+/**
+ * OGL compiles, links and reads the result in one blocking step. This splits it:
+ * the constructor only starts the link, `finish` reads the result afterwards.
+ */
+class BackgroundProgram extends Program {
+  setShaders({ vertex, fragment }) {
+    const { gl } = this;
+    gl.shaderSource(this.vertexShader, vertex);
+    gl.compileShader(this.vertexShader);
+    gl.shaderSource(this.fragmentShader, fragment);
+    gl.compileShader(this.fragmentShader);
+    gl.linkProgram(this.program);
+  }
+
+  finish() {
+    const { gl } = this;
+    // OGL always links before reading; the program is already linked here.
+    gl.linkProgram = () => {};
+    super.setShaders({});
+    delete gl.linkProgram;
+  }
+}
+
 const ElectricLogo = ({
   src = BOLT,
   color = "#ecc7ff",
@@ -767,15 +791,21 @@ const ElectricLogo = ({
       uArcEnds: { value: arcEnds },
       uArcShape: { value: arcShape },
     };
-    const mesh = new Mesh(gl, {
-      geometry: new Triangle(gl),
-      program: new Program(gl, {
-        vertex,
-        fragment,
-        uniforms,
-        depthTest: false,
-        depthWrite: false,
-      }),
+    const program = new BackgroundProgram(gl, {
+      vertex,
+      fragment,
+      uniforms,
+      depthTest: false,
+      depthWrite: false,
+    });
+    let mesh = null;
+    const cancelLink = whenProgramsLinked(gl, [program.program], () => {
+      program.finish();
+      mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
+      // The first draw is the slow one, so spend it before scrolling here.
+      applyResize();
+      renderer.render({ scene: mesh });
+      start();
     });
 
     const reducedMotion =
@@ -1037,7 +1067,7 @@ const ElectricLogo = ({
     };
 
     const start = () => {
-      if (raf || !visible || contextLost || document.hidden) return;
+      if (!mesh || raf || !visible || contextLost || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1088,6 +1118,7 @@ const ElectricLogo = ({
 
     return () => {
       visible = false;
+      cancelLink();
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

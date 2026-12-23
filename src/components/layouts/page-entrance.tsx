@@ -9,12 +9,20 @@ import { usePageScene } from "@/hooks/use-page-scene";
 
 const EntrancePhaseContext = createContext<EntrancePhase>("ready");
 
+const VisualsWarmContext = createContext(false);
+
+/** True once visuals below the fold may mount early, before they scroll in. */
+export function useVisualsWarm() {
+  return useContext(VisualsWarmContext);
+}
+
 export function usePageEntrance() {
   return useContext(EntrancePhaseContext);
 }
 
 export function PageEntrance({ children }: { children: ReactNode }) {
-  const { phase, finishScene, videoRef, skipRef } = usePageLoader();
+  const { phase, visualsWarm, finishScene, videoRef, skipRef } =
+    usePageLoader();
   const sceneRef = usePageScene(phase, finishScene);
 
   return (
@@ -49,7 +57,9 @@ export function PageEntrance({ children }: { children: ReactNode }) {
           </div>
         )}
         <div className="page-entrance__content" ref={sceneRef}>
-          {children}
+          <VisualsWarmContext value={visualsWarm}>
+            {children}
+          </VisualsWarmContext>
         </div>
         <noscript>
           <span className="page-entrance__no-script" hidden />

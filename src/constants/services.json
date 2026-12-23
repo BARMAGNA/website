@@ -1,7 +1,10 @@
 [
   {
     "id": "service-websites",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-websites.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-websites.webp",
+      "alt": "Websites & digital experiences"
+    },
     "title": "Websites & digital experiences",
     "shortTitle": "Websites",
     "description": "We design and build responsive websites that explain what you offer and make it easy for visitors to take the next step.",
@@ -13,7 +16,10 @@
   },
   {
     "id": "service-products",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-products.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-products.webp",
+      "alt": "Web applications & dashboards"
+    },
     "title": "Web applications & dashboards",
     "shortTitle": "Web applications",
     "description": "We build browser-based products and internal tools around the tasks your customers and team do every day.",
@@ -25,7 +31,10 @@
   },
   {
     "id": "service-mobile",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-mobile.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-mobile.webp",
+      "alt": "Mobile applications"
+    },
     "title": "Mobile applications",
     "shortTitle": "Mobile apps",
     "description": "We design and build mobile apps for customers and field teams, connected to the systems they need on the move.",
@@ -33,7 +42,10 @@
   },
   {
     "id": "service-erp",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-erp.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-erp.webp",
+      "alt": "ERP & business operations"
+    },
     "title": "ERP & business operations",
     "shortTitle": "ERP systems",
     "description": "We build software that gives teams a shared view of inventory, orders, and the work that moves them through the business.",
@@ -45,7 +57,10 @@
   },
   {
     "id": "service-systems",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-systems.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-systems.webp",
+      "alt": "APIs, backend & integrations"
+    },
     "title": "APIs, backend & integrations",
     "shortTitle": "APIs & backend",
     "description": "We build the backend behind your product and connect the tools and data your team already uses.",
@@ -57,7 +72,10 @@
   },
   {
     "id": "service-workflows",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-workflows.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-workflows.webp",
+      "alt": "Workflow automation"
+    },
     "title": "Workflow automation",
     "shortTitle": "Workflow automation",
     "description": "We connect recurring steps across tools so records stay in sync, approvals reach the right person, and routine handoffs need less manual work.",
@@ -69,7 +87,10 @@
   },
   {
     "id": "service-automation",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-automation.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266577/service-automation.webp",
+      "alt": "AI-assisted features & tools"
+    },
     "title": "AI-assisted features & tools",
     "shortTitle": "AI tools",
     "description": "We add AI where it can help people find information, process documents, or draft outputs they can review before using.",
@@ -81,7 +102,10 @@
   },
   {
     "id": "service-motion",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-motion.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-motion.webp",
+      "alt": "Motion design & interactive 3D"
+    },
     "title": "Motion design & interactive 3D",
     "shortTitle": "Motion & 3D",
     "description": "We use motion to explain interactions and create 3D experiences visitors can explore directly in the browser.",
@@ -89,7 +113,10 @@
   },
   {
     "id": "service-production",
-    "image": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-production.webp",
+    "image": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/v1797266578/service-production.webp",
+      "alt": "Video & digital production"
+    },
     "title": "Video & digital production",
     "shortTitle": "Video production",
     "description": "We turn product ideas and features into clear visual stories for demos, launches, and websites.",

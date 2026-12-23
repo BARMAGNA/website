@@ -83,7 +83,10 @@
     "role": "Full-Stack Developer",
     "location": "Cairo, Egypt",
     "bio": "I build responsive and user-friendly web applications, connecting thoughtful UI design with clean and maintainable code. My experience spans React.js, Next.js, JavaScript, and backend technologies, with a focus on creating reusable components and seamless user experiences.",
-    "avatar": null,
+    "avatar": {
+      "src": "https://res.cloudinary.com/skv3wekt/image/upload/sama-tarek-avatar.webp",
+      "alt": "Portrait of Sama Tarek"
+    },
     "skills": [
       "React.js",
       "Next.js",

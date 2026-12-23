@@ -6,6 +6,7 @@ dist/
 coverage/
 graphify-out/
 .codex/
+.claude/
 .husky/
 package-lock.json
 next-env.d.ts

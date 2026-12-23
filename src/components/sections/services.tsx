@@ -4,7 +4,7 @@ import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { WorksWheel, type WorksWheelItem } from "@/components/ui/works-wheel";
 import { serviceSection } from "@/constants/layout-data";
-import services from "@/constants/services.json";
+import { services } from "@/constants/services-data";
 
 export function ServicesSection({
   standalone = false,
@@ -13,7 +13,7 @@ export function ServicesSection({
 }) {
   const items: WorksWheelItem[] = services.map((service) => ({
     title: service.shortTitle,
-    image: service.image,
+    image: service.image.src,
     href: `${standalone ? "" : "/services"}#${service.id}`,
   }));
 

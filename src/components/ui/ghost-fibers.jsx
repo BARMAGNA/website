@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const MAX_RENDER_DIM = 3200;
 const MAX_RENDER_PIXELS = 3_200_000;
@@ -468,9 +469,7 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
+  return shader;
 };
 
 const link = (gl, vertexSource, fragmentSource, names) => {
@@ -483,14 +482,14 @@ const link = (gl, vertexSource, fragmentSource, names) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = {};
+  return { program, names, uniforms: {} };
+};
+
+const resolve = (gl, { program, names, uniforms }) => {
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
   for (const name of names)
     uniforms[name] = gl.getUniformLocation(program, name);
-  return { program, uniforms };
+  return true;
 };
 
 const frustum = (fov, aspect, near, far) => {
@@ -679,6 +678,8 @@ const GhostFibers = ({
     );
     if (!dots || !dust || !bright || !down || !up || !composite)
       return undefined;
+    const passes = [dots, dust, bright, down, up, composite];
+    let ready = false;
 
     const format = floatTargets ? gl.RGBA16F : gl.RGBA8;
     const makeTarget = () => ({
@@ -883,7 +884,7 @@ const GhostFibers = ({
     };
 
     const render = () => {
-      if (!alive) return;
+      if (!alive || !ready) return;
       const s = settingsRef.current;
       resolveColors(s);
       const camera = cameraFor(s);
@@ -1151,7 +1152,7 @@ const GhostFibers = ({
     };
 
     const wake = () => {
-      if (!raf && alive && visible && !document.hidden)
+      if (!raf && ready && alive && visible && !document.hidden)
         raf = requestAnimationFrame(frame);
     };
 
@@ -1236,7 +1237,14 @@ const GhostFibers = ({
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibility);
     resize();
-    wake();
+    const cancelLink = whenProgramsLinked(
+      gl,
+      passes.map((entry) => entry.program),
+      () => {
+        ready = passes.every((entry) => resolve(gl, entry));
+        wake();
+      },
+    );
 
     wakeRef.current = () => {
       if (alive && visible && !document.hidden && !raf) render();
@@ -1245,6 +1253,7 @@ const GhostFibers = ({
 
     return () => {
       alive = false;
+      cancelLink();
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
@@ -1264,9 +1273,7 @@ const GhostFibers = ({
         if (target.texture) gl.deleteTexture(target.texture);
         gl.deleteFramebuffer(target.framebuffer);
       });
-      [dots, dust, bright, down, up, composite].forEach((entry) =>
-        gl.deleteProgram(entry.program),
-      );
+      passes.forEach((entry) => gl.deleteProgram(entry.program));
     };
   }, []);
 

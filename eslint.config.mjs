@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "graphify-out/**",
     ".codex/**",
+    ".claude/**",
   ]),
 ]);
 

@@ -7,6 +7,7 @@ coverage/
 .git/
 .husky/
 .codex/
+.claude/
 graphify-out/
 .env*
 *.pem

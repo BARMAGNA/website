@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const MAX_COLORS = 8;
 const ROLES = 7;
@@ -300,7 +301,6 @@ const createProgram = (gl) => {
   gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
   gl.bindAttribLocation(program, 0, "position");
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   return program;
 };
 
@@ -441,9 +441,13 @@ export default function Strands({
       "uLight",
       "uOpacity",
     ];
-    const setup = () => {
-      const next = createProgram(gl);
-      if (!next) return false;
+    let cancelLink = () => {};
+    const activate = (next) => {
+      if (!gl.getProgramParameter(next, gl.LINK_STATUS)) {
+        gl.deleteProgram(next);
+        canvas.remove();
+        return;
+      }
       program = next;
       buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -460,12 +464,17 @@ export default function Strands({
       );
       gl.disable(gl.BLEND);
       gl.clearColor(0, 0, 0, 0);
-      return true;
+      // The first draw is the slow one, so spend it before scrolling here.
+      resize();
+      draw();
+      wake();
     };
-    if (!setup()) {
-      canvas.remove();
-      return;
-    }
+    const setup = () => {
+      cancelLink();
+      program = null;
+      const next = createProgram(gl);
+      cancelLink = whenProgramsLinked(gl, [next], () => activate(next));
+    };
 
     const query =
       typeof window.matchMedia === "function"
@@ -629,7 +638,7 @@ export default function Strands({
     };
 
     const wake = () => {
-      if (!st.raf && st.visible && !st.lost) {
+      if (program && !st.raf && st.visible && !st.lost) {
         st.last = 0;
         st.raf = requestAnimationFrame(frame);
       }
@@ -674,7 +683,7 @@ export default function Strands({
 
     const onRestored = () => {
       st.lost = false;
-      if (setup()) wake();
+      setup();
     };
 
     canvas.addEventListener("webglcontextlost", onLost);
@@ -702,9 +711,10 @@ export default function Strands({
       if (!document.hidden) wake();
     };
     document.addEventListener("visibilitychange", onVisibility);
-    wake();
+    setup();
 
     return () => {
+      cancelLink();
       if (st.raf) cancelAnimationFrame(st.raf);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);

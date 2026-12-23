@@ -5,6 +5,7 @@ import { useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { Bento2, Bento2Tile } from "@/components/about/bento2";
 import { StudioWorkflow } from "@/components/about/studio-workflow";
+import { useVisualsWarm } from "@/components/layouts/page-entrance";
 import { AiToolsStrip } from "@/components/ui/ai-tools-strip";
 import { Terminal } from "@/components/ui/terminal";
 import { aboutTerminal, aboutTiles } from "@/constants/about-data";
@@ -29,10 +30,11 @@ const products = [
 function ProductsVisual({ revealed }: { revealed: boolean }) {
   const { ref, inView } = useInViewport<HTMLDivElement>(true);
   const reducedMotion = useReducedMotion();
+  const visualsWarm = useVisualsWarm();
 
   return (
     <div ref={ref} className="about-products__visual" aria-hidden="true">
-      {inView && !reducedMotion && (
+      {(inView || visualsWarm) && !reducedMotion && (
         <div className="about-products__threads">
           <WebThreads
             colors={["#5c7567", "#8faf9a", "#d6a65d"]}
@@ -53,7 +55,7 @@ function ProductsVisual({ revealed }: { revealed: boolean }) {
         </div>
       )}
       <div className="about-products__orb">
-        {revealed && (
+        {(revealed || visualsWarm) && (
           <Strands
             colors={["#6b8f77", "#d6a65d", "#edf5e6", "#85ba97", "#426455"]}
             speed={0.72}

@@ -5,9 +5,30 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type EntrancePhase = "intro" | "scene" | "ready" | "static";
 
 const videoSource = "/intro/barmagna.mp4";
+// The intro holds a still logo for its last two seconds, which hides the cost
+// of preparing the heavy visuals behind it.
+const introHoldSeconds = 1.8;
+const introSeenKey = "barmagna:intro-seen";
+
+function wasIntroSeen() {
+  try {
+    return window.sessionStorage.getItem(introSeenKey) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function rememberIntro() {
+  try {
+    window.sessionStorage.setItem(introSeenKey, "true");
+  } catch {
+    // Storage can be blocked; the intro then simply plays on every visit.
+  }
+}
 
 export function usePageLoader() {
   const [phase, setPhase] = useState<EntrancePhase>("intro");
+  const [visualsWarm, setVisualsWarm] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -25,6 +46,7 @@ export function usePageLoader() {
       finishing = true;
       window.clearTimeout(videoTimeout);
       player?.pause();
+      rememberIntro();
 
       const deepLink = window.location.hash && window.location.hash !== "#home";
       if (!deepLink) window.scrollTo({ top: 0, behavior: "instant" });
@@ -33,6 +55,11 @@ export function usePageLoader() {
 
     const onPlaying = () => {
       player.dataset.playing = "true";
+    };
+    const onTimeUpdate = () => {
+      if (player.duration - player.currentTime <= introHoldSeconds) {
+        setVisualsWarm(true);
+      }
     };
     const onSkip = () => enter();
     const onKey = (event: KeyboardEvent) => {
@@ -44,6 +71,7 @@ export function usePageLoader() {
     };
 
     player.addEventListener("playing", onPlaying);
+    player.addEventListener("timeupdate", onTimeUpdate);
     player.addEventListener("ended", onSkip);
     player.addEventListener("error", onSkip);
     skip.addEventListener("click", onSkip);
@@ -52,6 +80,7 @@ export function usePageLoader() {
 
     if (
       reducedMotion.matches ||
+      wasIntroSeen() ||
       (window.location.hash && window.location.hash !== "#home")
     ) {
       window.queueMicrotask(onSkip);
@@ -69,6 +98,7 @@ export function usePageLoader() {
       window.clearTimeout(videoTimeout);
       player.pause();
       player.removeEventListener("playing", onPlaying);
+      player.removeEventListener("timeupdate", onTimeUpdate);
       player.removeEventListener("ended", onSkip);
       player.removeEventListener("error", onSkip);
       skip.removeEventListener("click", onSkip);
@@ -77,9 +107,16 @@ export function usePageLoader() {
     };
   }, []);
 
+  // Without the full intro, prepare them once the hero has settled.
+  useEffect(() => {
+    if (phase !== "ready") return;
+    const timer = window.setTimeout(() => setVisualsWarm(true), 400);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
   const finishScene = useCallback(() => {
     setPhase((current) => (current === "scene" ? "ready" : current));
   }, []);
 
-  return { phase, finishScene, videoRef, skipRef };
+  return { phase, visualsWarm, finishScene, videoRef, skipRef };
 }

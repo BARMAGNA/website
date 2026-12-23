@@ -16,7 +16,7 @@ export function HeroTechnologyCloud({
   const group = technologyGroups[index];
 
   return (
-    <FadeContent className="hero-stack" ref={ref}>
+    <FadeContent className="hero-stack" ref={ref} threshold={0}>
       <p className="hero-stack__label">
         Technology stack
         <span aria-hidden="true">{group.label}</span>

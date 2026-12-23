@@ -1,21 +1,20 @@
 import memberSeed from "./members.json";
 import projectSeed from "./projects.json";
 
-type ImageAsset = { src: string; alt: string };
+export type ImageAsset = { src: string; alt: string };
 
 export type Project = {
   id: string;
   title: string;
   category: string;
   categoryId: string;
-  role: string;
   summary: string;
   description: string;
   highlights: readonly string[];
   technologies: readonly string[];
   image: ImageAsset;
   repository: { url: string; private: boolean } | null;
-  overviewUrl?: string | null;
+  overviewUrl: string | null;
   liveUrl: string | null;
   sortOrder: number;
   members: readonly { memberId: string; role: string }[];

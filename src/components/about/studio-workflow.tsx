@@ -4,6 +4,7 @@ import { Check, Database, PanelsTopLeft, PenTool } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
+import { useVisualsWarm } from "@/components/layouts/page-entrance";
 import { aboutWorkflowDeliverables } from "@/constants/about-data";
 
 const ElectricLogo = dynamic(() => import("@/components/ui/electric-logo"), {
@@ -37,6 +38,7 @@ export function StudioWorkflow({
   active: boolean;
   revealed: boolean;
 }) {
+  const visualsWarm = useVisualsWarm();
   const [step, setStep] = useState(0);
   const deliverable = aboutWorkflowDeliverables[step];
 
@@ -113,7 +115,7 @@ export function StudioWorkflow({
         <div className="studio-workflow__studio">
           <div className="studio-workflow__hub">
             <Image {...symbol} alt="" />
-            {revealed && (
+            {(revealed || visualsWarm) && (
               <div className="studio-workflow__electric">
                 <ElectricLogo
                   src={electricSymbol}

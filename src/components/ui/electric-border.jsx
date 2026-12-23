@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const ARCS = 4;
 const PULSES = 3;
@@ -289,11 +290,6 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
   return shader;
 };
 
@@ -311,9 +307,12 @@ const link = (gl) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
+  return { program, uniforms: null };
+};
+
+const resolveUniforms = (gl, program) => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     console.error(gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
     return null;
   }
   const uniforms = {};
@@ -326,7 +325,7 @@ const link = (gl) => {
         info.name,
       );
   }
-  return { program, uniforms };
+  return uniforms;
 };
 
 const roundBox = (x, y, hx, hy, r) => {
@@ -711,7 +710,7 @@ const ElectricBorder = ({
     };
 
     const wake = () => {
-      if (raf || lost || !visible || !pageVisible) return;
+      if (!program.uniforms || raf || lost || !visible || !pageVisible) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -794,9 +793,13 @@ const ElectricBorder = ({
     document.addEventListener("visibilitychange", onVisibility);
 
     resize();
-    wake();
+    const cancelLink = whenProgramsLinked(gl, [program.program], () => {
+      program.uniforms = resolveUniforms(gl, program.program);
+      wake();
+    });
 
     return () => {
+      cancelLink();
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
