@@ -37,7 +37,18 @@ export const projects: readonly Project[] = projectSeed.toSorted(
     left.sortOrder - right.sortOrder || left.id.localeCompare(right.id),
 );
 export const members: readonly Member[] = memberSeed;
+export const publicMembers = members.filter(
+  (member): member is Member & { name: string } =>
+    Boolean(member.name) && !member.placeholder,
+);
 
 export function getPublicMember(id: string) {
   return members.find((member) => member.id === id && !member.placeholder);
+}
+
+export function getProjectCredits(project: Project) {
+  return project.members.flatMap(({ memberId, role }) => {
+    const member = getPublicMember(memberId);
+    return member?.name ? [{ member, role, name: member.name }] : [];
+  });
 }

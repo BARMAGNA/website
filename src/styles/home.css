@@ -1,0 +1,871 @@
+/* The planet: one canvas fixed behind the page. Large type lies under it and
+   text to read lies over it; every section between them is opaque. */
+.planet {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.planet[data-ready] {
+  opacity: 1;
+}
+.planet[data-away] {
+  visibility: hidden;
+}
+.home > .cover {
+  position: relative;
+  z-index: 3;
+  background-color: var(--ground, var(--graphite));
+}
+
+/* Opening */
+.hero {
+  /* As large as the width allows, and always clear of the copy below it. */
+  --name: min(27vw, 47svh, max(5rem, (100svh - 21rem) / 1.4));
+  --name-top: calc(var(--nav-height) * 0.35);
+  display: grid;
+  background: radial-gradient(
+    ellipse at 48% 34rem,
+    #26372c 0%,
+    transparent 46rem
+  );
+}
+.hero__back,
+.hero__front {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  min-height: 100svh;
+  overflow: clip;
+}
+.hero__front {
+  z-index: 2;
+}
+.hero__scene {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.hero__title {
+  width: min(100% - 2 * var(--gutter), 132svh);
+  margin-inline: auto;
+  padding-top: calc(var(--nav-height) + clamp(1.75rem, 5svh, 3.5rem));
+}
+.hero__back .hero__title {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.hero__intro .hero__title {
+  visibility: hidden;
+}
+.hero__title .fit__line:nth-child(2) .fit__chunk,
+.hero__title .fit__line:nth-child(2) {
+  background: linear-gradient(
+    90deg,
+    #e6b679,
+    #8faf9a 45%,
+    #f5f2e9 80%,
+    #e6b679
+  );
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.hero__intro {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.hero__intro > .lead {
+  width: min(100% - 2 * var(--gutter), 34em);
+  margin-top: 1.4rem;
+  text-wrap: balance;
+}
+.hero__intro > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.button--glass {
+  border: 1px solid rgb(207 234 212 / 0.3);
+  background: rgb(15 17 20 / 0.55);
+  color: var(--ivory);
+}
+.button--glass:hover {
+  background: #1f2c25;
+}
+.hero__light {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
+}
+.hero__light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    rgb(15 17 20 / 0.6),
+    transparent 60%
+  );
+}
+.hero__horizon {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: calc(2 * min(62vw, 47svh));
+  aspect-ratio: 1;
+  border-radius: 100rem;
+  translate: -50%;
+}
+.hero__effects:not([hidden]) {
+  position: absolute;
+  inset: 0;
+}
+.hero__laser {
+  position: absolute;
+  inset: 0;
+  opacity: 0.76;
+}
+.ghost-fibers-container {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.ghost-fibers-canvas,
+.laser-flow-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tech {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: auto;
+  padding-block: 2.5rem 1.35rem;
+  background: linear-gradient(transparent, rgb(15 17 20 / 0.92) 60%);
+  font-size: var(--text-small);
+}
+.tech > p:not(.sr-only) {
+  min-width: 8.5rem;
+  color: var(--sage);
+}
+.tech ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.tech li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tech img {
+  filter: invert(1);
+}
+@media (width < 64rem) {
+  .tech {
+    grid-template-columns: 1fr;
+  }
+  .tech > p:not(.sr-only) {
+    display: none;
+  }
+  .tech li span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tech ul {
+    animation: tech-in 0.45s var(--ease-out);
+  }
+}
+@keyframes tech-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+/* The name. The planet lands on it as the dot of its nun. */
+.hero__name {
+  margin: 0 auto;
+  padding-top: 100svh;
+  font-family: var(--font-arabic);
+  font-size: var(--name);
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+.hero__name span {
+  display: inline-block;
+}
+.hero__meaning {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem 4rem;
+  padding-block: calc(var(--name) * 1.5 + 2rem) 5rem;
+}
+.hero__meaning > p {
+  font-size: var(--text-title);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.hero__meaning em {
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 120%;
+}
+.hero__meaning h2 {
+  font-size: var(--text-title);
+}
+.hero__meaning h2 + p {
+  max-width: 54ch;
+  margin-block: 0.9rem 0.4rem;
+  color: var(--ink-muted);
+}
+@media (min-width: 64rem) {
+  .hero__meaning {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* The opening as one held scene. The zero inset ignores the scroll padding, so
+   the range starts exactly at the top. Distances are in hundredths of a screen and
+   match viewAt() in planet.tsx; the last screen is the next section sliding
+   over it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      height: 485svh;
+      view-timeline: --hero block 0px;
+    }
+    .hero + .cover {
+      margin-top: -100svh;
+    }
+    .hero__back,
+    .hero__front {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+    .hero__back > *,
+    .hero__front > *,
+    .hero__scene > *,
+    .hero__title .fit__line {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+    }
+    .hero__back .fit__line {
+      --to: -112vw;
+      animation-name: leave;
+      animation-range: contain 6svh contain 88svh;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+    }
+    .hero__back .fit__line:nth-child(even) {
+      --to: 112vw;
+    }
+    .hero__light {
+      animation-name: fade-away;
+      animation-range: contain 10svh contain 80svh;
+    }
+    .hero__intro,
+    .tech {
+      animation-name: step-aside;
+      animation-range: contain 4svh contain 34svh;
+    }
+    .hero__name {
+      --name-middle: calc(var(--name-top) + var(--name) * 0.78);
+      --zoom: 2.5;
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: start;
+      justify-content: center;
+      padding-top: var(--name-top);
+      transform-origin: 50% var(--name-middle);
+      animation-name: pass-then-fit;
+      animation-range: contain 62svh contain 246svh;
+    }
+    .hero__meaning {
+      --from: 6rem;
+      position: absolute;
+      inset: auto 0 0;
+      padding-block: 0 6svh;
+      animation-name: come-up;
+      animation-range: contain 232svh contain 264svh;
+    }
+  }
+}
+/* The entrance, once the brand film has gone: the planet rises, the title
+   opens to its full width, and the rest follows. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="done"] {
+    .planet {
+      animation: planet-rise 1.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .hero__back .hero__title {
+      animation: hero-enter 1.1s 0.25s var(--ease-out) backwards;
+    }
+    .hero .fit__chunk {
+      animation: hero-stretch 1.4s 0.25s var(--ease-out) backwards;
+    }
+    .hero__intro > .lead {
+      animation: hero-enter 0.9s 0.75s var(--ease-out) backwards;
+    }
+    .hero__intro > div:last-child {
+      animation: hero-enter 0.9s 0.9s var(--ease-out) backwards;
+    }
+    .tech > *,
+    .hero__effects {
+      animation: hero-appear 1.2s 1.1s backwards;
+    }
+  }
+}
+@keyframes planet-rise {
+  from {
+    translate: 0 60svh;
+  }
+}
+@keyframes hero-enter {
+  from {
+    translate: 0 2.5rem;
+    opacity: 0;
+  }
+}
+@keyframes hero-stretch {
+  from {
+    font-stretch: 62%;
+  }
+}
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+  }
+}
+/* Phones on their side: the name sits beside the text instead of above it. */
+@media (max-height: 30rem) {
+  .hero {
+    --name: 6.5rem;
+    --name-top: 4.5rem;
+  }
+  .hero .hero__name {
+    /* The start of an Arabic line is on the right. */
+    justify-content: start;
+    padding-inline-start: var(--gutter);
+  }
+  .hero .hero__meaning {
+    gap: 0.75rem;
+  }
+  .hero .hero__meaning > * {
+    max-width: 58%;
+  }
+  .hero .hero__meaning > p,
+  .hero .hero__meaning h2 {
+    font-size: 1.2rem;
+  }
+}
+/* Upright screens: the word starts lower and passes much larger. */
+@media (max-aspect-ratio: 1) {
+  .hero {
+    --name-top: 14svh;
+  }
+  .hero .hero__name {
+    --zoom: 5;
+  }
+}
+@keyframes leave {
+  to {
+    transform: translateX(var(--to));
+  }
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes step-aside {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-3rem);
+  }
+}
+@keyframes come-up {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--from));
+  }
+}
+@keyframes pass-then-fit {
+  from {
+    transform: translate(
+        calc(-55vw - 42vw * var(--zoom)),
+        calc(47svh - var(--name-middle))
+      )
+      scale(var(--zoom));
+  }
+  67% {
+    transform: translate(
+        calc(42vw * var(--zoom)),
+        calc(47svh - var(--name-middle))
+      )
+      scale(var(--zoom));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Projects: one folded sheet */
+.reel {
+  padding-block: var(--space-section);
+}
+.reel__intro {
+  padding: 0 var(--gutter) var(--space-block);
+}
+.reel__intro h2 {
+  font-size: var(--text-large);
+}
+.reel__intro h2 span {
+  display: block;
+}
+.reel__intro p {
+  max-width: 30ch;
+  margin-top: 1.5rem;
+}
+.reel__item h3 {
+  padding: 0 var(--gutter) 0.12em;
+  font-size: calc(9.2vw * var(--name-scale));
+  font-stretch: var(--name-width);
+  letter-spacing: -0.022em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.reel__panel {
+  aspect-ratio: 16 / 9;
+  perspective: 100rem;
+}
+.reel__face {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+.reel__face img {
+  object-fit: cover;
+}
+.reel__copy {
+  padding: 1.5rem var(--gutter) 5rem;
+}
+.reel__copy .muted {
+  margin-block: 0.5rem 0.75rem;
+}
+.reel__end {
+  padding-inline: var(--gutter);
+}
+.reel__all {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: var(--text-large);
+  font-weight: 600;
+  font-stretch: 76%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+  transition: font-stretch 0.5s var(--ease-out);
+}
+.reel__all:hover {
+  font-stretch: 100%;
+}
+@media (min-width: 64rem) {
+  .reel__item {
+    display: grid;
+    grid-template: auto 1fr / 5fr 7fr;
+    margin-bottom: 5rem;
+  }
+  .reel__item h3 {
+    grid-column: 1 / -1;
+    font-size: calc(9.4vw * var(--name-scale));
+  }
+  .reel__panel {
+    grid-area: 2 / 2;
+  }
+  .reel__copy {
+    grid-area: 2 / 1;
+    align-self: end;
+    padding-bottom: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reel__item {
+      --from: -34vw;
+    }
+    .reel__item:nth-child(odd) {
+      --from: 34vw;
+    }
+    .reel__item h3 {
+      animation: slide-in var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .reel__panel {
+      view-timeline: --panel;
+    }
+    .reel__face {
+      animation: unfold-panel linear both;
+      animation-timeline: --panel;
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes unfold-panel {
+  from {
+    transform: rotateX(-62deg);
+    filter: brightness(0.45);
+  }
+}
+/* Pulled sideways. Widths are in vw so each panel knows when it is centred:
+   the sheet is 78 + 82 per project + 56 wide and travels all but one screen. */
+@media (min-width: 64rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reel {
+      --travel: calc(34 + 82 * var(--count));
+      height: calc(100svh + var(--count) * 78vh);
+      padding: 0;
+      view-timeline: --reel block 0px;
+    }
+    .reel__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+    .reel__track {
+      display: flex;
+      width: max-content;
+      height: 100%;
+      animation: pull linear both;
+      animation-timeline: --reel;
+      /* The heading rests for a moment before the sheet starts to move. */
+      animation-range: contain var(--hold) contain 100%;
+    }
+    .reel__track > * {
+      flex: none;
+      height: 100%;
+    }
+    .reel__intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 78vw;
+      padding-block: calc(var(--nav-height) + 2vh) 9vh;
+    }
+    .reel__intro h2 {
+      font-size: min(8.4vw, 17svh);
+      line-height: 0.94;
+      text-wrap: balance;
+    }
+    .reel__intro .slide {
+      animation-timeline: --reel;
+      animation-range: entry 15% entry 92%;
+    }
+    .reel__item {
+      --start: calc(
+        var(--hold) + (82 * var(--index) - 22) / var(--travel) *
+          (100% - var(--hold))
+      );
+      --end: calc(
+        var(--hold) + (82 * var(--index) + 160) / var(--travel) *
+          (100% - var(--hold))
+      );
+      grid-template: auto auto 1fr / min(58vw, 118svh) 1fr;
+      align-content: center;
+      width: 82vw;
+      margin: 0;
+      padding-block: calc(var(--nav-height) + 1vh) 6vh;
+    }
+    .reel__item h3 {
+      font-size: calc(min(7.9vw, 17svh) * var(--name-scale));
+      padding: 0 0 0.1em;
+      animation: widen linear both;
+      animation-timeline: --reel;
+      animation-range: contain var(--start) contain var(--end);
+    }
+    .reel__panel {
+      grid-area: 2 / 1;
+      perspective: 90rem;
+      view-timeline: none;
+    }
+    .reel__face {
+      animation: turn-past linear both;
+      animation-timeline: --reel;
+      animation-range: contain var(--start) contain var(--end);
+    }
+    .reel__copy {
+      grid-area: 2 / 2;
+      padding: 0 5vw 0 2.2vw;
+    }
+    .reel__copy .lead {
+      font-size: var(--text-title);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .reel__end {
+      display: grid;
+      align-content: end;
+      width: 56vw;
+      padding: 0 var(--gutter) 9vh 2vw;
+    }
+    .reel__all {
+      max-width: 5ch;
+      font-size: min(14vw, 27svh);
+      line-height: 0.92;
+    }
+  }
+}
+@keyframes pull {
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+@keyframes widen {
+  from {
+    font-stretch: 62%;
+  }
+  42%,
+  62% {
+    font-stretch: var(--name-width);
+  }
+  to {
+    font-stretch: 62%;
+  }
+}
+@keyframes turn-past {
+  from {
+    transform-origin: 0 50%;
+    transform: rotateY(64deg);
+    filter: brightness(0.4);
+  }
+  40%,
+  49.9% {
+    transform-origin: 0 50%;
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  50%,
+  62% {
+    transform-origin: 100% 50%;
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform-origin: 100% 50%;
+    transform: rotateY(-64deg);
+    filter: brightness(0.4);
+  }
+}
+
+/* Services: a wheel the page turns, in front of two rows of names */
+.wheel > header {
+  display: grid;
+  gap: 1.5rem 4rem;
+  padding-block: var(--space-section) 0;
+}
+.wheel > header h2 {
+  font-size: var(--text-large);
+}
+.wheel > header h2 span {
+  display: block;
+}
+.wheel > header p {
+  max-width: 38ch;
+}
+.wheel__track {
+  height: calc(100svh + (var(--count) + 1) * 38svh);
+}
+.wheel__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  font-weight: 600;
+}
+.wheel__stage > section > div {
+  font-stretch: 84%;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.rows {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  padding-block: 7svh 3svh;
+  color: rgb(15 17 20 / 0.13);
+}
+.rows p {
+  display: flex;
+  gap: 0.42em;
+  width: max-content;
+  font-size: 34svh;
+  font-stretch: 76%;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+@media (min-width: 64rem) {
+  .wheel > header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wheel__track {
+      view-timeline: --wheel block 0px;
+    }
+    .rows p {
+      animation: run-left linear both;
+      animation-timeline: --wheel;
+    }
+    .rows p:nth-child(even) {
+      animation-name: run-right;
+    }
+  }
+}
+@keyframes run-left {
+  from {
+    transform: translateX(12vw);
+  }
+  to {
+    transform: translateX(calc(88vw - 100%));
+  }
+}
+@keyframes run-right {
+  from {
+    transform: translateX(calc(88vw - 100%));
+  }
+  to {
+    transform: translateX(12vw);
+  }
+}
+
+/* Team: badges on ribbons that cross the title */
+.badges {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 4rem);
+  overflow: clip;
+}
+.badges__title {
+  position: absolute;
+  inset: calc(clamp(3rem, 7vw, 6rem) + 2.6rem) var(--gutter) auto;
+}
+.badges > section {
+  width: 100%;
+  max-width: none;
+}
+
+/* Contact: the planet comes back under the invitation */
+.close {
+  position: relative;
+  padding-block: clamp(5rem, 14svh, 9rem) 58svh;
+}
+/* A glow stands in when the planet cannot be drawn. */
+.home .close {
+  background: radial-gradient(
+    ellipse 60% 48svh at 50% 100%,
+    #26372c,
+    transparent
+  );
+}
+.close > .wrap {
+  position: relative;
+  z-index: 2;
+}
+.close__body {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: var(--space-block);
+}
+.close__body .lead {
+  max-width: 34ch;
+}
+.close__email {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-block: 0.3rem;
+  font-size: var(--text-title);
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  transition: font-stretch 0.4s var(--ease-out);
+}
+.close__email:hover {
+  font-stretch: 100%;
+}
+.close__body ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.close__body li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid rgb(207 234 212 / 0.3);
+  background: rgb(15 17 20 / 0.5);
+  font-weight: 600;
+}
+.close__body li a:hover {
+  background: var(--ivory);
+  color: var(--graphite);
+}
+@media (min-width: 64rem) {
+  .close__body {
+    grid-template-columns: 6fr 5fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .close h2 {
+      view-timeline: --close;
+    }
+    .close .fit__line {
+      --from: -46vw;
+      animation: slide-in var(--ease-settle) both;
+      animation-timeline: --close;
+      animation-range: entry 0% cover 52%;
+    }
+    .close .fit__line:nth-child(even) {
+      --from: 46vw;
+    }
+    @media (min-width: 64rem) {
+      .close .fit__chunk {
+        animation: stretch-to-fit var(--ease-settle) both;
+        animation-timeline: --close;
+        animation-range: entry 0% cover 52%;
+      }
+    }
+  }
+}

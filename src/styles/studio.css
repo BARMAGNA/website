@@ -1,0 +1,320 @@
+@reference "../app/globals.css";
+
+/* The pieces from the first site that explain how the studio works: the core,
+   the terminal, the shared brief and the AI tools. */
+:root {
+  --studio-line: rgb(220 239 222 / 0.19);
+}
+@layer components {
+  .about-terminal {
+    @apply min-w-0 overflow-hidden rounded-xl border border-[var(--studio-line)] bg-[#101512];
+  }
+
+  .about-terminal__bar {
+    @apply flex items-center gap-1.5 border-b border-[var(--studio-line)] bg-[#1b2521] px-3 py-2.5 font-mono text-xs text-[var(--ink-muted)];
+  }
+
+  .about-terminal__bar > span:nth-child(-n + 3) {
+    @apply size-2 shrink-0 rounded-full;
+  }
+
+  .about-terminal__bar > span:nth-child(1) {
+    background: #886d63;
+  }
+  .about-terminal__bar > span:nth-child(2) {
+    background: #c2a26a;
+  }
+  .about-terminal__bar > span:nth-child(3) {
+    background: #85a68b;
+  }
+  .about-terminal__bar > span:last-child {
+    @apply ms-2;
+  }
+
+  .about-terminal__content {
+    @apply relative min-h-40 px-3 py-4 font-mono text-[0.95rem] leading-[1.7] whitespace-pre-wrap text-[var(--ink-muted)] sm:min-h-72 sm:px-7 sm:py-7 sm:text-lg;
+    overflow-wrap: anywhere;
+  }
+
+  .about-terminal__prompt {
+    @apply text-[var(--sage)];
+  }
+
+  .about-terminal__cursor {
+    @apply ms-0.5 inline-block h-[1em] w-[0.5em] bg-[var(--sage)] align-middle;
+  }
+
+  .about-terminal__animated {
+    @apply hidden;
+  }
+
+  .about-terminal__running {
+    @apply mt-2 text-[var(--amber)];
+  }
+
+  .about-terminal__result {
+    @apply mt-1 text-[var(--ivory)];
+  }
+
+  .studio-workflow {
+    @apply relative isolate min-w-0;
+  }
+
+  .studio-workflow::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10;
+    background: repeating-linear-gradient(
+      135deg,
+      #a9c7b219 0 1px,
+      transparent 1px 9px
+    );
+    mask-image: radial-gradient(ellipse at center, #000 11%, transparent 73%);
+  }
+
+  .studio-workflow__map {
+    @apply relative isolate mx-auto grid w-[calc(100%-1.5rem)] max-w-[68rem] grid-cols-3 items-center sm:w-[calc(100%-3rem)];
+    block-size: clamp(14rem, 26vw, 25rem);
+  }
+
+  .studio-workflow__wires,
+  .studio-workflow__signals {
+    @apply pointer-events-none absolute inset-0 -z-10 size-full fill-none;
+  }
+
+  .studio-workflow__wires path {
+    vector-effect: non-scaling-stroke;
+    stroke: #8faf9a84;
+    stroke-width: 1.15;
+    stroke-dasharray: 2 4;
+  }
+
+  .studio-workflow__wires path:nth-last-child(-n + 2) {
+    stroke: #d6a65d8a;
+  }
+
+  .studio-workflow__signal {
+    fill: #a8edbb;
+    filter: drop-shadow(0 0 5px #b6efcda0);
+  }
+
+  .studio-workflow__signal--out {
+    fill: #e9b773;
+    filter: drop-shadow(0 0 5px #e9b7739c);
+  }
+
+  .studio-workflow__nodes {
+    @apply grid h-[69.444%] grid-rows-3 place-items-center;
+  }
+
+  .studio-workflow__node {
+    @apply flex min-h-10 w-[85%] max-w-42 items-center justify-center gap-1 rounded-lg border border-[var(--studio-line)] bg-[#19241e] px-1 text-center text-xs font-medium text-[var(--ivory)] sm:min-h-12 sm:gap-2.5 sm:px-2 sm:text-base;
+  }
+
+  .studio-workflow__node svg {
+    @apply size-3.5 shrink-0 text-[var(--sage)] sm:size-4;
+  }
+
+  .studio-workflow__studio {
+    @apply relative grid w-[77%] max-w-33 justify-self-center;
+  }
+
+  .studio-workflow__studio > span {
+    @apply absolute inset-x-0 -bottom-5 text-center font-mono text-xs whitespace-nowrap text-[var(--sage)] sm:-bottom-7 sm:text-[0.71rem];
+  }
+
+  .studio-workflow__hub {
+    @apply relative grid aspect-square place-items-center rounded-[27%] border border-[var(--sage)]/55 bg-[#1c2a23];
+    box-shadow:
+      0 0 45px #91caa13d,
+      inset 0 0 22px #d6f1dd12;
+  }
+
+  .studio-workflow__hub img {
+    @apply size-[56%] object-contain;
+  }
+
+  .studio-workflow__stack {
+    @apply relative isolate w-[83%] max-w-54 justify-self-center;
+  }
+
+  .studio-workflow__stack::before,
+  .studio-workflow__stack::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-md border border-[var(--studio-line)] sm:rounded-lg;
+  }
+
+  .studio-workflow__stack::before {
+    @apply translate-x-2 -translate-y-2 bg-[#19211e] sm:translate-x-4 sm:-translate-y-4;
+  }
+
+  .studio-workflow__stack::after {
+    @apply translate-x-1 -translate-y-1 bg-[#1d2822] sm:translate-x-2 sm:-translate-y-2;
+  }
+
+  .studio-workflow__sheet {
+    @apply grid min-h-20 content-center gap-1.5 rounded-md border border-[var(--sage)]/45 bg-[#222e27] p-1.5 shadow-lg shadow-black/25 sm:gap-3 sm:rounded-lg sm:p-4;
+    background-image: linear-gradient(145deg, #9bbb9e14, transparent 65%);
+  }
+
+  .studio-workflow__sheet-title {
+    @apply border-b border-[var(--studio-line)] pb-1 text-xs leading-tight font-semibold text-[var(--ivory)] sm:pb-2 sm:text-sm;
+  }
+
+  .studio-workflow__sheet ul {
+    @apply grid gap-1 text-[0.7rem] leading-tight text-[var(--ink-muted)] sm:gap-2 sm:text-sm;
+  }
+
+  .studio-workflow__sheet li {
+    @apply flex items-center gap-0.5 sm:gap-1.5;
+  }
+
+  .studio-workflow__sheet svg {
+    @apply size-2.5 shrink-0 text-[var(--sage)] sm:size-3.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .studio-workflow__map[data-playing="true"] .studio-workflow__sheet {
+      animation: workflow-sheet-arrive 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+
+  .strands-container,
+  .web-threads-container {
+    @apply relative size-full overflow-hidden;
+  }
+
+  .strands-container canvas {
+    @apply block size-full;
+  }
+
+  .web-threads-canvas {
+    @apply absolute inset-0 block size-full;
+  }
+
+  .about-ai-tools {
+    @apply relative isolate grid items-center overflow-hidden;
+    min-height: clamp(14rem, 27vw, 27rem);
+    background:
+      radial-gradient(ellipse at center, #658c7832, transparent 68%),
+      linear-gradient(0deg, transparent 49.8%, #b6d4b521 50%, transparent 50.2%);
+  }
+
+  .about-ai-tools ul {
+    @apply relative flex justify-center gap-1.5 px-2 text-center sm:gap-8 sm:px-5;
+  }
+
+  .about-ai-tools li {
+    @apply relative grid min-w-0 place-items-center text-xs text-[var(--ink-muted)] sm:text-xs;
+    --tool-size: clamp(2.6rem, 5.5vw, 5.5rem);
+    width: var(--tool-size);
+    min-height: clamp(4rem, 13vw, 13rem);
+  }
+
+  .about-ai-tools li:is(:nth-child(2), :nth-child(4)) {
+    --tool-size: clamp(3.1rem, 7.2vw, 7.2rem);
+  }
+
+  .about-ai-tools li:nth-child(3) {
+    --tool-size: clamp(4rem, 10vw, 10rem);
+  }
+
+  .about-ai-tools li > span {
+    @apply grid aspect-square w-full place-items-center rounded-full border border-[var(--studio-line)] text-[var(--ivory)];
+    background: radial-gradient(circle at 46% 30%, #33443a, #18201c 73%);
+    box-shadow:
+      inset 0 1px 0 #d6f1dd2b,
+      0 12px 22px #090d0b50;
+  }
+
+  .about-ai-tools li svg {
+    @apply size-[45%];
+  }
+
+  .about-ai-tools__scan {
+    @apply pointer-events-none absolute inset-y-[20%] left-0 z-10 w-px opacity-0;
+    background: linear-gradient(transparent, #bdddc5 48%, transparent);
+    box-shadow: 0 0 25px 4px #a9d8b65c;
+  }
+
+  .about-ai-tools__scan i {
+    @apply absolute size-0.5 rounded-full bg-[#cbead2];
+    top: calc(12% + var(--spark-index) * 6%);
+    left: calc(-0.25rem - var(--spark-index) * 0.18rem);
+    opacity: 0;
+  }
+}
+@keyframes workflow-sheet-arrive {
+  from {
+    opacity: 0;
+    transform: translate(0.35rem, -0.6rem) rotate(-2deg);
+  }
+}
+@keyframes about-ai-scan {
+  0% {
+    left: 3%;
+    opacity: 0;
+  }
+  15%,
+  65% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    left: 97%;
+    opacity: 0;
+  }
+}
+@keyframes about-ai-lift {
+  0%,
+  42%,
+  100% {
+    translate: 0;
+    border-color: var(--studio-line);
+  }
+  16% {
+    translate: 0 -5px;
+    border-color: var(--sage);
+  }
+}
+@keyframes about-terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes about-ai-spark {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  38% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0;
+    translate: -0.85rem 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-terminal[data-playing="true"] .about-terminal__static {
+    @apply sr-only;
+  }
+  .about-terminal[data-playing="true"] .about-terminal__animated {
+    @apply block;
+  }
+  [data-active="true"] .about-terminal__cursor {
+    animation: about-terminal-blink 920ms steps(1) infinite;
+  }
+  .about-ai-tools[data-active="true"] .about-ai-tools__scan {
+    animation: about-ai-scan 4.5s ease-in-out infinite both;
+  }
+  .about-ai-tools[data-active="true"] .about-ai-tools__scan i {
+    animation: about-ai-spark 1.2s ease-out calc(var(--spark-index) * 88ms)
+      infinite;
+  }
+  .about-ai-tools[data-active="true"] li > span {
+    animation: about-ai-lift 4.5s ease-in-out calc(var(--tool-index) * 480ms)
+      infinite;
+  }
+}

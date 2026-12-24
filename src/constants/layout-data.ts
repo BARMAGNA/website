@@ -1,14 +1,42 @@
-import { aboutData } from "@/constants/about-data";
-import { contactData } from "@/constants/contact-data";
+const brandImages = "https://res.cloudinary.com/skv3wekt/image/upload";
 
-export const brandWordmarkUrl =
-  "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-logo-light.png";
+export const brandWordmark = {
+  light: {
+    src: `${brandImages}/v1797356328/barmagna-logo-light.png`,
+    width: 165,
+    height: 55,
+  },
+  dark: {
+    src: `${brandImages}/barmagna-logo-dark.png`,
+    width: 2172,
+    height: 724,
+  },
+} as const;
+
+export const introData = {
+  src: "/intro/barmagna.mp4",
+  speed: 1.16,
+  startLimit: 6000,
+  limit: 12000,
+  label: "Barmagna introduction",
+  skip: "Skip intro",
+} as const;
+
+export const layoutLabels = {
+  skip: "Skip to content",
+  home: "Barmagna home",
+  mainNavigation: "Main navigation",
+  footerNavigation: "Footer",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+} as const;
 
 export const projectSection = {
   label: "Projects",
   heading: ["Software in practice.", "The work behind it."],
   summary:
     "Explore the products our members have worked on, from operations dashboards to public platforms.",
+  action: { label: "View all projects", href: "/projects" },
 } as const;
 
 export const serviceSection = {
@@ -16,6 +44,8 @@ export const serviceSection = {
   heading: ["Build the product.", "Connect the systems."],
   summary:
     "We design web and mobile products, build the systems behind them, and use automation and motion where they help people work.",
+  wheel: { label: "Our services", action: "View" },
+  action: { label: "Discuss your project", href: "/contact" },
 } as const;
 
 export const navData = [
@@ -27,115 +57,40 @@ export const navData = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+export const navAction = { label: "Let’s talk", href: "/contact" } as const;
+
 export const teamSection = {
   title: "Meet the team",
   summary:
     "We bring together frontend, backend and creative disciplines to design and build as one team.",
+  heading: [["Meet the team"]],
+  badges: "Team badges",
+  caption: "Select a badge to see the person behind it.",
+  viewProfile: "View profile",
+  action: { label: "Meet the team", href: "/team" },
+  credits: "Who built what",
+  profile: {
+    back: "All the team",
+    skills: "Works with",
+    projects: "Worked on",
+  },
 } as const;
 
-export const heroDisciplines = [
-  "Software engineering studio",
-  "Web & mobile applications",
-  "APIs & connected systems",
-  "AI & workflow automation",
-  "Motion & digital production",
-] as const;
+export const siteMetadata = {
+  title: "BARMAGNA",
+  description:
+    "Barmagna builds web products, systems, and digital experiences.",
+  // The light wordmark on brand graphite, sized for link previews.
+  image: {
+    url: "https://res.cloudinary.com/skv3wekt/image/upload/c_pad,w_1200,h_630,b_rgb:0f1114/v1797356328/barmagna-logo-light.png",
+    width: 1200,
+    height: 630,
+    alt: "BARMAGNA",
+  },
+} as const;
 
-export const heroDescriptions = [
-  "We design and build web and mobile apps, connect your systems, and automate repetitive work.",
-  "We turn early ideas into web and mobile products your customers and team can use every day.",
-  "We build APIs that keep your tools in sync and automate the handoffs between them.",
-] as const;
-
-export const technologyGroups: readonly {
-  label: string;
-  logos: readonly { name: string; icon: string }[];
-}[] = [
-  {
-    label: "Web",
-    logos: [
-      { name: "Next.js", icon: "nextdotjs" },
-      { name: "React", icon: "react" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
-      { name: "shadcn/ui", icon: "shadcnui" },
-    ],
-  },
-  {
-    label: "Mobile",
-    logos: [
-      { name: "Expo", icon: "expo" },
-      { name: "Flutter", icon: "flutter" },
-      { name: "Dart", icon: "dart" },
-      { name: "Swift", icon: "swift" },
-      { name: "Kotlin", icon: "kotlin" },
-    ],
-  },
-  {
-    label: "Backend",
-    logos: [
-      { name: "Node.js", icon: "nodedotjs" },
-      { name: "Python", icon: "python" },
-      { name: "PostgreSQL", icon: "postgresql" },
-      { name: "Redis", icon: "redis" },
-      { name: "Docker", icon: "docker" },
-    ],
-  },
-  {
-    label: "AI & automation",
-    logos: [
-      { name: "n8n", icon: "n8n" },
-      { name: "FastAPI", icon: "fastapi" },
-      { name: "Supabase", icon: "supabase" },
-      { name: "GitHub Actions", icon: "githubactions" },
-      { name: "Hugging Face", icon: "huggingface" },
-    ],
-  },
-  {
-    label: "3D & motion",
-    logos: [
-      { name: "Three.js", icon: "threedotjs" },
-      { name: "Blender", icon: "blender" },
-      { name: "GSAP", icon: "gsap" },
-      { name: "WebGL", icon: "webgl" },
-      { name: "OpenGL", icon: "opengl" },
-    ],
-  },
-  {
-    label: "Production",
-    logos: [
-      { name: "Figma", icon: "figma" },
-      { name: "DaVinci Resolve", icon: "davinciresolve" },
-      { name: "ESLint", icon: "eslint" },
-      { name: "Zod", icon: "zod" },
-      { name: "React Hook Form", icon: "reacthookform" },
-    ],
-  },
-];
-
-export const studioPages = [
-  {
-    slug: "about",
-    title: aboutData.label,
-    summary: aboutData.summary,
-  },
-  {
-    slug: "projects",
-    title: projectSection.label,
-    summary: projectSection.summary,
-  },
-  {
-    slug: "services",
-    title: serviceSection.label,
-    summary: serviceSection.summary,
-  },
-  {
-    slug: "team",
-    ...teamSection,
-  },
-  {
-    slug: "contact",
-    title: contactData.title,
-    summary: contactData.summary,
-  },
-] as const;
+export const brandSymbol = {
+  src: "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-symbol.png",
+  width: 72,
+  height: 72,
+} as const;

@@ -33,8 +33,26 @@ The current content is in `src/constants/projects.json`, `src/constants/members.
 | Field                                | Type           | Meaning                                  |
 | ------------------------------------ | -------------- | ---------------------------------------- |
 | `id`                                 | Slug, unique   | Stable service ID and URL fragment       |
-| `title`, `shortTitle`, `description` | Strings        | Full name, wheel label, and explanation  |
+| `title`, `shortTitle`, `description` | Strings        | Full name, short label, and explanation  |
+| `problem`                            | String         | The client’s situation, in one sentence  |
 | `image`                              | `{ src, alt }` | Cover URL with alternative text          |
 | `deliverables`                       | String array   | Ordered list of what the client receives |
+
+## Fixed site content
+
+Text and links that are not API data live in `src/constants` as well. Components keep only layout, icons, and behavior.
+
+- `layout-data.ts`: brand images, navigation, link preview metadata, and the project, service, and team section copy.
+- `projects-page-data.ts`: labels for the project pages.
+- `services-data.ts`: services, plus the four areas that group them on the Services page.
+- `hero-data.ts`: homepage headline, the technology label, and the cities on the planet.
+- `about-data.ts`: the name, the eight letters, the process, the principles, and the AI note.
+- `project-sketches.ts`: ground, hint and caption of each project sketch. A project without an entry shows no sketch.
+- `contact-data.ts`: contact details, form copy, and the letter on the Contact page.
+- `technology-data.ts`: technology groups and icons on the Services page.
+
+Icons are stored as string keys and matched to components where they render.
+
+## Backend notes
 
 A relational backend can store credits in a `project_members` table with `project_id`, `member_id`, `role` and `sort_order`. Use the project and member IDs as the composite key. Return credits in display order and include a public member payload or resolve members separately. Omit private repository URLs from public responses. Store images as approved paths or HTTPS URLs and validate outgoing links before publishing.

@@ -1,7 +1,7 @@
 # BARMAGNA — Website Design System
 
 > **Document:** `DESIGN.md` — the design contract for the BARMAGNA website and its coding agents  
-> **Version:** 0.1.0 (foundational specification; before shadcn/ui installation)  
+> **Version:** 0.2.0 (section 0.1 records the direction in use)  
 > **Status:** Brand identity **approved**; website UI design decisions **proposed defaults** until reviewed  
 > **Stack assumption:** Next.js, React, TypeScript, Tailwind CSS, and planned shadcn/ui  
 > **Design language:** Premium, precise, modular, calm, technologically credible, accessible  
@@ -27,6 +27,34 @@ If the brand board contradicts this document, the approved board wins. If a shad
 - **[PROPOSED]** Recommended website-specific design decision that the team can revise.
 - **[VERIFY]** Must be checked against the actual Next.js repository, assets, installed framework versions, browser behavior, or final product brief.
 - **[TBD]** Intentionally not decided; do not invent a final company decision.
+
+---
+
+## 0.1 Current direction: Fit [APPROVED 2026-12-24]
+
+This section describes what the site does now. Where it differs from a **[PROPOSED]** default further down, this section wins. The approved identity in section 1 is unchanged. The research and the two rejected directions are in `REDESIGN.md`.
+
+**Idea.** "Software that fits your work" is acted out. Type changes its own width to fill the line, and the three-part ribbon becomes a strip that folds and unfolds.
+
+**The planet.** One dotted planet opens the home page, becomes the dot of the nun in برمجنا, and returns behind the contact section. It is a single canvas for the whole page. Keep it on the home page only, never put reading text over its dots, and keep its routes starting in Cairo.
+
+**Navigation.** A glass bar that never hides. It shrinks after the first 64 px of scroll. Its `view-transition-name` stays on `.nav__bar`: on a parent it would switch the blur off.
+
+**Light effects.** Fibres and the laser belong to the home hero on wide screens; the threads and the glass core belong to Who we are. Do not add a third place. Hide an effect that leaves the screen instead of removing it, because freeing graphics memory stalls the page.
+
+**Type.** One family, Archivo, with its width axis (62 to 125) and weights 400 to 700. Display lines go through `FitText`, which picks a width for every line at build time so each one fills the measure. Hover and open states widen a name instead of moving it. Alexandria Bold draws only the Arabic name. Sizes are the `--text-*` tokens in `globals.css`.
+
+**Colour.** Graphite and ivory are the main grounds. Sage and amber appear as whole surfaces, once or twice a page. Use the `ground ground--*` classes; they set text, muted text, line and focus colours together. Never stack sage, ivory and amber as neighbouring flat bands. Gradients are for light only: the glow around the planet and the second line of the hero title.
+
+**Fold.** Panels turn about 24 to 34 degrees and always hinge on a shared edge. Every page uses it differently: a sideways sheet of projects on the home page, opening bands on Projects, a folding screen on Team, a letter on Contact.
+
+**Motion.** `--ease-fold` for anything that turns, `--ease-out` for anything that settles. Scroll effects use CSS scroll timelines inside `@supports`, so older browsers get the finished state. The page always scrolls natively: sections may hold still while their content moves, but nothing changes the speed or direction of the wheel. Content is never hidden waiting for a script. Reduced motion shows the final state. Phones skip the font-width entrance because it is expensive there.
+
+**Large type moves with the scroll.** Lines come in from alternate sides (`.slide`, `slide-in`) and stop where they fit, always before they reach reading height. Two moving texts must never cross each other. Each section has one movement of its own: the hero lines part, the Arabic name passes behind the planet and then fits, projects are drawn sideways, the services wheel turns over opposite rows of names, badges hang in front of the team title, and long text lights up word by word (`Words`). Do not add the same movement to a neighbouring section.
+
+**Imagery.** The home page shows each project's banner. Project pages show a working sketch from `src/components/sketches`: small, interactive, and labelled as a sketch rather than a screenshot. Replace one with real product material when it is available.
+
+**Avoid.** Small labels above headings, ghost words behind sections, two-tone headings, arrows on every link, numbering that is not a real sequence, and rows of identical cards.
 
 ---
 

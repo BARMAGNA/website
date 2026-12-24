@@ -4,7 +4,7 @@
     "title": "Basic Diet",
     "category": "Business operations",
     "summary": "One workspace. The whole operation.",
-    "description": "An operations dashboard for meal subscriptions, customers, payments and fulfilment. I built and improved the interfaces behind subscription creation, meal planning, financial reports and day-to-day restaurant operations.",
+    "description": "An operations dashboard for meal subscriptions, customers, payments and fulfilment. Our part was the interfaces behind subscription creation, meal planning, financial reports and day-to-day restaurant operations.",
     "highlights": [
       "Subscription and meal-plan management",
       "Kitchen, orders and delivery workflows",
@@ -41,7 +41,7 @@
     "title": "Noor Elrahma",
     "category": "Digital platform",
     "summary": "A clearer path from intention to impact.",
-    "description": "A multilingual charity experience connecting project discovery, donor accounts and donations with an administration dashboard. I built public and admin features, localized content flows and API-driven workflows.",
+    "description": "A multilingual charity experience connecting project discovery, donor accounts and donations with an administration dashboard. Our part covered public and admin features, localized content flows and API-driven workflows.",
     "highlights": [
       "Project discovery and multilingual content",
       "Donor accounts and donation flows",
@@ -90,7 +90,7 @@
     "title": "TOF–KSA",
     "category": "IoT & analytics",
     "summary": "From device signals to decisions.",
-    "description": "The analytics interface for the TOF-KSA / AlMajed4Oud people-counting system. I connect device data and Spring Boot APIs to live monitoring, occupancy insights and practical reporting tools.",
+    "description": "The analytics interface for the TOF-KSA / AlMajed4Oud people-counting system. Our part connects device data and Spring Boot APIs to live monitoring, occupancy insights and practical reporting tools.",
     "highlights": [
       "Live people counting and occupancy monitoring",
       "Device comparison and historical reports",
@@ -127,7 +127,7 @@
     "title": "Ministry of Youth & Sports",
     "category": "Public services",
     "summary": "Connecting people, places and services.",
-    "description": "A public-information and administration platform for youth and sports facilities, activities and news. I worked with backend and mobile developers to connect geographic discovery and protected content management.",
+    "description": "A public-information and administration platform for youth and sports facilities, activities and news. We worked with backend and mobile developers to connect geographic discovery and protected content management.",
     "highlights": [
       "Public information and facility discovery",
       "Geographic browsing with interactive maps",
@@ -164,7 +164,7 @@
     "title": "Bistro Bliss",
     "category": "Full-stack application",
     "summary": "The table is only the beginning.",
-    "description": "A complete restaurant booking and management application. I bring the customer journey and daily administration together, from browsing menus and reserving tables to managing bookings and notifications.",
+    "description": "A complete restaurant booking and management application. It brings the customer journey and daily administration together, from browsing menus and reserving tables to managing bookings and notifications.",
     "highlights": [
       "Menus, table reservations and customer accounts",
       "Authentication and booking notifications",

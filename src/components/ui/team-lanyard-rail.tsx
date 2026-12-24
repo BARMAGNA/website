@@ -1483,7 +1483,7 @@ export function TeamLanyardRail({
       data-mode={size.carousel ? "carousel" : "rail"}
       data-active={active ?? ""}
       data-flipped={flipped ?? ""}
-      className={`relative isolate block w-full min-w-0 overflow-hidden bg-background text-foreground ${className ?? ""}`}
+      className={`relative isolate block w-full min-w-0 overflow-hidden text-foreground ${className ?? ""}`}
     >
       <div
         aria-hidden="true"

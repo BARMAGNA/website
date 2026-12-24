@@ -1,0 +1,369 @@
+/* Project sketches. The stage is always 4:3 and everything inside is sized
+   from its width, so one drawing works from a thumbnail to a full screen. */
+.sketch {
+  container-type: size;
+  /* The box never depends on its content, so skipping it cannot shift. */
+  content-visibility: auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--tone);
+  color: var(--ink);
+  --ink: var(--graphite);
+  --paper: var(--ivory);
+  --tone: var(--sage);
+}
+.sketch[data-tone="ivory"] {
+  --tone: var(--ivory);
+  --paper: #ffffff;
+}
+.sketch[data-tone="amber"] {
+  --tone: var(--amber);
+}
+.sketch[data-tone="raised"] {
+  --tone: #23292d;
+  --ink: var(--ivory);
+}
+.sketch[data-tone="slate"] {
+  --tone: #4a535c;
+  --ink: var(--ivory);
+}
+.sketch__stage {
+  container-type: inline-size;
+  position: relative;
+  width: min(88cqw, 117cqh);
+  aspect-ratio: 4 / 3;
+}
+.sketch__stage > * {
+  position: absolute;
+  inset: 0;
+  font-size: max(0.75rem, 3.2cqi);
+  line-height: 1.2;
+}
+.sketch button {
+  cursor: pointer;
+}
+.sketch button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.sketch b {
+  font-size: 2.1em;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Basic Diet */
+.diet {
+  display: grid;
+  grid-template: 1fr auto / repeat(7, 1fr);
+  gap: 1.4cqi;
+}
+.diet__day {
+  display: grid;
+  grid-template-rows: auto repeat(3, 1fr);
+  gap: 1.4cqi;
+  text-align: center;
+}
+.diet__day > span {
+  padding-block: 0.35em;
+}
+.diet__day[data-full] > span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.diet button {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper) 38%, transparent);
+  transition: background-color 0.3s;
+}
+.diet button:not([data-dish="empty"]) {
+  background: var(--paper);
+}
+.diet button:hover {
+  background: #fff;
+}
+.diet i {
+  width: 62%;
+  aspect-ratio: 1;
+  background: var(--ink);
+  transform: scale(0.14);
+  border-radius: 50%;
+  transition:
+    transform 0.45s var(--ease-out),
+    border-radius 0.45s var(--ease-out),
+    background-color 0.3s;
+}
+.diet [data-dish="bowl"] i {
+  transform: translateY(18%) scale(1, 0.64);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.diet [data-dish="plate"] i {
+  transform: none;
+  background: var(--amber);
+}
+.diet [data-dish="box"] i {
+  transform: scale(0.84);
+  border-radius: 0;
+  background: #4b6b56;
+}
+.diet__count {
+  grid-column: 1 / -1;
+}
+
+/* Noor Elrahma */
+.noor {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.noor__language {
+  justify-self: end;
+  min-height: 2.75rem;
+  padding-inline: 1.2em;
+  background: var(--ink);
+  color: var(--paper);
+}
+.noor__route {
+  display: grid;
+  align-items: end;
+}
+.noor__route svg {
+  width: 100%;
+  overflow: visible;
+  transition: scale 0.7s var(--ease-fold);
+}
+.noor[dir="rtl"] .noor__route svg {
+  scale: -1 1;
+}
+.noor path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+.noor__gift {
+  fill: var(--amber);
+  offset-path: path("M30 120C110 120 120 30 200 30S290 120 370 120");
+  offset-distance: 100%;
+  animation: gift 1.3s var(--ease-fold);
+}
+@keyframes gift {
+  from {
+    offset-distance: 0%;
+  }
+}
+.noor ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqi;
+  margin-top: 4cqi;
+  text-align: center;
+  font-size: 1.15em;
+}
+.noor li {
+  display: grid;
+  min-height: 3rem;
+  height: 14cqi;
+  place-items: center;
+  background: var(--paper);
+}
+.noor li button {
+  width: 100%;
+  height: 100%;
+  background: var(--amber);
+}
+.noor li[data-arrived] {
+  background: var(--sage);
+  animation: arrive 0.5s 1.05s backwards;
+}
+@keyframes arrive {
+  from {
+    background: var(--paper);
+  }
+}
+
+/* TOF-KSA */
+.tof__room {
+  position: absolute;
+  inset: 0 0 20cqi;
+  border: 1.4cqi solid var(--ink);
+  border-bottom: 0;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 100% / 36% 1.4cqi no-repeat,
+    linear-gradient(var(--ink) 0 0) 100% 100% / 36% 1.4cqi no-repeat;
+}
+.tof__beam {
+  position: absolute;
+  inset: 58% 32% 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--sage);
+  opacity: 0.45;
+}
+.tof[data-live] .tof__beam {
+  animation: detect 0.9s;
+}
+@keyframes detect {
+  45% {
+    background: var(--amber);
+    opacity: 1;
+  }
+}
+.tof i {
+  position: absolute;
+  left: 50%;
+  top: 128%;
+  width: 6cqi;
+  aspect-ratio: 1;
+  margin: -3cqi;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: 0;
+}
+.tof i[data-inside] {
+  left: var(--x);
+  top: var(--y);
+  opacity: 1;
+}
+.tof[data-live] i[data-inside] {
+  animation: enter-room 1s var(--ease-fold) backwards;
+}
+.tof[data-live] i:not([data-inside]) {
+  transition:
+    left 0.5s var(--ease-fold),
+    top 0.9s var(--ease-fold),
+    opacity 0.2s 0.75s;
+}
+@keyframes enter-room {
+  from {
+    left: 50%;
+    top: 128%;
+    opacity: 0;
+  }
+  40% {
+    left: 50%;
+    top: 92%;
+    opacity: 1;
+  }
+}
+.tof__count {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.tof__controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.4em;
+}
+.tof__controls button {
+  min-height: 2.75rem;
+  padding-inline: 0.9em;
+  background: var(--ink);
+  color: var(--graphite);
+}
+.tof__controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Ministry */
+.ministry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4cqi;
+}
+.ministry svg {
+  width: 100%;
+  max-height: 75cqi;
+  overflow: visible;
+}
+.ministry svg > path {
+  fill: var(--ink);
+}
+.ministry svg > circle {
+  fill: #4a535c;
+}
+.ministry__pin {
+  translate: var(--x) var(--y);
+  transition: translate 0.7s var(--ease-fold);
+}
+.ministry__pin path {
+  fill: var(--amber);
+}
+.ministry__pin circle {
+  fill: var(--graphite);
+}
+.ministry__cities {
+  display: grid;
+}
+.ministry__cities button {
+  min-height: clamp(1.5rem, 9.5cqi, 3.5rem);
+  text-align: left;
+  font-size: 1.25em;
+  font-stretch: 75%;
+  transition: font-stretch 0.35s var(--ease-out);
+}
+.ministry__cities button:hover {
+  font-stretch: 95%;
+}
+.ministry__cities button[aria-pressed="true"] {
+  font-stretch: 118%;
+  font-weight: 600;
+  color: #f6c47e;
+}
+
+/* Bistro Bliss */
+.bistro {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.bistro__floor {
+  position: relative;
+}
+.bistro__floor button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--width);
+  height: var(--height);
+  background: var(--paper);
+  font-size: 1.5em;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.bistro__floor button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bistro__floor span {
+  position: absolute;
+  inset: -5.4cqi 0;
+  display: grid;
+  grid: 1fr 1fr / auto-flow;
+  justify-content: space-evenly;
+  align-content: space-between;
+  pointer-events: none;
+}
+.bistro__floor i {
+  width: 6.5cqi;
+  height: 3.6cqi;
+  background: var(--ink);
+  transition: translate 0.4s var(--ease-out);
+}
+.bistro__floor i:nth-child(even) {
+  align-self: end;
+}
+.bistro__floor [aria-pressed="true"] i:nth-child(odd) {
+  translate: 0 1.8cqi;
+}
+.bistro__floor [aria-pressed="true"] i:nth-child(even) {
+  translate: 0 -1.8cqi;
+}

@@ -1,130 +1,89 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { brandWordmarkUrl, navData } from "@/constants/layout-data";
-import { useNavbarAnimation } from "@/hooks/use-navbar-animation";
-import { InductionButton } from "@/components/ui/shader-button";
+import { useRef } from "react";
+import {
+  brandWordmark,
+  layoutLabels,
+  navAction,
+  navData,
+} from "@/constants/layout-data";
+import { useScrolled } from "@/hooks/use-scrolled";
+
+function isCurrent(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
 
 export function Navbar() {
-  const activePath = usePathname();
-  const { headerRef, dialogRef, menuOpen, openMenu, closeMenu, onDialogClose } =
-    useNavbarAnimation();
+  const pathname = usePathname();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const headerRef = useScrolled<HTMLElement>();
 
   return (
     <>
-      <a className="studio-skip-link" href="#main-content">
-        Skip to content
+      <a className="skip-link" href="#main-content">
+        {layoutLabels.skip}
       </a>
-      <header ref={headerRef} className="studio-nav">
-        <div data-nav-shell className="studio-container studio-nav__shell">
-          <Link
-            className="studio-nav__brand"
-            data-nav-reveal
-            href="/"
-            aria-label="Barmagna home"
-          >
-            <Image
-              src={brandWordmarkUrl}
-              alt=""
-              width={165}
-              height={55}
-              priority
-            />
+      <header ref={headerRef} className="nav">
+        <div className="nav__bar wrap">
+          <Link className="nav__brand" href="/" aria-label={layoutLabels.home}>
+            <Image {...brandWordmark.light} alt="" loading="eager" />
           </Link>
-          <nav aria-label="Main navigation" className="studio-nav__links">
-            {navData.map(({ label, href }) => (
+          <nav aria-label={layoutLabels.mainNavigation} className="nav__links">
+            {navData.slice(1).map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
-                data-nav-reveal
-                aria-current={activePath === href ? "page" : undefined}
+                data-label={label}
+                aria-current={isCurrent(pathname, href) ? "page" : undefined}
               >
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="studio-nav__actions">
-            <InductionButton
-              href="/contact"
-              className="studio-nav__contact"
-              data-nav-reveal
-            >
-              Let’s talk <ArrowUpRight size={15} aria-hidden="true" />
-            </InductionButton>
-            <button
-              type="button"
-              className="studio-nav__menu-button"
-              data-nav-reveal
-              onClick={openMenu}
-              aria-label="Open navigation"
-              aria-controls="mobile-navigation"
-              aria-expanded={menuOpen}
-            >
-              <Menu size={21} aria-hidden="true" />
-            </button>
-          </div>
+          <Link href={navAction.href} className="nav__action">
+            {navAction.label}
+          </Link>
+          <button
+            type="button"
+            className="nav__toggle"
+            onClick={() => dialogRef.current?.showModal()}
+            aria-label={layoutLabels.openMenu}
+            aria-haspopup="dialog"
+          >
+            <Menu aria-hidden="true" />
+          </button>
         </div>
       </header>
       <dialog
         ref={dialogRef}
+        className="menu"
+        aria-label={layoutLabels.mainNavigation}
         data-lenis-prevent
-        id="mobile-navigation"
-        className="studio-menu"
-        aria-labelledby="mobile-menu-title"
-        onClose={onDialogClose}
-        onCancel={(event) => {
-          event.preventDefault();
-          closeMenu();
-        }}
       >
-        <div
-          className="studio-menu__layer studio-menu__layer--warm"
-          data-menu-layer
-          aria-hidden="true"
-        />
-        <div
-          className="studio-menu__layer studio-menu__layer--sage"
-          data-menu-layer
-          aria-hidden="true"
-        />
-        <div
-          className="studio-menu__layer"
-          data-menu-layer
-          aria-hidden="true"
-        />
-        <div className="studio-menu__content">
-          <div className="studio-menu__heading">
-            <p id="mobile-menu-title">Explore Barmagna</p>
-            <button
-              type="button"
-              className="studio-menu__close"
-              onClick={() => closeMenu()}
-              aria-label="Close navigation"
+        <button
+          type="button"
+          className="menu__close"
+          onClick={() => dialogRef.current?.close()}
+          aria-label={layoutLabels.closeMenu}
+        >
+          <X aria-hidden="true" />
+        </button>
+        <nav aria-label={layoutLabels.mainNavigation}>
+          {navData.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isCurrent(pathname, href) ? "page" : undefined}
+              onNavigate={() => dialogRef.current?.close()}
             >
-              <X size={22} aria-hidden="true" />
-            </button>
-          </div>
-          <nav aria-label="Mobile navigation">
-            {navData.map(({ label, href }, index) => (
-              <Link
-                key={href}
-                href={href}
-                data-menu-link
-                aria-current={activePath === href ? "page" : undefined}
-                onNavigate={() => closeMenu(true)}
-              >
-                <span className="studio-menu__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {label}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            ))}
-          </nav>
-        </div>
+              {label}
+            </Link>
+          ))}
+        </nav>
       </dialog>
     </>
   );

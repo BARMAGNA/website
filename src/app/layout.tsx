@@ -3,43 +3,50 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layouts/smooth-scroll";
+import { siteMetadata } from "@/constants/layout-data";
 import { cn } from "@/lib/utils";
 
-const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk.woff2",
-  weight: "300 700",
-  variable: "--font-studio-sans",
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "400 700",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const plexMono = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-mono-400.woff2", weight: "400" },
-    { path: "./fonts/ibm-plex-mono-500.woff2", weight: "500" },
-  ],
-  variable: "--font-studio-mono",
+// Only the letters of the Arabic name.
+const alexandria = localFont({
+  src: "./fonts/alexandria-ar.woff2",
+  weight: "700",
+  variable: "--font-alexandria",
   display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  title: "BARMAGNA",
-  description:
-    "Barmagna builds web products, systems, and digital experiences.",
+  title: {
+    default: siteMetadata.title,
+    template: `%s | ${siteMetadata.title}`,
+  },
+  description: siteMetadata.description,
+  openGraph: {
+    type: "website",
+    siteName: siteMetadata.title,
+    images: [siteMetadata.image],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn(
-        "h-full",
-        "antialiased",
-        spaceGrotesk.variable,
-        plexMono.variable,
-        "font-sans",
-      )}
+      className={cn(archivo.variable, alexandria.variable)}
+      // The intro marks this element before React starts.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body>
         {children}
         <SmoothScroll />
       </body>

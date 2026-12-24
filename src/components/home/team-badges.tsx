@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { FitText } from "@/components/ui/fit-text";
+import {
+  TeamLanyardRail,
+  type LanyardMember,
+} from "@/components/ui/team-lanyard-rail";
+import { teamSection } from "@/constants/layout-data";
+import { publicMembers } from "@/constants/projects-data";
+
+// Long enough for the ribbons to cross the title before a badge starts.
+const drops = [118, 132, 112, 125, 134, 116];
+
+const items = publicMembers.map<LanyardMember>((member, index) => ({
+  id: member.id,
+  name: member.name,
+  role: member.role ?? "",
+  image: member.avatar?.src,
+  bio: member.bio ?? undefined,
+  links: [{ label: teamSection.viewProfile, href: `/team/${member.id}` }],
+  drop: drops[index % drops.length],
+}));
+
+/** The team as badges hanging from a rail, in front of the title. */
+export function TeamBadges() {
+  return (
+    <section className="cover badges" aria-labelledby="team-title">
+      <div className="badges__title">
+        <FitText as="h2" id="team-title" lines={teamSection.heading} />
+      </div>
+      <TeamLanyardRail
+        aria-label={teamSection.badges}
+        items={items}
+        caption={teamSection.caption}
+        action={
+          <Link href={teamSection.action.href} className="button">
+            {teamSection.action.label}
+          </Link>
+        }
+      />
+    </section>
+  );
+}

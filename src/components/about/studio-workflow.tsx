@@ -1,27 +1,20 @@
 "use client";
 
 import { Check, Database, PanelsTopLeft, PenTool } from "lucide-react";
-import dynamic from "next/dynamic";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useVisualsWarm } from "@/components/layouts/page-entrance";
-import { aboutWorkflowDeliverables } from "@/constants/about-data";
+import {
+  aboutWorkflow,
+  aboutWorkflowDeliverables,
+} from "@/constants/about-data";
+import { brandSymbol } from "@/constants/layout-data";
+import { useInViewport } from "@/hooks/use-in-viewport";
 
-const ElectricLogo = dynamic(() => import("@/components/ui/electric-logo"), {
-  ssr: false,
-});
-const symbol = {
-  src: "https://res.cloudinary.com/skv3wekt/image/upload/v1797356328/barmagna-symbol.png",
-  width: 72,
-  height: 72,
+const disciplineIcons = {
+  design: PenTool,
+  frontend: PanelsTopLeft,
+  backend: Database,
 };
-const electricSymbol = getImageProps({ ...symbol, alt: "" }).props.src;
-
-const disciplines = [
-  { label: "Design", icon: PenTool },
-  { label: "Frontend", icon: PanelsTopLeft },
-  { label: "Backend", icon: Database },
-] as const;
 
 const connections = [
   { path: "M102 58 H157 C204 58 203 108 254 108 H300", delay: 0 },
@@ -31,14 +24,9 @@ const connections = [
   { path: "M300 108 H351 C404 108 410 134 452 134 H498", delay: 1.86 },
 ] as const;
 
-export function StudioWorkflow({
-  active,
-  revealed,
-}: {
-  active: boolean;
-  revealed: boolean;
-}) {
-  const visualsWarm = useVisualsWarm();
+/** Three disciplines feeding one brief, and what comes out of it. */
+export function StudioWorkflow() {
+  const { ref, inView: active } = useInViewport<HTMLDivElement>();
   const [step, setStep] = useState(0);
   const deliverable = aboutWorkflowDeliverables[step];
 
@@ -51,7 +39,7 @@ export function StudioWorkflow({
   }, [active]);
 
   return (
-    <div className="studio-workflow" aria-hidden="true">
+    <div ref={ref} className="studio-workflow" aria-hidden="true">
       <div className="studio-workflow__map" data-playing={active}>
         <svg
           className="studio-workflow__wires"
@@ -105,33 +93,21 @@ export function StudioWorkflow({
           </svg>
         )}
         <ul className="studio-workflow__nodes">
-          {disciplines.map(({ label, icon: Icon }) => (
-            <li key={label} className="studio-workflow__node">
-              <Icon />
-              {label}
-            </li>
-          ))}
+          {aboutWorkflow.disciplines.map(({ label, icon }) => {
+            const Icon = disciplineIcons[icon];
+            return (
+              <li key={label} className="studio-workflow__node">
+                <Icon />
+                {label}
+              </li>
+            );
+          })}
         </ul>
         <div className="studio-workflow__studio">
           <div className="studio-workflow__hub">
-            <Image {...symbol} alt="" />
-            {(revealed || visualsWarm) && (
-              <div className="studio-workflow__electric">
-                <ElectricLogo
-                  src={electricSymbol}
-                  scale={0.56}
-                  color="#e7f6e5"
-                  glowColor="#9fd0a7"
-                  thickness={1.35}
-                  glow={1.18}
-                  flicker={0.24}
-                  speed={1.42}
-                  arcs={0.55}
-                />
-              </div>
-            )}
+            <Image {...brandSymbol} alt="" />
           </div>
-          <span>Shared brief</span>
+          <span>{aboutWorkflow.hub}</span>
         </div>
         <div className="studio-workflow__stack">
           <div className="studio-workflow__sheet" key={deliverable.title}>

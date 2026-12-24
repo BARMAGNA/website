@@ -127,17 +127,17 @@ Maintain the established section order.
 Communicate the studio's positioning, areas of work, and next actions immediately.
 
 - Current headline: **We build software that fits your work.**
-- Rotating discipline messaging introduces software engineering, web and mobile applications, APIs and connected systems, AI and workflow automation, and motion and digital production.
+- One sentence under the headline names the areas of work.
 - Primary CTA: **Explore our work** → /projects.
 - Secondary CTA: **Our services** → /services.
-- Preserve the centered headline and CTA composition, current navigation, entrance experience, and established visual direction.
-- The existing globe, background effects, and technology cloud should support the content, not compete with it. Globe connections are illustrative, not evidence of offices, clients, or international operations. Technology icons do not imply vendor partnerships or verified expertise in every listed tool.
+- The headline fills the width above a dotted planet whose routes start in Cairo. Scrolling lifts the planet, carries برمجنا behind it, and sets it down as the dot of the nun. The brand film plays on every entry to the home page and can be skipped; the hero makes its entrance when it ends. Moving between pages does not replay it.
+- The technology row under the planet, and the longer list on the Services page, show tools the team uses. They do not imply vendor partnerships. See `DESIGN.md`, section 0.1.
 
 ### 7.2 Who we are — Why we exist
 
 Explain BARMAGNA as a group of people developing their skills through real projects and shared responsibility.
 
-The current identity statement is **We learn by building. We build as a team.** The section includes the team's story, Egypt-based identity, a link to the team, and a connected workflow illustration showing design, frontend, and backend disciplines contributing to apps, APIs, and automation.
+The section opens with the Arabic name and its meaning, then the team’s story, the Egypt-based identity and a link to the full page.
 
 Further refinement may introduce distinct narrative modules for mindset, collaboration, approach, and ambition. The integration diagram and asymmetric editorial or bento compositions are useful design references, but individual blocks and layouts remain subject to review.
 
@@ -199,39 +199,39 @@ Arabic and RTL support are potential future considerations, not a claim of an im
 
 ## 9. Technical baseline and current implementation
 
-This section describes the repository as reviewed on 2026-12-09 (base commit 7b84f13c2c5fe2620a3427f9b66dba5d45101121). It is a snapshot, not a permanent dependency lock. Always inspect the current branch, package.json, and lockfile before implementing changes.
+This section describes the repository after the redesign of 2026-12-23. It is a snapshot, not a permanent dependency lock. Always inspect the current branch, package.json, and lockfile before implementing changes.
 
-| Area                 | Repository baseline                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Framework            | Next.js App Router, React, TypeScript                                                                        |
-| Styling and UI       | Tailwind CSS, shadcn tooling, Base UI, project semantic tokens                                               |
-| Animation            | GSAP, Motion, Lenis, existing CSS and animation hooks                                                        |
-| Interactive graphics | Three.js, React Three Fiber, Drei, three-globe, OGL                                                          |
-| Icons and media      | Lucide, local brand and technology assets, Next.js image and font tooling, Cloudinary integration dependency |
-| Form tooling         | React Hook Form and Zod are installed; this does not establish a working contact backend                     |
-| Engineering tooling  | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify                                |
+| Area                 | Repository baseline                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| Framework            | Next.js App Router, React, TypeScript                                                        |
+| Styling and UI       | Tailwind CSS base with semantic classes and design tokens                                    |
+| Animation            | CSS (scroll timelines, transitions, view transitions); Lenis for mouse scrolling             |
+| Interactive graphics | A WebGL planet (`src/lib/planet.ts`), WebGL light effects, and HTML and SVG project sketches |
+| Icons and media      | Lucide, local technology icons, Next.js image and font tooling, images hosted on Cloudinary  |
+| Form tooling         | Zod validation that prepares an email draft; there is no contact backend                     |
+| Engineering tooling  | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify                |
 
 The presence of a dependency does not mean it is actively used in every feature. Avoid unnecessary additional libraries.
 
 ### Existing architecture
 
-| Location                 | Responsibility                                                      |
-| ------------------------ | ------------------------------------------------------------------- |
-| src/app/page.tsx         | Homepage composition                                                |
-| src/app/[page]/page.tsx  | Dedicated studio routes and route metadata                          |
-| src/app/layout.tsx       | Root document, fonts, and default metadata                          |
-| src/app/globals.css      | Shared styles and design tokens                                     |
-| src/components/sections/ | Dedicated homepage sections                                         |
-| src/components/hero/     | Hero-specific components and visuals                                |
-| src/components/about/    | About-specific workflow visual                                      |
-| src/components/layouts/  | Navigation and page entrance                                        |
-| src/components/ui/       | Reusable UI and motion primitives, including SectionHeading         |
-| src/constants/           | Navigation, hero, about, service, and other structured content      |
-| src/hooks/               | Reusable animation and viewport behavior                            |
-| src/lib/ and src/utils/  | Shared technical utilities                                          |
-| public/                  | Brand assets, intro video, technology icons, and other static media |
+| Location                  | Responsibility                                                      |
+| ------------------------- | ------------------------------------------------------------------- |
+| src/app/(studio)/page.tsx | Homepage composition                                                |
+| src/app/(studio)          | All pages, with the shared navigation and footer                    |
+| src/app/layout.tsx        | Root document, fonts, and default metadata                          |
+| src/app/globals.css       | Shared styles and design tokens                                     |
+| src/components/home/      | Homepage sections                                                   |
+| src/components/sketches/  | One working sketch per project                                      |
+| src/components/layouts/   | Navigation, footer, intro and page frame                            |
+| src/components/ui/        | FitText, services wheel, team badges, terminal and light effects    |
+| src/constants/            | Navigation, hero, about, service, and other structured content      |
+| src/styles/               | Styles for sketches, the home page and inner pages                  |
+| src/hooks/                | Contact draft and navigation behavior                               |
+| src/lib/                  | Class helper, FitText widths and the planet renderer                |
+| public/                   | Brand assets, intro video, technology icons, and other static media |
 
-The current homepage contains independently implemented Hero and About sections. Projects, Services, Meet the Team, and Contact are still presented through a shared summary-section pattern. Dedicated routes exist through the dynamic page structure; most remain initial content layouts. The About component is reused on its dedicated page.
+Every homepage section has its own component in `src/components/home`. Every dedicated route has its own design under `src/app/(studio)` and does not reuse the homepage section. Each project also has a page at `/projects/[project]`; projects with a private repository show only their public summary there.
 
 The current implementation is not a finished website. Local, uncommitted work may differ from the remote repository.
 

@@ -43,7 +43,7 @@ caches are ignored by Git, ESLint, and Prettier.
 npm run graphify:update
 npm run graphify:rebuild
 graphify query "Where is the home page defined?"
-graphify explain "src/app/page.tsx"
+graphify explain "src/app/(studio)/page.tsx"
 ```
 
 Agents should query the graph before broad source exploration. The complete

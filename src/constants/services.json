@@ -7,6 +7,7 @@
     },
     "title": "Websites & digital experiences",
     "shortTitle": "Websites",
+    "problem": "People visit, but can’t tell what you offer or what to do next.",
     "description": "We design and build responsive websites that explain what you offer and make it easy for visitors to take the next step.",
     "deliverables": [
       "Company websites",
@@ -22,6 +23,7 @@
     },
     "title": "Web applications & dashboards",
     "shortTitle": "Web applications",
+    "problem": "The work lives in spreadsheets, chats and one person’s memory.",
     "description": "We build browser-based products and internal tools around the tasks your customers and team do every day.",
     "deliverables": [
       "Customer portals",
@@ -37,6 +39,7 @@
     },
     "title": "Mobile applications",
     "shortTitle": "Mobile apps",
+    "problem": "Your people are on the move, and the system is on a desk.",
     "description": "We design and build mobile apps for customers and field teams, connected to the systems they need on the move.",
     "deliverables": ["Customer apps", "Field workflows", "Mobile interfaces"]
   },
@@ -48,6 +51,7 @@
     },
     "title": "ERP & business operations",
     "shortTitle": "ERP systems",
+    "problem": "Stock, orders and reports each tell a different story.",
     "description": "We build software that gives teams a shared view of inventory, orders, and the work that moves them through the business.",
     "deliverables": [
       "Inventory tracking",
@@ -63,6 +67,7 @@
     },
     "title": "APIs, backend & integrations",
     "shortTitle": "APIs & backend",
+    "problem": "Your tools hold the same data, and none of them talk.",
     "description": "We build the backend behind your product and connect the tools and data your team already uses.",
     "deliverables": [
       "API development",
@@ -78,6 +83,7 @@
     },
     "title": "Workflow automation",
     "shortTitle": "Workflow automation",
+    "problem": "Someone copies the same record between tools every day.",
     "description": "We connect recurring steps across tools so records stay in sync, approvals reach the right person, and routine handoffs need less manual work.",
     "deliverables": [
       "Approval flows",
@@ -93,6 +99,7 @@
     },
     "title": "AI-assisted features & tools",
     "shortTitle": "AI tools",
+    "problem": "The answer is in a document nobody has time to read.",
     "description": "We add AI where it can help people find information, process documents, or draft outputs they can review before using.",
     "deliverables": [
       "Document processing",
@@ -108,6 +115,7 @@
     },
     "title": "Motion design & interactive 3D",
     "shortTitle": "Motion & 3D",
+    "problem": "The product is good, but a still page can’t show why.",
     "description": "We use motion to explain interactions and create 3D experiences visitors can explore directly in the browser.",
     "deliverables": ["Interface motion", "Interactive 3D", "Animated visuals"]
   },
@@ -119,6 +127,7 @@
     },
     "title": "Video & digital production",
     "shortTitle": "Video production",
+    "problem": "You need to show the product before people can try it.",
     "description": "We turn product ideas and features into clear visual stories for demos, launches, and websites.",
     "deliverables": ["Product explainers", "Demo videos", "Video editing"]
   }

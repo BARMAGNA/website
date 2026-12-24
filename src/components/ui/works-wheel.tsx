@@ -11,6 +11,9 @@
 // The whole thing is one number - `turn` - read by a single rAF pass that writes
 // transforms straight to the DOM. 0 is the ring, 1 is the drum with item 0 at
 // the front, and every whole number after that is one more item turned past.
+//
+// The number comes from how far the page has scrolled through the element
+// marked `data-wheel-track`. The page is never stopped or taken over.
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import * as React from "react";
@@ -56,11 +59,6 @@ const RING_R = 1.14; // ring radius
 const BOW = 1.82;
 const TITLE = 0.124; // ring label and front-card title
 
-/** How much of a wheel-notch or a dragged pixel counts as one item. */
-const WHEEL_UNITS = 480;
-const DRAG_UNITS = 420;
-/** Quiet time after the last wheel event before the wheel settles on an item. */
-const SETTLE = 120;
 const EASING_MS = 92;
 const MAX_TURNS_PER_SECOND = 7;
 
@@ -113,19 +111,12 @@ export function WorksWheel({
   const labelRef = React.useRef<HTMLDivElement>(null);
   const titleRef = React.useRef<HTMLDivElement>(null);
   const activeIndex = React.useRef(0);
-  const wheelId = React.useId();
 
   // The wheel's position, and where it is heading. Only `active` is state -
   // everything else is written to the DOM, so turning the wheel is not a render.
   const turn = React.useRef(0);
   const target = React.useRef(0);
   const requestDraw = React.useRef<(() => void) | null>(null);
-  const wheelGesture = React.useRef<{ start: number; timeout: number } | null>(
-    null,
-  );
-  const drag = React.useRef<{ id: number; position: number; moved: boolean }>(
-    null,
-  );
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
 
@@ -257,133 +248,53 @@ export function WorksWheel({
     };
   }, [metrics, stage.h, count, last, reduced]);
 
-  const to = React.useCallback(
-    (next: number) => {
-      target.current = clamp(next, 0, last + 1);
-      requestDraw.current?.();
-    },
-    [last],
-  );
-
-  // Native listener, because the wheel has to be cancellable - and it only
-  // cancels while it still has somewhere to go, so the page scrolls on at
-  // either end instead of trapping the reader.
+  // Each card rests at the front for a moment before the next one comes round.
   React.useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const onWheel = (event: WheelEvent) => {
-      const { deltaMode, deltaX, deltaY } = event;
-      if (
-        !count ||
-        !event.cancelable ||
-        event.ctrlKey ||
-        Math.abs(deltaX) > Math.abs(deltaY) ||
-        !deltaY
-      )
-        return;
-      const bounds = el.getBoundingClientRect();
-      const center = bounds.top + bounds.height / 2;
-      if (Math.abs(center - window.innerHeight / 2) > window.innerHeight * 0.3)
-        return;
-      const current = target.current;
-      if ((deltaY < 0 && current === 0) || (deltaY > 0 && current === last + 1))
-        return;
-
-      event.preventDefault();
-      // Lenis should handle only the wheel events this stage releases.
-      event.stopPropagation();
-      const units =
-        deltaMode === 1 ? 16 : deltaMode === 2 ? el.clientHeight : 1;
-      to(current + (deltaY * units) / WHEEL_UNITS);
-
-      // Even a single mouse notch advances a card. Trackpad gestures can travel further.
-      const start = wheelGesture.current?.start ?? Math.round(current);
-      window.clearTimeout(wheelGesture.current?.timeout);
-      const timeout = window.setTimeout(() => {
-        const rounded = Math.round(target.current);
-        to(
-          rounded === start
-            ? start + Math.sign(target.current - start)
-            : rounded,
-        );
-        wheelGesture.current = null;
-      }, SETTLE);
-      wheelGesture.current = { start, timeout };
+    const track = stageRef.current?.closest<HTMLElement>("[data-wheel-track]");
+    if (!track) return;
+    const read = () => {
+      const length = track.offsetHeight - window.innerHeight;
+      const share = clamp(-track.getBoundingClientRect().top / length, 0, 1);
+      const raw = share * (last + 1.7);
+      const whole = Math.floor(raw);
+      target.current = clamp(
+        whole + smoothstep(0.35, 1, raw - whole),
+        0,
+        last + 1,
+      );
+      requestDraw.current?.();
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
     return () => {
-      el.removeEventListener("wheel", onWheel);
-      window.clearTimeout(wheelGesture.current?.timeout);
-      wheelGesture.current = null;
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
     };
-  }, [count, to, last]);
+  }, [last]);
+
+  const to = (next: number) => {
+    const track = stageRef.current?.closest<HTMLElement>("[data-wheel-track]");
+    if (!track) return;
+    const length = track.offsetHeight - window.innerHeight;
+    const top = track.getBoundingClientRect().top + window.scrollY;
+    const share = (clamp(next, 0, last + 1) + 0.15) / (last + 1.7);
+    window.scrollTo({ top: top + share * length, behavior: "instant" });
+  };
 
   return (
     <section
       aria-label={label}
       className={cn(
-        "bg-background text-foreground relative h-full min-h-[24rem] w-full overflow-hidden select-none",
+        "text-foreground relative h-full min-h-[24rem] w-full overflow-hidden select-none",
         className,
       )}
       {...props}
     >
       <div
         ref={stageRef}
-        tabIndex={0}
-        role="listbox"
-        aria-label={label}
-        aria-activedescendant={count ? `${wheelId}-${active}` : undefined}
-        className="focus-visible:outline-foreground absolute inset-0 cursor-grab [touch-action:pan-y_pinch-zoom] outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
+        className="absolute inset-0"
         style={{ perspective: `${metrics.depth}px` }}
-        onPointerDown={(event) => {
-          if (event.button !== 0 || !event.isPrimary) return;
-          window.clearTimeout(wheelGesture.current?.timeout);
-          wheelGesture.current = null;
-          drag.current = {
-            id: event.pointerId,
-            position:
-              event.pointerType === "touch" ? event.clientX : event.clientY,
-            moved: false,
-          };
-        }}
-        onPointerMove={(event) => {
-          const current = drag.current;
-          if (!current || current.id !== event.pointerId) return;
-          const touch = event.pointerType === "touch";
-          const position = touch ? event.clientX : event.clientY;
-          const distance = current.position - position;
-          if (!current.moved && Math.abs(distance) < 8) return;
-          if (!current.moved) {
-            current.moved = true;
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }
-          to(target.current + distance / (touch ? DRAG_UNITS / 3 : DRAG_UNITS));
-          current.position = position;
-        }}
-        onPointerUp={() => {
-          if (drag.current?.moved) to(Math.round(target.current));
-          drag.current = null;
-        }}
-        onPointerCancel={() => {
-          if (drag.current?.moved) to(Math.round(target.current));
-          drag.current = null;
-        }}
-        onPointerLeave={() => {
-          if (!drag.current?.moved) drag.current = null;
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
-          else if (event.key === "ArrowUp") to(Math.round(target.current) - 1);
-          else if (event.key === "Home") to(0);
-          else if (event.key === "End") to(count);
-          else if (
-            event.key === "Enter" &&
-            event.target === event.currentTarget
-          )
-            cardRefs.current[active]?.click();
-          else return;
-          event.preventDefault();
-        }}
       >
         <div
           ref={wheelRef}
@@ -394,9 +305,6 @@ export function WorksWheel({
             return (
               <React.Fragment key={item.title}>
                 <Tag
-                  id={`${wheelId}-${i}`}
-                  role="option"
-                  aria-selected={i === active}
                   href={item.href}
                   ref={(node: HTMLElement | null) => {
                     cardRefs.current[i] = node;
@@ -462,17 +370,20 @@ export function WorksWheel({
       <div
         ref={titleRef}
         className="pointer-events-none absolute top-1/2 left-[7%] hidden max-w-[23%] -translate-y-1/2 text-start leading-tight tracking-tight opacity-0 lg:block"
-        style={{ fontSize: Math.max(20, metrics.title) }}
+        style={{ fontSize: Math.max(24, metrics.title * 1.5) }}
       >
         {items[active]?.title}
       </div>
 
-      <ol className="absolute top-[12%] right-[4%] hidden text-right text-sm leading-[1.6] text-(--studio-muted,var(--muted-foreground)) lg:block">
+      <ol
+        aria-hidden="true"
+        className="absolute top-[12%] right-[4%] hidden text-right text-sm leading-[1.6] text-muted-foreground lg:block"
+      >
         {items.map((item, i) => (
           <li key={item.title}>
             <button
               type="button"
-              aria-current={i === active ? "true" : undefined}
+              tabIndex={-1}
               onClick={() => to(i + 1)}
               className={cn(
                 "focus-visible:outline-foreground cursor-pointer py-1 transition-colors outline-none focus-visible:outline-1 pointer-coarse:min-h-11 pointer-coarse:py-0",
@@ -485,7 +396,7 @@ export function WorksWheel({
         ))}
       </ol>
       {count > 0 && (
-        <div className="absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] mx-auto grid max-w-md grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2 rounded-full border border-(--studio-line) bg-background/90 p-1.5 text-center lg:hidden">
+        <div className="absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] mx-auto grid max-w-md grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2 rounded-full border border-border bg-background/90 p-1.5 text-center lg:hidden">
           <button
             type="button"
             aria-label="Previous service"
@@ -497,7 +408,7 @@ export function WorksWheel({
           </button>
           <div className="min-w-0">
             <p className="text-sm font-medium">{items[active]?.title}</p>
-            <p className="text-xs tabular-nums text-(--studio-muted,var(--muted-foreground))">
+            <p className="text-xs tabular-nums text-muted-foreground">
               {active + 1} / {count}
             </p>
           </div>
