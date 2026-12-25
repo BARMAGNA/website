@@ -823,6 +823,14 @@
     }
   }
 
+  /* An address that leads nowhere */
+  .missing {
+    padding-block: calc(var(--nav-height) + 2.5rem) var(--space-section);
+  }
+  .missing .lead {
+    margin-block: 1.75rem;
+  }
+
   /* Back to top: a glass drop that fills as the page is read. */
   .to-top {
     position: fixed;

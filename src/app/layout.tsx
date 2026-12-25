@@ -2,6 +2,19 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "@/styles/home.css";
+import "@/styles/projects.css";
+import "@/styles/services.css";
+import "@/styles/about.css";
+import "@/styles/team.css";
+import "@/styles/contact.css";
+import "@/styles/scroll-motion.css";
+import "@/styles/profile-card.css";
+import "@/styles/about-studio.css";
+import { BackToTop } from "@/components/layouts/back-to-top";
+import { Navbar } from "@/components/layouts/navbar";
+import { Reveals } from "@/components/layouts/reveals";
+import { SiteFooter } from "@/components/layouts/site-footer";
 import { SmoothScroll } from "@/components/layouts/smooth-scroll";
 import { siteMetadata } from "@/constants/layout-data";
 import { cn } from "@/lib/utils";
@@ -47,7 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body id="top">
+        <Reveals />
+        <Navbar />
         {children}
+        <SiteFooter />
+        <BackToTop />
         <SmoothScroll />
       </body>
     </html>

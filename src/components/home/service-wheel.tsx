@@ -1,5 +1,5 @@
 import { CutText } from "@/components/ui/cut-text";
-import { WorksWheel } from "@/components/ui/works-wheel";
+import { WorksWheel } from "@/components/home/works-wheel";
 import { serviceSection } from "@/constants/layout-data";
 import { services } from "@/constants/services-data";
 import type { CSSProperties } from "react";

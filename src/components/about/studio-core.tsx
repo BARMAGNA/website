@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { useInViewport } from "@/hooks/use-in-viewport";
 
-const Strands = dynamic(() => import("@/components/ui/strands"), {
+const Strands = dynamic(() => import("@/components/about/strands"), {
   ssr: false,
 });
-const WebThreads = dynamic(() => import("@/components/ui/web-threads"), {
+const WebThreads = dynamic(() => import("@/components/about/web-threads"), {
   ssr: false,
 });
 

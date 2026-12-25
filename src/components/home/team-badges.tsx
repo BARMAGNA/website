@@ -3,7 +3,7 @@ import { FitText } from "@/components/ui/fit-text";
 import {
   TeamLanyardRail,
   type LanyardMember,
-} from "@/components/ui/team-lanyard-rail";
+} from "@/components/home/team-lanyard-rail";
 import { teamSection } from "@/constants/layout-data";
 import { teamInRow } from "@/constants/projects-data";
 

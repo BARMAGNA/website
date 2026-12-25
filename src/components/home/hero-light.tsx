@@ -3,11 +3,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-const GhostFibers = dynamic(() => import("@/components/ui/ghost-fibers"), {
+const GhostFibers = dynamic(() => import("@/components/home/ghost-fibers"), {
   ssr: false,
 });
 const LaserFlow = dynamic(
-  () => import("@/components/ui/laser-flow").then((module) => module.LaserFlow),
+  () =>
+    import("@/components/home/laser-flow").then((module) => module.LaserFlow),
   { ssr: false },
 );
 

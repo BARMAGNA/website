@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/button";
 import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import { projectSection } from "@/constants/layout-data";
-import { getSketch } from "@/constants/project-sketches";
 import { projects } from "@/constants/projects-data";
-import { projectPage } from "@/constants/projects-page-data";
+import { projectPage, projectTones } from "@/constants/projects-page-data";
 
 export const metadata: Metadata = {
   title: projectSection.label,
@@ -32,7 +31,7 @@ export default function ProjectsPage() {
               key={project.id}
               name="projects"
               open={index === 0}
-              data-tone={getSketch(project.id)?.tone}
+              data-tone={projectTones[project.id]}
             >
               <summary className="wrap">
                 <h2>{project.title}</h2>

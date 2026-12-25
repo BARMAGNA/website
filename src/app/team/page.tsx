@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
-import { Portrait } from "@/components/team/portrait";
+import { Portrait } from "@/components/ui/portrait";
 import { CutText } from "@/components/ui/cut-text";
 import { teamSection } from "@/constants/layout-data";
 import {

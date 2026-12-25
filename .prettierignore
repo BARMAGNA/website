@@ -14,4 +14,4 @@ next-env.d.ts
 
 # Shared reference documents are maintained in the documentation repository.
 AGENTS.md
-GRAPHIFY_AGENT_SETUP.md
+docs/GRAPHIFY_AGENT_SETUP.md

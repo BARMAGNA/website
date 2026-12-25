@@ -52,7 +52,7 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **More about a member.** `expertise` (groups of skills) becomes a stack of coloured sheets. It is optional, so a member without it simply gets a shorter page. Write only what the member confirmed.
 
-**Project pictures.** Every project is shown with its original banner. The drawn sketches in `src/components/sketches` are no longer on any page.
+**Project pictures.** Every project is shown with its original banner.
 
 **Arriving.** One order for every page: navigation, large title, sentence, everything else. Large type rises from a cut, letter by letter in `FitText` and word by word in `CutText`. Sentences come into focus word by word (`CutText soft`). Anything after them uses `.follow`. `now` starts with the page; without it the text waits until it is in view. `reveals.tsx` arms this, and the page shows everything if its scripts do not start.
 
@@ -74,7 +74,7 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **The scroll moves things.** Each section has one movement of its own: the hero lines part, the Arabic name passes behind the planet and then fits, projects are drawn sideways, the services wheel turns over opposite rows of names, badges hang in front of the team title. On the other pages, project names open from narrow to full width, light and coloured sections open to the edges, برمجنا is written from the right, a project banner opens like a door, and long text lights up word by word (`Words`). Movement stops before the text reaches reading height, and two moving texts never cross. Do not add the same movement to a neighbouring section.
 
-**Imagery.** The home page shows each project's banner. Project pages show a working sketch from `src/components/sketches`: small, interactive, and labelled as a sketch rather than a screenshot. Replace one with real product material when it is available.
+**Imagery.** The home page shows each project's banner. Project pages show the same banner, large.
 
 **Avoid.** Small labels above headings, ghost words behind sections, two-tone headings, arrows on every link, numbering that is not a real sequence, and rows of identical cards.
 

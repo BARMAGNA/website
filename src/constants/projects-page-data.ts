@@ -1,3 +1,12 @@
+/** The colour each project's band opens on. */
+export const projectTones: Readonly<Partial<Record<string, string>>> = {
+  "basic-diet": "sage",
+  "noor-elrahma": "ivory",
+  "tof-ksa": "raised",
+  ministry: "slate",
+  "bistro-bliss": "amber",
+};
+
 export const projectPage = {
   heading: [["Software"], ["in practice."]],
   back: "All projects",

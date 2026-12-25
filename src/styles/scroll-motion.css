@@ -1,0 +1,243 @@
+/* Movement tied to the scroll. Each page moves in its own way, and everything
+   above is the finished state for browsers and people without it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Projects: a name opens from a narrow strip to its full width. */
+    .work__bands h2 {
+      transform-origin: 0 50%;
+      animation: open-width var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320%;
+    }
+    .work__bands details:first-child h2 {
+      animation: none;
+    }
+
+    /* Light and coloured sheets open to the edges of the page. */
+    .page > section.ground {
+      animation: open-sheet linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* One project: the next banner opens like a door in the page. */
+    .case__frame {
+      view-timeline: --banner;
+    }
+    .case__frame img {
+      animation: open-door var(--ease-settle) both;
+      animation-timeline: --banner;
+      animation-range: entry 10% cover 50%;
+    }
+    .case__people li,
+    .member__others li,
+    .member__shot {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 110%;
+    }
+
+    /* Services: one movement per area. */
+    .area__image {
+      view-timeline: --image;
+    }
+    .area__image img {
+      animation: drift linear both;
+      animation-timeline: --image;
+    }
+    .area-motion .area__image img {
+      animation-name: settle;
+      animation-range: entry 0% cover 50%;
+    }
+
+    /* Who we are: the name is written from the right, as Arabic is. */
+    .verb [lang="ar"] {
+      animation: write-name linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 52%;
+    }
+    .principles dl > div {
+      animation: come-forward linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 36%;
+    }
+    .core li {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140%;
+    }
+
+    /* Team: who built what */
+    .credits li {
+      view-timeline: --credit;
+    }
+    .credits li > a {
+      transform-origin: 0 50%;
+      animation: open-width var(--ease-settle) both;
+      animation-timeline: --credit;
+      animation-range: entry 0% cover 30%;
+    }
+    .credits li > span a {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: --credit;
+      animation-range: entry 40% cover 32%;
+    }
+    .tools dl > div {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @media (min-width: 64rem) {
+      .area__services {
+        view-timeline: --area;
+      }
+      /* Three panels rise at three speeds. Their content moves rather than the
+         article itself, so links to a service still land in the right place. */
+      .area-products article > * {
+        animation: rise linear both;
+        animation-timeline: --area;
+        animation-range: entry 0% cover 55%;
+      }
+      .area-products article:nth-child(2) {
+        --rise: 16vw;
+      }
+      .area-products article:nth-child(3) {
+        --rise: 32vw;
+      }
+      /* Two halves arrive from the edges and join. */
+      .area-systems article {
+        --from: -50vw;
+        animation: slide-in var(--ease-settle) both;
+        animation-timeline: --area;
+        animation-range: entry 0% cover 38%;
+      }
+      .area-systems article:nth-child(2) {
+        --from: 50vw;
+      }
+      /* The sentence leaves one side while its answer comes from the other. */
+      .area-automation article {
+        view-timeline: --task;
+      }
+      .area-automation .area__problem {
+        --from: -40vw;
+        animation: slide-in var(--ease-settle) both;
+        animation-timeline: --task;
+        animation-range: entry 0% cover 42%;
+      }
+      .area-automation .area__image {
+        --from: 42vw;
+        animation: slide-in var(--ease-settle) both;
+        animation-timeline: --task;
+        animation-range: entry 0% cover 42%;
+      }
+      /* The frame opens like a shutter. */
+      .area-motion .area__image {
+        animation: open-frame var(--ease-settle) both;
+        animation-timeline: --image;
+        animation-range: entry 20% cover 48%;
+      }
+
+      /* The columns drop under their letters one by one. */
+      .letters__sheet ol {
+        view-timeline: --letters;
+      }
+      .letters__sheet li {
+        animation: drop var(--ease-settle) both;
+        animation-timeline: --letters;
+        animation-range: entry calc(var(--index) * 11%) entry
+          calc(60% + var(--index) * 11%);
+      }
+
+      .halves {
+        view-timeline: --halves;
+      }
+      .halves > div:not(.halves__tools) {
+        --from: -34vw;
+        animation: slide-in var(--ease-settle) both;
+        animation-timeline: --halves;
+        animation-range: entry 25% cover 48%;
+      }
+      .halves > div:last-child {
+        --from: 67vw;
+      }
+    }
+  }
+}
+@keyframes open-width {
+  from {
+    transform: scaleX(0.45);
+    opacity: 0.25;
+  }
+}
+@keyframes open-sheet {
+  from {
+    clip-path: inset(0 calc(var(--gutter) * 0.85) round 3rem);
+  }
+  to {
+    clip-path: inset(0 0px round 0rem);
+  }
+}
+@keyframes open-door {
+  from {
+    clip-path: inset(38% 0 38% 62% round 8rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0% round 0rem);
+  }
+}
+@keyframes tip-up {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) translateY(3rem) rotateX(-42deg);
+  }
+}
+@keyframes write-name {
+  from {
+    clip-path: inset(-20% -5% -20% 105%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+@keyframes come-forward {
+  from {
+    opacity: 0.12;
+    transform: translateX(3rem);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.18) translateY(-6%);
+  }
+  to {
+    transform: scale(1.18) translateY(6%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.4);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(var(--rise, 0));
+  }
+}
+@keyframes drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-3rem);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes open-frame {
+  from {
+    clip-path: inset(0 42% 0 42%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -1,0 +1,258 @@
+/* Contact: the letter */
+.reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-block);
+  padding-top: calc(var(--nav-height) + 2.5rem);
+}
+.reach__header {
+  padding-inline: var(--gutter);
+}
+.reach__header .lead {
+  max-width: 36ch;
+  margin-block: 1.5rem;
+}
+.reach__map div {
+  position: relative;
+  aspect-ratio: 2000 / 857;
+}
+.reach__map div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--sage) 1.1px, transparent 1.7px) 0
+    0 / 6px 6px;
+  mask: url("/contact/world-map.svg") center / contain no-repeat;
+}
+/* Egypt */
+.reach__map span {
+  position: absolute;
+  top: 36%;
+  left: 57.6%;
+  width: 0.8rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 1.5rem var(--amber);
+}
+.reach__map figcaption {
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+}
+.reach__email {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-size: var(--text-title);
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+.reach__links {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 0.5rem;
+}
+.reach__links button {
+  cursor: pointer;
+}
+.letter {
+  position: relative;
+  perspective: 90rem;
+  background: none;
+}
+.letter__fold {
+  padding: 2rem var(--gutter);
+  background: var(--ivory);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.6s var(--ease-fold),
+    opacity 0.2s 0.35s;
+}
+.letter__fold:nth-child(2) {
+  background: #eae6da;
+}
+.letter__greeting,
+.letter__line {
+  font-size: var(--text-title);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.letter__greeting {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.letter__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+.letter input:not([type="checkbox"]),
+.letter textarea {
+  min-width: 0;
+  background: transparent;
+  border-bottom: 2px solid var(--graphite);
+  border-radius: 0;
+}
+.letter input:not([type="checkbox"]) {
+  flex: 1 1 11rem;
+  min-height: 3.25rem;
+}
+.letter input[type="email"] {
+  flex-basis: 17rem;
+}
+.letter textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding-block: 0.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  resize: vertical;
+}
+.letter ::placeholder {
+  color: #67706c;
+  opacity: 1;
+}
+.letter [aria-invalid="true"] {
+  border-color: #ad382f;
+}
+.letter [role="alert"] {
+  flex-basis: 100%;
+  padding-block: 0.4rem;
+  color: #ad382f;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.letter fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.letter legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+.letter fieldset label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 2px solid var(--graphite);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.letter fieldset label:has(:checked) {
+  background: var(--graphite);
+  color: var(--ivory);
+}
+.letter fieldset label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.letter [type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+}
+.letter__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.letter__send p {
+  font-size: var(--text-small);
+}
+.letter .button {
+  cursor: pointer;
+}
+.letter__ready {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+.letter__ready > p:first-child {
+  font-size: var(--text-large);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.letter__ready .lead {
+  margin-block: 1rem 2rem;
+}
+.letter__ready > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+.letter[data-ready] .letter__ready {
+  padding: 2.5rem var(--gutter);
+  animation: ready 0.4s 0.35s backwards;
+}
+@keyframes ready {
+  from {
+    opacity: 0;
+  }
+}
+/* Folding up: the upper thirds turn away and the last one, under the button
+   that was just pressed, carries the result. */
+.letter__fold:nth-child(3) > * {
+  transition: opacity 0.2s;
+}
+.letter__fold:nth-child(3) {
+  min-height: 25rem;
+}
+.letter[data-ready] .letter__fold:not(:nth-child(3)) {
+  transform: rotateX(90deg);
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+.letter[data-ready] .letter__fold:first-child {
+  transform: translateY(40%) rotateX(90deg);
+}
+.letter[data-ready] .letter__fold:nth-child(3) > * {
+  opacity: 0;
+}
+@media (min-width: 64rem) {
+  .reach {
+    grid-template-columns: 6fr 7fr;
+    gap: 0;
+    padding-top: var(--nav-height);
+  }
+  .reach__header {
+    position: sticky;
+    top: var(--nav-height);
+    align-self: start;
+    padding-block: 3rem;
+  }
+  .letter__fold {
+    padding-inline: clamp(2rem, 4vw, 4.5rem);
+  }
+  .letter__fold:first-child {
+    padding-top: 3.5rem;
+  }
+  .letter[data-ready] .letter__ready {
+    padding: 3.5rem clamp(2rem, 4vw, 4.5rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter__fold:nth-child(2) {
+    animation: unfold-letter 0.7s 0.15s var(--ease-fold) backwards;
+  }
+  .letter__fold:nth-child(3) {
+    animation: unfold-letter 0.7s 0.5s var(--ease-fold) backwards;
+  }
+}
+@keyframes unfold-letter {
+  from {
+    transform: rotateX(-90deg);
+  }
+}

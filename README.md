@@ -1,4 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BARMAGNA website
+
+The official website of BARMAGNA, built with Next.js, React, TypeScript and Tailwind CSS.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+Work happens on `development` and is merged into `main` once it is approved.
+
+## Folders
+
+| Folder                    | What it holds                                                                |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| `src/app`                 | One folder per page. The folder name is the address, so `team` is `/team`    |
+| `src/components/layouts`  | What every page shares: navigation, footer, back to top, page frame          |
+| `src/components/ui`       | Pieces used by more than one page: button, fitted titles, portrait           |
+| `src/components/home`     | Sections and effects of the home page                                        |
+| `src/components/about`    | Sections and effects of Who we are                                           |
+| `src/components/projects` | Pieces of the project pages                                                  |
+| `src/components/team`     | Pieces of the member pages                                                   |
+| `src/components/contact`  | The contact form                                                             |
+| `src/constants`           | All the content. Members, projects and services are JSON files               |
+| `src/styles`              | One stylesheet per page, and `scroll-motion.css` for movement tied to scroll |
+| `src/hooks`               | Shared React hooks                                                           |
+| `src/lib`                 | Code without a view: the planet, button liquid, title widths                 |
+| `public`                  | Files served as they are: intro films, technology icons, maps, portraits     |
+| `scripts`                 | `build-globe-dots.mjs`, which made the planet's dots. The site never runs it |
+| `docs`                    | Project brief, data fields, redesign history and Graphify setup              |
+
+A new piece starts in the folder of its page. It moves to `ui` when a second page needs it.
+
+These are made by tools and are not edited by hand: `.next` (the build), `node_modules` (packages) and `graphify-out` (the code map for AI agents). `.claude` and `.codex` hold agent settings, and `.husky` the checks before a commit.
+
+## Common edits
+
+- A member's data: `src/constants/members.json`
+- A project: `src/constants/projects.json`
+- A service: `src/constants/services.json`
+- Navigation and footer text: `src/constants/layout-data.ts`
+
+The fields are described in [docs/PROJECT-DATA.md](./docs/PROJECT-DATA.md).
 
 ## Development checks and Git hooks
 
@@ -43,43 +87,8 @@ caches are ignored by Git, ESLint, and Prettier.
 npm run graphify:update
 npm run graphify:rebuild
 graphify query "Where is the home page defined?"
-graphify explain "src/app/(studio)/page.tsx"
+graphify explain "src/app/page.tsx"
 ```
 
 Agents should query the graph before broad source exploration. The complete
-reference is in [GRAPHIFY_AGENT_SETUP.md](./GRAPHIFY_AGENT_SETUP.md).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+reference is in [docs/GRAPHIFY_AGENT_SETUP.md](./docs/GRAPHIFY_AGENT_SETUP.md).

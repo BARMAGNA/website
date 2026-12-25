@@ -1,0 +1,206 @@
+/* Services: four areas, four arrangements */
+.services__header {
+  padding-top: calc(var(--nav-height) + 2.5rem);
+  padding-bottom: var(--space-section);
+}
+.services__header .lead {
+  max-width: 40ch;
+  margin-block: 1.75rem 1rem;
+}
+.services__header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+.area {
+  padding-block: var(--space-section);
+}
+.area__intro {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: var(--space-block);
+}
+.area__intro h2 {
+  font-size: var(--text-large);
+  font-stretch: 112%;
+}
+.area__intro p {
+  max-width: 34ch;
+}
+.area__services {
+  display: grid;
+  gap: 4.5rem;
+}
+.area article {
+  scroll-margin-top: var(--nav-height);
+}
+.area__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--raised);
+}
+.area__image img {
+  object-fit: cover;
+}
+.area__copy {
+  padding: 1.5rem var(--gutter) 0;
+}
+.area__problem {
+  margin-bottom: 1.5rem;
+  font-size: var(--text-title);
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.022em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.area__copy h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.25em;
+  line-height: 1.2;
+}
+.area__copy .muted {
+  max-width: 46ch;
+}
+.area__copy ul {
+  margin-block: 1rem 0.5rem;
+}
+.area__copy li {
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+article:target .area__problem {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+@media (min-width: 64rem) {
+  .area__intro {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+
+  /* Web and mobile: three panels stepping down the page */
+  .area-products .area__services {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .area-products article:nth-child(2) {
+    margin-top: 7vw;
+  }
+  .area-products article:nth-child(3) {
+    margin-top: 14vw;
+  }
+  .area-products .area__image {
+    aspect-ratio: 4 / 5;
+  }
+  .area-products .area__copy {
+    padding-inline: var(--gutter) 2rem;
+  }
+  .area-products .area__problem {
+    font-size: clamp(1.6rem, 2.3vw, 2.6rem);
+  }
+
+  /* Systems: two halves of one sheet, images meeting at the fold */
+  .area-systems .area__services {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .area-systems .area__image {
+    aspect-ratio: 1;
+  }
+  .area-systems article:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+  }
+  .area-systems article:nth-child(2) .area__image {
+    order: 1;
+    margin-top: auto;
+  }
+  .area-systems article:nth-child(2) .area__copy {
+    padding-block: 0 2.5rem;
+  }
+
+  /* Automation: the problem speaks first, the picture answers */
+  .area-automation .area__services {
+    gap: 7rem;
+  }
+  .area-automation article {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+  .area-automation .area__copy {
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+    padding-block: 0;
+  }
+  .area-automation .area__problem {
+    grid-column: 1 / -1;
+    margin-bottom: 3rem;
+    font-size: var(--text-large);
+  }
+  .area-automation .area__copy h3,
+  .area-automation .area__copy .muted,
+  .area-automation .area__copy .link {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .area-automation .area__copy ul {
+    grid-area: 2 / 2 / 5;
+    margin: 0;
+  }
+
+  /* Motion: wide frames, each with its copy beside the opposite edge */
+  .area-motion .area__services {
+    gap: 6rem;
+  }
+  .area-motion article {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    align-items: end;
+  }
+  .area-motion article:nth-child(2) {
+    grid-template-columns: 4fr 8fr;
+  }
+  .area-motion article:nth-child(2) .area__image {
+    order: 1;
+  }
+  .area-motion .area__image {
+    aspect-ratio: 16 / 10;
+  }
+  .area-motion .area__copy {
+    padding-block: 0;
+  }
+}
+
+/* Services: the tools, on the dark ground after the last area */
+.tools {
+  padding-block: var(--space-section);
+}
+.tools h2 {
+  margin-bottom: var(--space-block);
+  font-size: var(--text-large);
+}
+.tools dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+.tools dt {
+  margin-bottom: 0.75rem;
+}
+.tools dd {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.3rem;
+}
+.tools img {
+  width: 1.375rem;
+  height: 1.375rem;
+  filter: brightness(0) invert(0.95);
+}

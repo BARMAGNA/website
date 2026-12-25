@@ -4,9 +4,9 @@ Same rules and tools as Codex, set up for Claude.
 
 ## Read before working
 
-- `PROJECT.md`: scope, content, and section order.
+- `docs/PROJECT.md`: scope, content, and section order.
 - `DESIGN.md`: visual direction, motion, and accessibility.
-- `PROJECT-DATA.md`: shape of the data in `src/constants`.
+- `docs/PROJECT-DATA.md`: shape of the data in `src/constants`.
 - `AGENTS.md`: engineering rules. It is about 380 KB, so never load it whole. Always read section 0, then find the section you need with `grep -n "^## " AGENTS.md`. Usual ones: 15 components, 17 React, 18 Next.js, 23 performance, 24 accessibility.
 
 ## Skills

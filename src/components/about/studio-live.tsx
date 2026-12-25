@@ -1,7 +1,7 @@
 "use client";
 
-import { AiToolsStrip } from "@/components/ui/ai-tools-strip";
-import { Terminal } from "@/components/ui/terminal";
+import { AiToolsStrip } from "@/components/about/ai-tools-strip";
+import { Terminal } from "@/components/about/terminal";
 import { aboutTerminal } from "@/constants/about-data";
 import { useInViewport } from "@/hooks/use-in-viewport";
 

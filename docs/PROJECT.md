@@ -1,6 +1,6 @@
 # BARMAGNA — Project Overview
 
-> **Document:** PROJECT.md
+> **Document:** docs/PROJECT.md
 >
 > **Project:** BARMAGNA (برمجنا) — Official Team & Studio Website
 >
@@ -175,7 +175,7 @@ Any future form must validate inputs, handle errors and submission states, prote
 
 ## 8. Brand, experience, and content principles
 
-The visual authority is [DESIGN.md](./DESIGN.md). Its approved brand identity must be preserved; proposed UI defaults may be refined through deliberate design review.
+The visual authority is [DESIGN.md](../DESIGN.md). Its approved brand identity must be preserved; proposed UI defaults may be refined through deliberate design review.
 
 The design language is **Engineered Clarity**: premium, precise, modular, calm, technologically credible, and accessible.
 
@@ -201,37 +201,23 @@ Arabic and RTL support are potential future considerations, not a claim of an im
 
 This section describes the repository after the redesign of 2026-12-23. It is a snapshot, not a permanent dependency lock. Always inspect the current branch, package.json, and lockfile before implementing changes.
 
-| Area                 | Repository baseline                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| Framework            | Next.js App Router, React, TypeScript                                                        |
-| Styling and UI       | Tailwind CSS base with semantic classes and design tokens                                    |
-| Animation            | CSS (scroll timelines, transitions, view transitions); Lenis for mouse scrolling             |
-| Interactive graphics | A WebGL planet (`src/lib/planet.ts`), WebGL light effects, and HTML and SVG project sketches |
-| Icons and media      | Lucide, local technology icons, Next.js image and font tooling, images hosted on Cloudinary  |
-| Form tooling         | Zod validation that prepares an email draft; there is no contact backend                     |
-| Engineering tooling  | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify                |
+| Area                 | Repository baseline                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| Framework            | Next.js App Router, React, TypeScript                                                       |
+| Styling and UI       | Tailwind CSS base with semantic classes and design tokens                                   |
+| Animation            | CSS (scroll timelines, transitions, view transitions); Lenis for mouse scrolling            |
+| Interactive graphics | A WebGL planet (`src/lib/planet.ts`), and WebGL light effects                               |
+| Icons and media      | Lucide, local technology icons, Next.js image and font tooling, images hosted on Cloudinary |
+| Form tooling         | Zod validation that prepares an email draft; there is no contact backend                    |
+| Engineering tooling  | ESLint, Prettier, TypeScript checks, Husky, lint-staged, commitlint, Graphify               |
 
 The presence of a dependency does not mean it is actively used in every feature. Avoid unnecessary additional libraries.
 
 ### Existing architecture
 
-| Location                  | Responsibility                                                      |
-| ------------------------- | ------------------------------------------------------------------- |
-| src/app/(studio)/page.tsx | Homepage composition                                                |
-| src/app/(studio)          | All pages, with the shared navigation and footer                    |
-| src/app/layout.tsx        | Root document, fonts, and default metadata                          |
-| src/app/globals.css       | Shared styles and design tokens                                     |
-| src/components/home/      | Homepage sections                                                   |
-| src/components/sketches/  | One working sketch per project                                      |
-| src/components/layouts/   | Navigation, footer, intro and page frame                            |
-| src/components/ui/        | FitText, services wheel, team badges, terminal and light effects    |
-| src/constants/            | Navigation, hero, about, service, and other structured content      |
-| src/styles/               | Styles for sketches, the home page and inner pages                  |
-| src/hooks/                | Contact draft and navigation behavior                               |
-| src/lib/                  | Class helper, FitText widths and the planet renderer                |
-| public/                   | Brand assets, intro video, technology icons, and other static media |
+The folder map is in the [README](../README.md#folders).
 
-Every homepage section has its own component in `src/components/home`. Every dedicated route has its own design under `src/app/(studio)` and does not reuse the homepage section. Each project also has a page at `/projects/[project]`; projects with a private repository show only their public summary there.
+Every homepage section has its own component in `src/components/home`. Every page has its own design under `src/app` and does not reuse the homepage section. Each project also has a page at `/projects/[project]`; projects with a private repository show only their public summary there.
 
 The current implementation is not a finished website. Local, uncommitted work may differ from the remote repository.
 
@@ -306,9 +292,9 @@ The following still require team confirmation before being published as facts or
 | File                                                 | Authority and responsibility                                                               |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [PROJECT.md](./PROJECT.md)                           | Product purpose, studio identity, audiences, site scope, content architecture, and roadmap |
-| [DESIGN.md](./DESIGN.md)                             | Approved brand identity, design language, semantic tokens, and proposed UI standards       |
-| [AGENTS.md](./AGENTS.md)                             | Engineering constitution, architecture and implementation rules, and agent workflow        |
-| [README.md](./README.md)                             | Repository setup, development commands, and operational instructions                       |
+| [DESIGN.md](../DESIGN.md)                            | Approved brand identity, design language, semantic tokens, and proposed UI standards       |
+| [AGENTS.md](../AGENTS.md)                            | Engineering constitution, architecture and implementation rules, and agent workflow        |
+| [README.md](../README.md)                            | Repository setup, development commands, and operational instructions                       |
 | [GRAPHIFY_AGENT_SETUP.md](./GRAPHIFY_AGENT_SETUP.md) | Knowledge graph and agent integration workflow                                             |
 | package.json and lockfile                            | Actual dependency and script definitions                                                   |
 | Application source and content constants             | Current implemented behavior and published copy                                            |

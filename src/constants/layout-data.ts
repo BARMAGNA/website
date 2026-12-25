@@ -34,6 +34,13 @@ export const layoutLabels = {
   backToTop: "Back to top",
 } as const;
 
+export const notFoundPage = {
+  title: "Page not found",
+  heading: [["Nothing", "here."]],
+  text: "This page does not exist, or its address has changed.",
+  action: "Go to the home page",
+} as const;
+
 export const projectSection = {
   label: "Projects",
   heading: ["Software in practice.", "The work behind it."],

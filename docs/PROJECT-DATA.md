@@ -26,6 +26,8 @@ The current content is in `src/constants/projects.json`, `src/constants/members.
 | `avatar`                          | `{ src, alt }` or `null` | Approved portrait. The UI uses initials when this is empty.            |
 | `skills`                          | String array             | Skills shown on the profile                                            |
 | `socials`                         | `{ label, url }[]`       | Public professional links                                              |
+| `lead`                            | Boolean, optional        | Marks the team leader, who stands out wherever the team is shown       |
+| `expertise`                       | Groups, optional         | `{ title, summary, skills }[]`. Each group is a sheet on the profile   |
 | `placeholder`                     | Boolean                  | Pending profiles stay out of the public directory and project credits. |
 
 ## Service fields

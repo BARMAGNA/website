@@ -1,0 +1,556 @@
+/* Team: a folding screen of portraits */
+.team__header {
+  display: grid;
+  gap: 1rem 4rem;
+  padding-top: calc(var(--nav-height) + 2.5rem);
+  padding-bottom: var(--space-block);
+}
+.team__header h1 {
+  font-size: clamp(3rem, 8vw, 8.5rem);
+  font-stretch: 112%;
+  line-height: 0.92;
+}
+.team__header p {
+  max-width: 34ch;
+}
+.screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 0;
+  padding-bottom: 3rem;
+  overflow: clip;
+}
+.screen li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.screen a {
+  display: block;
+}
+.screen .portrait {
+  aspect-ratio: 3 / 4;
+}
+.screen li[data-fold="out"] .portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.26);
+}
+/* The leader comes first on a phone, across the whole row. */
+.screen li[data-lead] {
+  order: -1;
+  grid-column: 1 / -1;
+}
+.screen li[data-lead] .portrait {
+  aspect-ratio: 1;
+  background: #4a3112;
+}
+.screen li[data-lead] .portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-block: 4px solid var(--amber);
+}
+.screen li[data-lead] strong {
+  font-size: var(--text-title);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.rank {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--graphite);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.screen__name {
+  display: block;
+  padding: 0.8rem 0.75rem 0 var(--gutter);
+  line-height: 1.25;
+}
+.screen li[data-fold="out"] .screen__name {
+  padding-left: 0.9rem;
+}
+.screen__name > * {
+  display: block;
+}
+.screen__name > .rank {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+.screen__name > span:not(.rank) {
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+}
+@media (min-width: 64rem) {
+  .team__header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .team__header h1 {
+    font-size: min(6.6vw, 8.5rem);
+    white-space: nowrap;
+  }
+  .screen {
+    display: flex;
+    gap: 0;
+    padding-block: 1rem 3rem;
+  }
+  .screen li {
+    transition: flex-grow 0.7s var(--ease-fold);
+  }
+  .screen .portrait {
+    aspect-ratio: auto;
+    height: clamp(22rem, 54vh, 36rem);
+    transform-origin: 0 50%;
+    transform: perspective(110vw) rotateY(24deg) scaleX(1.17);
+    transition: transform 0.7s var(--ease-fold);
+  }
+  .screen li[data-fold="out"] .portrait {
+    transform-origin: 100% 50%;
+    transform: perspective(110vw) rotateY(-24deg) scaleX(1.17);
+  }
+  /* The middle panel stands flat and in front, with the others folding away. */
+  .screen li[data-lead] {
+    z-index: 1;
+    order: 0;
+    flex-grow: 1.9;
+  }
+  .screen li[data-lead] .portrait {
+    aspect-ratio: auto;
+    height: clamp(24rem, 58vh, 38rem);
+    margin-block: -2vh;
+    transform: none;
+    box-shadow: 0 0 6rem rgb(214 146 52 / 0.28);
+  }
+  /* Narrow panels already crop the circle, so they need less zoom. */
+  .screen .portrait img {
+    scale: 1.14;
+    transition: scale 0.7s var(--ease-fold);
+  }
+  .screen li:hover img,
+  .screen li:focus-within img {
+    scale: 1.43;
+  }
+  .screen .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.36);
+    transition: opacity 0.5s;
+  }
+  .screen li[data-fold="out"] .portrait::after {
+    background: rgb(0 0 0 / 0.08);
+  }
+  .screen li[data-lead] .portrait::after {
+    opacity: 0;
+  }
+  .screen li[data-lead] img {
+    scale: 1.2;
+    translate: 0 -4%;
+  }
+  .screen li[data-lead] a {
+    position: relative;
+  }
+  /* The leader's name is on the panel, so it shows on the first screen. */
+  .screen li[data-lead] .screen__name {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 -2vh;
+    padding: 7rem 1.5rem 1.4rem;
+    background: linear-gradient(transparent, rgb(15 17 20 / 0.94) 62%);
+  }
+  .screen li:hover,
+  .screen li:focus-within {
+    flex-grow: 2.1;
+  }
+  .screen li:hover .portrait,
+  .screen li:focus-within .portrait {
+    transform: none;
+  }
+  .screen li:hover .portrait::after,
+  .screen li:focus-within .portrait::after {
+    opacity: 0;
+  }
+  .screen li .screen__name {
+    padding: 1.6rem 0.75rem 0 1.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .screen .portrait {
+      animation: screen-opens 1.2s var(--ease-out) backwards;
+    }
+  }
+}
+@keyframes screen-opens {
+  from {
+    transform: perspective(70rem) rotateY(78deg);
+  }
+}
+.credits {
+  padding-block: var(--space-section);
+}
+.credits h2 {
+  margin-bottom: 2rem;
+  font-size: var(--text-title);
+}
+.credits li {
+  display: grid;
+  gap: 0.5rem 3rem;
+  padding-block: 1.1rem;
+  border-top: 2px solid var(--on-ground);
+}
+.credits li > a {
+  font-size: var(--text-large);
+  font-weight: 600;
+  font-stretch: 74%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: font-stretch 0.5s var(--ease-out);
+}
+.credits li > a:hover {
+  font-stretch: 96%;
+}
+.credits li > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+.credits li > span a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+.credits li > span a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.credits .portrait {
+  width: 2rem;
+  height: 2rem;
+}
+@media (min-width: 64rem) {
+  .credits li {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+/* One member */
+.member__top {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: calc(var(--nav-height) + 1.5rem) var(--space-block);
+}
+.member__card {
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+.member header .rank {
+  margin-bottom: 0.7rem;
+}
+.member__card[data-lead] {
+  position: relative;
+}
+.member__card[data-lead]::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(
+    closest-side,
+    rgb(214 146 52 / 0.42),
+    transparent
+  );
+}
+.member__card[data-lead] .profile-card__body {
+  box-shadow: 0 0 0 2px var(--amber);
+}
+.member h1 {
+  margin-block: 1rem 0.75rem;
+}
+.member__bio {
+  max-width: 58ch;
+  margin-top: 1rem;
+}
+.member__facts {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin-top: 1.75rem;
+}
+.member__facts dt,
+.member__skills h2 {
+  color: var(--sage);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.member__facts dd {
+  margin-top: 0.2rem;
+}
+.member__skills {
+  margin-top: 1.75rem;
+}
+.member__skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.member__skills img {
+  filter: brightness(0) invert(0.95);
+}
+.member__links {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+.member__projects {
+  padding-block: var(--space-section);
+}
+.member__projects h2,
+.member__others h2 {
+  margin-bottom: 2rem;
+  font-size: var(--text-large);
+}
+.member__projects ul {
+  display: grid;
+  gap: 3.5rem 2rem;
+}
+.member__projects a > * {
+  display: block;
+}
+.member__shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: 1.25rem;
+}
+.member__shot img {
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
+}
+.member__projects a:hover img {
+  scale: 1.04;
+}
+.member__projects strong {
+  margin-top: 1.1rem;
+  font-size: var(--text-title);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  transition: font-stretch 0.4s var(--ease-out);
+}
+.member__projects a:hover strong {
+  font-stretch: 112%;
+}
+.member__role {
+  margin-block: 0.5rem 0.25rem;
+  font-weight: 600;
+}
+.member__projects small {
+  margin-top: 0.4rem;
+  font-size: var(--text-small);
+}
+.member__others {
+  padding-block: var(--space-section);
+}
+.member__others ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1rem;
+}
+.member__others a > * {
+  display: block;
+}
+.member__others .portrait {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.8rem;
+  border-radius: 1.25rem;
+}
+.member__others .portrait img {
+  transition: scale 0.8s var(--ease-out);
+}
+.member__others a:hover img {
+  scale: 1.06;
+}
+.member__others a > .rank {
+  margin-block: 0.4rem;
+}
+.member__others a > .muted {
+  font-size: var(--text-small);
+}
+@media (min-width: 48rem) {
+  .member__facts {
+    grid-template-columns: auto auto 1fr;
+  }
+  .member__projects ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* An odd number of projects opens with one across the whole row. */
+  .member__projects li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .member__top {
+    grid-template-columns: minmax(20rem, 26rem) 1fr;
+    gap: clamp(3rem, 5vw, 6rem);
+    align-items: center;
+    min-height: min(100svh, 60rem);
+  }
+  .member__card {
+    width: 100%;
+  }
+  .member__others ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Everything a member can do: sheets that stack up like folders, each one
+   leaving the name of the last in sight. */
+.sheets > h2 {
+  font-size: var(--text-large);
+}
+.sheets > h2 {
+  padding-bottom: 2rem;
+}
+.sheets > ol > li {
+  --sheet: var(--sage);
+  --sheet-ink: var(--graphite);
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+}
+.sheets > ol > li + li {
+  margin-top: -1.75rem;
+}
+.sheets > ol > li:nth-child(6n + 2) {
+  --sheet: #23292d;
+  --sheet-ink: var(--ivory);
+}
+.sheets > ol > li:nth-child(6n + 3) {
+  --sheet: var(--amber);
+}
+.sheets > ol > li:nth-child(6n + 4) {
+  --sheet: var(--ivory);
+}
+.sheets > ol > li:nth-child(6n + 5) {
+  --sheet: #35503f;
+  --sheet-ink: var(--ivory);
+}
+.sheets > ol > li:nth-child(6n) {
+  --sheet: #4a535c;
+  --sheet-ink: var(--ivory);
+}
+.sheets li > div {
+  padding-block: 1.1rem 4.5rem;
+}
+.sheets h3 {
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+  font-stretch: 68%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.sheets p {
+  margin-block: 1rem 1.75rem;
+  font-size: var(--text-lead);
+}
+.sheets div > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.sheets .skill {
+  gap: 0.7rem;
+  padding: 0.65rem 1.2rem;
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  font-size: clamp(1rem, 1.7vw, 1.6rem);
+}
+.sheets .skill img {
+  width: 1.1em;
+  height: 1.1em;
+  filter: brightness(0);
+}
+.sheets > ol > li:nth-child(even):not(:nth-child(6n + 4)) .skill img,
+.sheets > ol > li:nth-child(6n + 5) .skill img {
+  filter: brightness(0) invert(0.95);
+}
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .sheets > ol > li {
+    position: sticky;
+    top: calc(var(--nav-height) + 0.75rem + var(--index) * 4rem);
+    min-height: calc(
+      100svh - var(--nav-height) - 0.75rem - var(--index) * 4rem
+    );
+  }
+  .sheets li > div {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem 3rem;
+    padding-bottom: 2rem;
+  }
+  .sheets h3 {
+    grid-column: 1 / -1;
+    font-size: 3.1rem;
+  }
+  .sheets .skill {
+    padding: 0.7rem 1.6rem;
+    font-size: clamp(1.25rem, 2.2vw, 2.4rem);
+  }
+  .sheets p {
+    max-width: 18ch;
+    margin: 0;
+    font-size: var(--text-title);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] {
+    .sheets [data-reveal]:not([data-seen]) .skill {
+      opacity: 0;
+    }
+    .sheets [data-seen] .skill {
+      animation: deal 0.75s calc(0.1s + var(--i) * 0.05s) var(--ease-out)
+        backwards;
+    }
+    .member__skills .skill {
+      animation: deal 0.75s calc(var(--start) + 1s + var(--i) * 0.07s)
+        var(--ease-out) backwards;
+    }
+    .member__skills h2 {
+      animation: follow 0.8s calc(var(--start) + 0.9s) var(--ease-out) backwards;
+    }
+  }
+  /* Opened directly, the card turns over to show its face. */
+  html[data-motion="first"] .member__card {
+    animation: turn-over 1.3s 0.25s var(--ease-out) backwards;
+  }
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate(-3rem, 2.5rem) rotate(-14deg) scale(0.8);
+  }
+}
+@keyframes turn-over {
+  from {
+    opacity: 0;
+    transform: perspective(70rem) rotateY(-100deg) scale(0.86);
+  }
+}

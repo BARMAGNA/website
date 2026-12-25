@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
-import { Portrait } from "@/components/team/portrait";
+import { Portrait } from "@/components/ui/portrait";
 import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
-import { Words } from "@/components/ui/words";
+import { Words } from "@/components/projects/words";
 import { getProjectCredits, projects } from "@/constants/projects-data";
 import { projectPage } from "@/constants/projects-page-data";
 

@@ -1,6 +1,6 @@
 # Website redesign, December 2026
 
-Status: approved by Mohamed on 2026-12-24 as the base code. The design rules in use are in `DESIGN.md`, section 0.1.
+Status: approved by Mohamed on 2026-12-24 as the base code. The design rules in use are in `../DESIGN.md`, section 0.1.
 
 ## What was weak
 

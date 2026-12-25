@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { type CSSProperties, ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
-import { Portrait } from "@/components/team/portrait";
+import { Portrait } from "@/components/ui/portrait";
 import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
-import ProfileCard from "@/components/ui/profile-card";
+import ProfileCard from "@/components/team/profile-card";
 import { teamSection } from "@/constants/layout-data";
 import {
   getPublicMember,
