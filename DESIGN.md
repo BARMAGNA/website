@@ -46,6 +46,8 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **Member page.** The picture lives in `ProfileCard`, which tilts and shines with the pointer. Everything we know about the person is beside it on the first screen, and their projects use the real project banners.
 
+**Back to top.** A glass drop in the corner of every page, shown after most of one screen. Its liquid level is how far the page has been read. Keep the end of the footer clear of it.
+
 **The team leader.** `lead: true` in `members.json` puts a member in the middle of every row of the team, larger, on amber, with a "Team leader" label.
 
 **More about a member.** `expertise` (groups of skills) becomes a stack of coloured sheets. It is optional, so a member without it simply gets a shorter page. Write only what the member confirmed.

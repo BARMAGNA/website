@@ -83,7 +83,6 @@ export function SiteFooter() {
         <div className="footer__end">
           <Image {...brandWordmark.light} alt="BARMAGNA" />
           <p>{footerData.line}</p>
-          <a href="#top">{footerData.top}</a>
         </div>
       </div>
     </footer>
