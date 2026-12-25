@@ -1,3 +1,4 @@
+import { CutText } from "@/components/ui/cut-text";
 import { WorksWheel } from "@/components/ui/works-wheel";
 import { serviceSection } from "@/constants/layout-data";
 import { services } from "@/constants/services-data";
@@ -20,13 +21,15 @@ export function ServiceWheel() {
     >
       <header className="wrap">
         <h2 id="services-title">
-          {serviceSection.heading.map((line) => (
-            <span key={line} className="slide">
-              {line}{" "}
-            </span>
+          {serviceSection.heading.map((line, index) => (
+            <CutText key={line} as="span" delay={index * 0.3}>
+              {line}
+            </CutText>
           ))}
         </h2>
-        <p className="lead">{serviceSection.summary}</p>
+        <CutText soft delay={0.7} className="lead">
+          {serviceSection.summary}
+        </CutText>
       </header>
       <div
         className="wheel__track"

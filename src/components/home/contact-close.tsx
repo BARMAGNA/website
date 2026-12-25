@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import { contactData, contactLetter } from "@/constants/contact-data";
 import { services } from "@/constants/services-data";
@@ -14,7 +15,9 @@ export function ContactClose() {
         <FitText as="h2" id="contact-title" lines={contactData.heading} />
         <div className="close__body">
           <div>
-            <p className="lead">{contactData.summary}</p>
+            <CutText soft delay={0.3} className="lead">
+              {contactData.summary}
+            </CutText>
             <a href={`mailto:${contactData.email}`} className="close__email">
               {contactData.email}
             </a>

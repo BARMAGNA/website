@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { contactForm, contactLetter } from "@/constants/contact-data";
 import { useContactDraft } from "@/hooks/use-contact-draft";
 
@@ -106,9 +107,7 @@ export function ContactLetter({ services }: { services: readonly string[] }) {
             </p>
           )}
           <div className="letter__send">
-            <button type="submit" className="button">
-              {contactForm.submit}
-            </button>
+            <Button type="submit">{contactForm.submit}</Button>
             <p className="muted">{contactForm.hint}</p>
           </div>
         </div>

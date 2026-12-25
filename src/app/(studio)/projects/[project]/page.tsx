@@ -4,11 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
-import { Sketch } from "@/components/sketches/sketch";
 import { Portrait } from "@/components/team/portrait";
+import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import { Words } from "@/components/ui/words";
-import { getSketch, sketchNote } from "@/constants/project-sketches";
 import { getProjectCredits, projects } from "@/constants/projects-data";
 import { projectPage } from "@/constants/projects-page-data";
 
@@ -19,6 +18,10 @@ function titleLines(title: string) {
   const middle = Math.ceil(words.length / 2);
   return [[words.slice(0, middle).join(" ")], [words.slice(middle).join(" ")]];
 }
+
+// Every page is built ahead of time. A placeholder would interrupt the page
+// transition, so navigation waits for the page itself.
+export const instant = false;
 
 export function generateStaticParams() {
   return projects.map(({ id }) => ({ project: id }));
@@ -58,9 +61,6 @@ export default async function ProjectPage({
     { label: projectPage.overview, url: project.overviewUrl },
   ].flatMap(({ label, url }) => (url ? [{ label, url }] : []));
 
-  const sketch = getSketch(project.id);
-  const nextSketch = getSketch(next.id);
-
   return (
     <PageFrame className="case">
       <header className="case__header wrap">
@@ -73,24 +73,27 @@ export default async function ProjectPage({
           minimumLength={5.4}
           minimumLengthNarrow={3.4}
         />
-        <p className="lead">{project.summary}</p>
+        <CutText soft now delay={0.5} className="lead">
+          {project.summary}
+        </CutText>
       </header>
-      {sketch && (
-        <figure className="case__sketch">
-          <ViewTransition
-            name={`project-${project.id}`}
-            share="morph"
-            default="none"
-          >
-            <div>
-              <Sketch id={sketch.id} />
-            </div>
-          </ViewTransition>
-          <figcaption className="wrap muted">
-            {sketch.caption} {sketch.hint} {sketchNote}
-          </figcaption>
-        </figure>
-      )}
+      <div className="wrap">
+        <ViewTransition
+          name={`project-${project.id}`}
+          share="morph"
+          default="none"
+        >
+          <div className="case__shot">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              fill
+              sizes="92vw"
+              loading="eager"
+            />
+          </div>
+        </ViewTransition>
+      </div>
       <div className="case__story wrap">
         <Words className="case__description">{project.description}</Words>
         <dl>
@@ -128,11 +131,13 @@ export default async function ProjectPage({
           aria-labelledby="case-highlights"
         >
           <div className="wrap">
-            <h2 id="case-highlights">{projectPage.highlights}</h2>
+            <CutText as="h2" id="case-highlights">
+              {projectPage.highlights}
+            </CutText>
             <ul>
               {project.highlights.map((highlight) => (
                 <li key={highlight}>
-                  <span className="slide">{highlight}</span>
+                  <CutText as="span">{highlight}</CutText>
                 </li>
               ))}
             </ul>
@@ -145,7 +150,9 @@ export default async function ProjectPage({
           aria-labelledby="case-people"
           data-single={credits.length === 1 || undefined}
         >
-          <h2 id="case-people">{projectPage.facts.credits}</h2>
+          <CutText as="h2" id="case-people">
+            {projectPage.facts.credits}
+          </CutText>
           <ul>
             {credits.map(({ member, name, role }) => (
               <li key={member.id}>
@@ -162,31 +169,26 @@ export default async function ProjectPage({
           </ul>
         </section>
       )}
-      <figure className="case__banner wrap">
-        <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          width={1600}
-          height={900}
-          sizes="(min-width: 64rem) 66vw, 92vw"
-        />
-        <figcaption className="muted">{projectPage.banner}</figcaption>
-      </figure>
       <Link href={`/projects/${next.id}`} className="case__next">
-        {nextSketch && (
+        <span className="case__frame wrap">
           <ViewTransition
             name={`project-${next.id}`}
             share="morph"
             default="none"
           >
-            <div>
-              <Sketch id={nextSketch.id} still />
-            </div>
+            <span className="case__shot">
+              <Image
+                src={next.image.src}
+                alt={next.image.alt}
+                fill
+                sizes="92vw"
+              />
+            </span>
           </ViewTransition>
-        )}
-        <span className="wrap">
+        </span>
+        <span className="case__label wrap">
           <span>{projectPage.next}</span>
-          <strong>{next.title}</strong>
+          <CutText as="strong">{next.title}</CutText>
         </span>
       </Link>
     </PageFrame>

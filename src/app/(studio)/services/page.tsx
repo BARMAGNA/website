@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageFrame } from "@/components/layouts/page-frame";
+import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import { serviceSection } from "@/constants/layout-data";
 import {
@@ -28,8 +29,10 @@ export default function ServicesPage() {
     <PageFrame className="services">
       <header className="services__header wrap">
         <FitText as="h1" lines={servicesPage.heading} />
-        <p className="lead">{servicesPage.summary}</p>
-        <nav aria-label={servicesPage.areas}>
+        <CutText soft now delay={0.5} className="lead">
+          {servicesPage.summary}
+        </CutText>
+        <nav aria-label={servicesPage.areas} className="follow">
           {serviceAreas.map(({ id, title }) => (
             <a key={id} href={`#${id}`} className="link">
               {title}
@@ -45,8 +48,12 @@ export default function ServicesPage() {
           className={cn("area", area.id, grounds[area.id])}
         >
           <div className="area__intro wrap">
-            <h2 id={`${area.id}-title`}>{area.title}</h2>
-            <p className="lead muted">{area.summary}</p>
+            <CutText as="h2" id={`${area.id}-title`}>
+              {area.title}
+            </CutText>
+            <CutText soft delay={0.3} className="lead muted">
+              {area.summary}
+            </CutText>
           </div>
           <div className="area__services">
             {getServices(area.services).map((service) => (
@@ -85,7 +92,9 @@ export default function ServicesPage() {
         </section>
       ))}
       <section className="tools wrap" aria-labelledby="tools-title">
-        <h2 id="tools-title">{servicesPage.tools}</h2>
+        <CutText as="h2" id="tools-title">
+          {servicesPage.tools}
+        </CutText>
         <dl>
           {technologyGroups.map(({ label, logos }) => (
             <div key={label}>

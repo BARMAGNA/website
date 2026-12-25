@@ -1793,7 +1793,7 @@ export function TeamLanyardRail({
                     aria-label={`${item.name}, ${item.role}`}
                     aria-describedby={`${uid}-caption`}
                     aria-pressed={isFlipped}
-                    className="pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring"
                     style={{
                       top: cardOffset,
                       width: W,

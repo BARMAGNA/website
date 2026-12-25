@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { FitText } from "@/components/ui/fit-text";
 import {
   TeamLanyardRail,
@@ -32,9 +32,9 @@ export function TeamBadges() {
         items={items}
         caption={teamSection.caption}
         action={
-          <Link href={teamSection.action.href} className="button">
+          <Button href={teamSection.action.href}>
             {teamSection.action.label}
-          </Link>
+          </Button>
         }
       />
     </section>

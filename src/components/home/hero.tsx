@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { HeroLight } from "@/components/home/hero-light";
 import { TechRow } from "@/components/home/tech-row";
+import { Button } from "@/components/ui/button";
+import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import { aboutData, nameStory } from "@/constants/about-data";
 import { heroData } from "@/constants/hero-data";
@@ -15,7 +17,12 @@ export function Hero() {
       <div className="hero__back" data-planet-stage>
         <HeroLight />
         <div className="hero__title">
-          <FitText as="h1" id="hero-title" lines={heroData.heading} />
+          <FitText
+            as="h1"
+            id="hero-title"
+            lines={heroData.heading}
+            litLine={1}
+          />
         </div>
         <p className="hero__name" lang="ar" dir="rtl">
           <span data-planet-name>{nameStory.arabic}</span>
@@ -26,22 +33,18 @@ export function Hero() {
           <div className="hero__intro" data-planet-copy>
             {/* Keeps the space of the title, which is on the other layer. */}
             <div className="hero__title" aria-hidden="true">
-              <FitText as="p" lines={heroData.heading} />
+              <FitText as="p" lines={heroData.heading} still />
             </div>
-            <p className="lead">{heroData.summary}</p>
+            <CutText soft now delay={0.75} className="lead">
+              {heroData.summary}
+            </CutText>
             <div>
-              <Link
-                href={heroData.primary.href}
-                className="button button--amber"
-              >
+              <Button href={heroData.primary.href} tone="amber">
                 {heroData.primary.label}
-              </Link>
-              <Link
-                href={heroData.secondary.href}
-                className="button button--glass"
-              >
+              </Button>
+              <Button href={heroData.secondary.href} effect="charge">
                 {heroData.secondary.label}
-              </Link>
+              </Button>
             </div>
           </div>
           <TechRow label={heroData.technology} />
