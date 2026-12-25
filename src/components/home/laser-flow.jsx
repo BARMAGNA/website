@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { addCanvas, removeCanvas } from "@/lib/gl-canvas";
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
@@ -459,9 +460,7 @@ export const LaserFlow = ({
   ...rest
 }) => {
   const containerRef = useRef(null);
-  const canvasRef = useRef(null);
   const wakeRef = useRef(null);
-  const releaseRef = useRef(0);
   const settings = {
     surfaceRef,
     beamPosition: clamp(beamPosition, 0, 1),
@@ -495,8 +494,9 @@ export const LaserFlow = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl2", {
+    if (!container) return undefined;
+    const canvas = addCanvas(container, "laser-flow-canvas");
+    const gl = canvas.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -504,13 +504,11 @@ export const LaserFlow = ({
       stencil: false,
       powerPreference: "low-power",
     });
-    if (!container || !canvas || !gl) return undefined;
-    cancelAnimationFrame(releaseRef.current);
-    releaseRef.current = 0;
+    if (!gl) return () => removeCanvas(canvas);
 
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     const program = link(gl, VERTEX, FRAGMENT);
-    if (!program) return undefined;
+    if (!program) return () => removeCanvas(canvas, gl);
 
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
@@ -987,13 +985,7 @@ export const LaserFlow = ({
 
     return () => {
       dispose();
-      const free = () => {
-        releaseRef.current = 0;
-        if (!canvas.isConnected && !gl.isContextLost())
-          gl.getExtension("WEBGL_lose_context")?.loseContext();
-      };
-      if (canvas.isConnected) releaseRef.current = requestAnimationFrame(free);
-      else free();
+      removeCanvas(canvas, gl);
     };
   }, []);
 
@@ -1008,13 +1000,7 @@ export const LaserFlow = ({
       ref={containerRef}
       className={`laser-flow-container${className ? ` ${className}` : ""}`}
       {...attributes}
-    >
-      <canvas
-        ref={canvasRef}
-        className="laser-flow-canvas"
-        aria-hidden="true"
-      />
-    </div>
+    />
   );
 };
 

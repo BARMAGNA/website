@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { addCanvas, removeCanvas } from "@/lib/gl-canvas";
 import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const MAX_RENDER_DIM = 3200;
@@ -603,7 +604,6 @@ const GhostFibers = ({
   ...rest
 }) => {
   const containerRef = useRef(null);
-  const canvasRef = useRef(null);
   const wakeRef = useRef(null);
   const settings = {
     glowColor: String(glowColor),
@@ -653,8 +653,9 @@ const GhostFibers = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl2", {
+    if (!container) return undefined;
+    const canvas = addCanvas(container, "ghost-fibers-canvas");
+    const gl = canvas.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -662,7 +663,7 @@ const GhostFibers = ({
       stencil: false,
       powerPreference: "low-power",
     });
-    if (!container || !canvas || !gl) return undefined;
+    if (!gl) return () => removeCanvas(canvas);
 
     const floatTargets = !!gl.getExtension("EXT_color_buffer_float");
     const dots = link(gl, DOT_VERTEX, DOT_FRAGMENT, DOT_UNIFORMS);
@@ -677,7 +678,7 @@ const GhostFibers = ({
       COMPOSITE_UNIFORMS,
     );
     if (!dots || !dust || !bright || !down || !up || !composite)
-      return undefined;
+      return () => removeCanvas(canvas, gl);
     const passes = [dots, dust, bright, down, up, composite];
     let ready = false;
 
@@ -1274,6 +1275,7 @@ const GhostFibers = ({
         gl.deleteFramebuffer(target.framebuffer);
       });
       passes.forEach((entry) => gl.deleteProgram(entry.program));
+      removeCanvas(canvas, gl);
     };
   }, []);
 
@@ -1288,13 +1290,7 @@ const GhostFibers = ({
       ref={containerRef}
       className={`ghost-fibers-container${className ? ` ${className}` : ""}`}
       {...attributes}
-    >
-      <canvas
-        ref={canvasRef}
-        className="ghost-fibers-canvas"
-        aria-hidden="true"
-      />
-    </div>
+    />
   );
 };
 

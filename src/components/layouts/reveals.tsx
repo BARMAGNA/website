@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect } from "react";
+import { InlineScript } from "@/components/layouts/inline-script";
 
 // Hides what is about to arrive before the first paint. If the page's scripts
 // never start, everything is shown again.
@@ -48,5 +49,5 @@ export function Reveals() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  return <script dangerouslySetInnerHTML={{ __html: arm }} />;
+  return <InlineScript code={arm} />;
 }

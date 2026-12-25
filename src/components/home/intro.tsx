@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { InlineScript } from "@/components/layouts/inline-script";
 import { introData } from "@/constants/layout-data";
 
 // Runs before the first paint on every entry to the home page, but not when
@@ -55,15 +56,16 @@ export function Intro() {
       skip.removeEventListener("click", finish);
       window.removeEventListener("keydown", onKey);
       // React runs effects twice in development, so only a real exit ends it.
+      // Next hides the page it leaves instead of removing it.
       window.setTimeout(() => {
-        if (!video.isConnected) delete root.dataset.intro;
+        if (!video.getClientRects().length) delete root.dataset.intro;
       });
     };
   }, []);
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: decide }} />
+      <InlineScript code={decide} />
       <div className="intro" role="region" aria-label={introData.label}>
         <video ref={videoRef} muted playsInline preload="none" aria-hidden />
         <button type="button" ref={skipRef}>

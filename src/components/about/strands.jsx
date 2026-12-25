@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { removeCanvas } from "@/lib/gl-canvas";
 import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const MAX_COLORS = 8;
@@ -726,8 +727,7 @@ export default function Strands({
       intersection?.disconnect();
       if (program) gl.deleteProgram(program);
       if (buffer) gl.deleteBuffer(buffer);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-      canvas.remove();
+      removeCanvas(canvas, gl);
     };
   }, []);
 

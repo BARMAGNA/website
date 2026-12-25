@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { removeCanvas } from "@/lib/gl-canvas";
 import { whenProgramsLinked } from "@/lib/when-programs-linked";
 
 const ROOT = "web-threads-container";
@@ -781,8 +782,7 @@ export default function WebThreads({
       gl.deleteProgram(program);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-      canvas.remove();
+      removeCanvas(canvas, gl);
     };
   }, [contextRevision]);
 

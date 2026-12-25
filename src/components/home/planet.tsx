@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { globeOrigin, globeRoutes } from "@/constants/hero-data";
+import { addCanvas, removeCanvas } from "@/lib/gl-canvas";
 import { createPlanet, type PlanetView } from "@/lib/planet";
 
 const mix = (from: number, to: number, share: number) =>
@@ -121,11 +122,12 @@ function viewAt(
 
 /** One planet behind the page. It opens the site, becomes a dot, and closes it. */
 export function Planet() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const host = hostRef.current;
+    if (!host) return;
+    const canvas = addCanvas(host, "planet");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const abort = new AbortController();
     const { signal } = abort;
@@ -150,8 +152,8 @@ export function Planet() {
       }
       hasDrawn = true;
       const view = viewAt(stage, window.scrollY, isPlain());
-      canvas?.toggleAttribute("data-away", !view);
-      if (!view || !canvas) return;
+      canvas.toggleAttribute("data-away", !view);
+      if (!view) return;
       // The still opening scrolls away with its section.
       const leaves = isPlain() && window.scrollY < stage.hero + stage.height;
       canvas.style.translate = leaves
@@ -173,7 +175,6 @@ export function Planet() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
     function resize() {
-      if (!canvas) return;
       stage = measure(canvas);
       if (!stage || !planet) return;
       planet.resize(stage.width, stage.height, stage.width < 768 ? 2 : 1.5);
@@ -202,7 +203,6 @@ export function Planet() {
     }
 
     async function start() {
-      if (!canvas) return;
       const response = await fetch("/globe/land.bin", { signal });
       if (!response.ok) return;
       const land = new Int16Array(await response.arrayBuffer());
@@ -232,8 +232,9 @@ export function Planet() {
       abort.abort();
       cancelAnimationFrame(frame);
       planet?.destroy();
+      removeCanvas(canvas);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="planet" aria-hidden="true" />;
+  return <div ref={hostRef} />;
 }
