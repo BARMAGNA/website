@@ -777,7 +777,8 @@
     justify-content: space-between;
     gap: 0.5rem 2rem;
     margin-top: clamp(1.75rem, 3vw, 3rem);
-    padding-top: 1.1rem;
+    /* Clear of the back to top button in the corner. */
+    padding: 1.1rem 3.5rem 0 0;
     border-top: 1px solid var(--line);
     font-size: var(--text-small);
   }
@@ -788,16 +789,6 @@
   }
   .footer__end p {
     color: var(--ink-muted);
-  }
-  .footer__end a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 600;
-  }
-  .footer__end a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
   }
   @media (min-width: 64rem) {
     .footer__card {
@@ -829,6 +820,134 @@
   @keyframes fill-up {
     from {
       --level: 0%;
+    }
+  }
+
+  /* Back to top: a glass drop that fills as the page is read. */
+  .to-top {
+    position: fixed;
+    z-index: 30;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    overflow: clip;
+    border: 1px solid rgb(207 234 212 / 0.34);
+    border-radius: 50%;
+    background: rgb(17 24 20 / 0.72);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+      0 10px 28px rgb(4 12 8 / 0.35),
+      inset 0 1px 0 rgb(243 255 244 / 0.24);
+    color: var(--ivory);
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s,
+      border-color 0.3s;
+  }
+  .to-top[data-shown] {
+    visibility: visible;
+    opacity: 1;
+  }
+  .to-top:hover {
+    border-color: var(--amber);
+  }
+  .to-top > svg {
+    position: relative;
+    width: 1.35rem;
+    height: 1.35rem;
+    stroke-width: 2.25;
+  }
+  .to-top__water {
+    position: absolute;
+    inset: 0;
+  }
+  .to-top__water svg {
+    position: absolute;
+    inset: -8% auto auto 0;
+    width: 200%;
+    height: 116%;
+    fill: #45664f;
+    transition: fill 0.3s;
+  }
+  .to-top:is(:hover, :focus-visible) .to-top__water svg {
+    fill: #8a5c1f;
+  }
+  @media (min-width: 64rem) {
+    .to-top {
+      right: 1.75rem;
+      bottom: 1.75rem;
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .to-top__water {
+      animation: water-rise linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .to-top {
+      translate: 0 1.5rem;
+      scale: 0.4;
+      transition:
+        opacity 0.25s,
+        visibility 0.35s,
+        border-color 0.3s,
+        translate 0.35s var(--ease-out),
+        scale 0.35s var(--ease-out);
+    }
+    .to-top[data-shown] {
+      translate: 0;
+      scale: 1;
+      transition-duration: 0.25s, 0s, 0.3s, 0.6s, 0.6s;
+      transition-timing-function:
+        ease, ease, ease, cubic-bezier(0.3, 1.6, 0.5, 1),
+        cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    .to-top[data-shown]:active {
+      scale: 0.9;
+    }
+    .to-top[data-shown] .to-top__water svg {
+      animation: water-drift 3.5s linear infinite;
+    }
+    .to-top:is(:hover, :focus-visible) > svg {
+      animation: arrow-loop 0.6s var(--ease-fold);
+    }
+    .to-top[data-launched] > svg {
+      animation: arrow-stream 0.45s linear infinite;
+    }
+  }
+  @keyframes water-rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes water-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes arrow-loop {
+    45% {
+      transform: translateY(-2.75rem);
+    }
+    45.01% {
+      transform: translateY(2.75rem);
+    }
+  }
+  @keyframes arrow-stream {
+    from {
+      transform: translateY(2.75rem);
+    }
+    to {
+      transform: translateY(-2.75rem);
     }
   }
 

@@ -31,6 +31,7 @@ export const layoutLabels = {
   footerNavigation: "Footer",
   openMenu: "Open menu",
   closeMenu: "Close menu",
+  backToTop: "Back to top",
 } as const;
 
 export const projectSection = {
@@ -68,7 +69,6 @@ export const footerData = {
   contact: "Contact",
   location: "Based in Egypt",
   line: "Web products, systems, and digital experiences.",
-  top: "Back to top",
 } as const;
 
 export const teamSection = {
