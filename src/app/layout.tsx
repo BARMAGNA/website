@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // The intro marks this element before React starts.
       suppressHydrationWarning
     >
-      <body>
+      <body id="top">
         {children}
         <SmoothScroll />
       </body>

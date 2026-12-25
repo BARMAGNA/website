@@ -161,3 +161,21 @@ None added. Seventeen removed: `@base-ui/react`, `@gsap/react`, `@hugeicons/core
 - Photos in one style, and pictures and bios for Mostafa Tamer and Dana Madney.
 - The final domain, for canonical links and a sitemap.
 - Confirmation of the wording used to explain the Arabic name.
+
+## Fourth round (2026-12-25)
+
+Asked for: a centred navigation that behaves like the Dynamic Island, the animated buttons of the first version, a clear order for the entrance that the whole site follows, a better footer, more scroll ideas on the inner pages, and an intro that fills a phone.
+
+What was studied, and what was taken from it. No code was copied.
+
+- 21st.dev: Morphing Island Navbar, Elevate Navbar and Cult UI Dynamic Island for a compact bar that opens from its middle. Vertical Cut Reveal for letters that rise from a cut, Text Blur Reveal for sentences that come into focus. Dithered Footer and Rally Wordmark for a wordmark that does something.
+- MotionSites: Kinestra and Onair for large type arriving in steps, Orsa for a name assembled at the end of the page.
+- The first version of this site: its Induction and Tactile button shaders, redrawn without a library. The liquid now rests above the label so the text stays readable.
+
+Tried and changed after looking at it: the footer name first filled two thirds of the width and made the footer taller than the screen, which was the original complaint. It now sits beside the links and the footer is about 560 px tall.
+
+The upright intro was rendered from the film's own source, with the service tiles above and below the centre and the symbol over the name. Its source is in `backups/intro-portrait-2026-12-25`.
+
+After review: the member page got its original `ProfileCard` back (React Bits, without its icon package), all of the member's data on the first screen, and the original project banners. The current link has a sliding light, and page changes became a rising sheet. The drawn sketches on the Projects pages were replaced with the original banners; their code is kept in `src/components/sketches` and `src/styles/sketches.css` in case they are wanted back.
+
+Not tested: Safari, Firefox and real phones.

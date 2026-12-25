@@ -7,6 +7,9 @@
   max-width: 44ch;
   margin-top: 1.75rem;
 }
+.work__bands {
+  padding-bottom: var(--space-block);
+}
 .work__bands details {
   --band: var(--sage);
   --band-ink: var(--graphite);
@@ -75,36 +78,35 @@
   display: grid;
   gap: 0 var(--gutter);
 }
-.work__sketch {
-  height: min(80vw, 38rem);
+.work__shot,
+.case__shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: 1.25rem;
+}
+.work__shot {
+  margin-inline: var(--gutter);
+}
+.work__shot img,
+.case__shot img {
+  object-fit: cover;
 }
 .work__copy {
-  padding: 1rem var(--gutter) 3rem;
+  padding: 1.5rem var(--gutter) 3rem;
 }
 .work__copy p:not(.lead) {
   max-width: 48ch;
   margin-block: 1rem 1.75rem;
 }
-.work__copy .button {
-  background: var(--band-ink);
-  color: var(--band);
-}
-.work__copy small {
-  display: block;
-  margin-top: 1rem;
-  font-size: var(--text-small);
-}
-.work__note {
-  padding-block: 2rem var(--space-block);
-  border-top: 1px solid var(--line);
-}
 @media (min-width: 64rem) {
+  .work__shot {
+    margin-right: 0;
+  }
   .work__open {
     grid-template-columns: 7fr 5fr;
     padding-block: 1rem 2.5rem;
-  }
-  .work__sketch {
-    height: clamp(26rem, 62vh, 44rem);
   }
   .work__copy {
     align-self: end;
@@ -119,13 +121,6 @@
 }
 .case__header h1 {
   margin-block: 1rem 1.5rem;
-}
-.case__sketch > div {
-  height: clamp(20rem, min(84vh, 96vw), 60rem);
-}
-.case__sketch figcaption {
-  padding-block: 1rem;
-  font-size: var(--text-small);
 }
 .case__story {
   display: grid;
@@ -190,31 +185,20 @@
 .case__people a:hover strong {
   font-stretch: 116%;
 }
-.case__banner {
-  padding-block: var(--space-section);
-}
-.case__banner img {
-  width: 100%;
-  height: auto;
-}
-.case__banner figcaption {
-  margin-top: 0.75rem;
-  font-size: var(--text-small);
-}
 .case__next {
   position: relative;
   display: block;
 }
-.case__next > div {
-  height: clamp(16rem, min(52vh, 80vw), 34rem);
+.case__frame {
+  display: block;
+  padding-top: var(--space-section);
 }
-.case__next > span {
+.case__label {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 2rem;
   padding-block: 1.75rem;
-  border-bottom: 1px solid var(--line);
 }
 .case__next strong {
   font-size: var(--text-large);
@@ -254,10 +238,6 @@
   .case__people[data-single] strong {
     align-self: end;
     font-size: var(--text-title);
-  }
-  .case__banner {
-    width: 72%;
-    margin-left: auto;
   }
 }
 
@@ -971,104 +951,158 @@ article:target .area__problem {
 }
 
 /* One member */
-.member__top > .portrait {
-  height: 100vw;
-  max-height: 36rem;
+.member__top {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: calc(var(--nav-height) + 1.5rem) var(--space-block);
 }
-.member__top > header {
-  padding: 1rem var(--gutter) var(--space-block);
+.member__card {
+  width: min(100%, 24rem);
+  margin-inline: auto;
 }
 .member h1 {
-  margin-block: 0.75rem 1.5rem;
+  margin-block: 1rem 0.75rem;
 }
 .member__bio {
-  max-width: 48ch;
-  margin-top: 1.25rem;
+  max-width: 58ch;
+  margin-top: 1rem;
+}
+.member__facts {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin-top: 1.75rem;
+}
+.member__facts dt,
+.member__skills h2 {
+  color: var(--sage);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.member__facts dd {
+  margin-top: 0.2rem;
+}
+.member__skills {
+  margin-top: 1.75rem;
+}
+.member__skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.member__skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.member__skills img {
+  filter: brightness(0) invert(0.95);
 }
 .member__links {
   display: flex;
   gap: 1.75rem;
-  margin-top: 1rem;
-}
-.member__skills {
-  padding-block: 0 var(--space-section);
-}
-.member__skills h2,
-.member__projects h2 {
-  margin-bottom: 1.25rem;
-  font-size: 1.25em;
-}
-.member__skills p {
-  font-size: var(--text-large);
-  font-weight: 600;
-  font-stretch: 74%;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
+  margin-top: 1.75rem;
 }
 .member__projects {
   padding-block: var(--space-section);
 }
-.member__projects li:has(> a) {
-  position: relative;
+.member__projects h2,
+.member__others h2 {
+  margin-bottom: 2rem;
+  font-size: var(--text-large);
+}
+.member__projects ul {
   display: grid;
-  grid-template-columns: 1fr 7rem;
-  gap: 1.5rem;
-  align-items: center;
-  border-top: 2px solid var(--on-ground);
-}
-.member__projects .sketch {
-  height: 6rem;
-}
-.member__projects a::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
+  gap: 3.5rem 2rem;
 }
 .member__projects a > * {
   display: block;
 }
+.member__shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: 1.25rem;
+}
+.member__shot img {
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
+}
+.member__projects a:hover img {
+  scale: 1.04;
+}
 .member__projects strong {
+  margin-top: 1.1rem;
   font-size: var(--text-title);
   letter-spacing: -0.02em;
   line-height: 1.05;
   transition: font-stretch 0.4s var(--ease-out);
 }
-.member__projects li:has(> a):hover strong {
-  font-stretch: 116%;
+.member__projects a:hover strong {
+  font-stretch: 112%;
 }
-.member__projects a > span {
+.member__role {
+  margin-block: 0.5rem 0.25rem;
+  font-weight: 600;
+}
+.member__projects small {
   margin-top: 0.4rem;
   font-size: var(--text-small);
 }
+.member__others {
+  padding-block: var(--space-section);
+}
+.member__others ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1rem;
+}
+.member__others a > * {
+  display: block;
+}
+.member__others .portrait {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.8rem;
+  border-radius: 1.25rem;
+}
+.member__others .portrait img {
+  transition: scale 0.8s var(--ease-out);
+}
+.member__others a:hover img {
+  scale: 1.06;
+}
+.member__others a > .muted {
+  font-size: var(--text-small);
+}
+@media (min-width: 48rem) {
+  .member__facts {
+    grid-template-columns: auto auto 1fr;
+  }
+  .member__projects ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* An odd number of projects opens with one across the whole row. */
+  .member__projects li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 @media (min-width: 64rem) {
   .member__top {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    min-height: min(100vh, 56rem);
-    padding-top: var(--nav-height);
+    grid-template-columns: minmax(20rem, 26rem) 1fr;
+    gap: clamp(3rem, 5vw, 6rem);
+    align-items: center;
+    min-height: min(100svh, 60rem);
   }
-  .member__top > .portrait {
-    height: auto;
-    max-height: none;
+  .member__card {
+    width: 100%;
   }
-  .member__top > header {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-block: 1.5rem 2.5rem;
-  }
-  .member__top .link {
-    align-self: start;
-  }
-  .member__skills {
-    padding-top: var(--space-section);
-  }
-  .member__projects li:has(> a) {
-    grid-template-columns: 1fr 15rem;
-  }
-  .member__projects .sketch {
-    height: 11.25rem;
+  .member__others ul {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
@@ -1363,53 +1397,42 @@ article:target .area__problem {
    above is the finished state for browsers and people without it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* Projects: the names cross over from alternate sides. */
+    /* Projects: a name opens from a narrow strip to its full width. */
     .work__bands h2 {
-      --from: -42vw;
-      animation: slide-in var(--ease-settle) both;
+      transform-origin: 0 50%;
+      animation: open-width var(--ease-settle) both;
       animation-timeline: view();
-      animation-range: entry 0% entry 260%;
-    }
-    .work__bands details:nth-child(even) h2 {
-      --from: 42vw;
+      animation-range: entry 0% entry 320%;
     }
     .work__bands details:first-child h2 {
       animation: none;
     }
 
-    /* One project: highlights alternate, the next name comes from the right. */
-    .case__highlights li {
-      --from: -34vw;
-      overflow: clip;
-      overflow-clip-margin: 0.2em;
-    }
-    .case__highlights li:nth-child(even) {
-      --from: 34vw;
-    }
-    .case__highlights .slide {
-      --from: inherit;
-      display: block;
-    }
-    .case__next strong {
-      --from: 40vw;
-      animation: slide-in var(--ease-settle) both;
+    /* Light and coloured sheets open to the edges of the page. */
+    .page > section.ground {
+      animation: open-sheet linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% entry 70%;
     }
 
-    /* Services: a heading from each side, then one movement per area. */
-    .area__intro h2 {
-      --from: -40vw;
-      animation: slide-in var(--ease-settle) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+    /* One project: the next banner opens like a door in the page. */
+    .case__frame {
+      view-timeline: --banner;
     }
-    .area__intro p {
-      --from: 40vw;
-      animation: slide-in var(--ease-settle) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+    .case__frame img {
+      animation: open-door var(--ease-settle) both;
+      animation-timeline: --banner;
+      animation-range: entry 10% cover 50%;
     }
+    .case__people li,
+    .member__others li,
+    .member__shot {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 110%;
+    }
+
+    /* Services: one movement per area. */
     .area__image {
       view-timeline: --image;
     }
@@ -1422,36 +1445,21 @@ article:target .area__problem {
       animation-range: entry 0% cover 50%;
     }
 
-    /* Who we are */
+    /* Who we are: the name is written from the right, as Arabic is. */
     .verb [lang="ar"] {
-      --from: -46vw;
-    }
-    .verb__note {
-      --from: 40vw;
-    }
-    .verb > p {
-      animation: slide-in var(--ease-settle) both;
+      animation: write-name linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-    .process h2,
-    .halves h2 {
-      --from: -36vw;
-      animation: slide-in var(--ease-settle) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 34%;
-    }
-    .halves h2 {
-      --from: 36vw;
+      animation-range: entry 35% cover 52%;
     }
     .principles dl > div {
-      --from: -24vw;
-      animation: slide-in var(--ease-settle) both;
+      animation: come-forward linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 10% cover 36%;
     }
-    .principles dl > div:nth-child(even) {
-      --from: 34vw;
+    .core li {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140%;
     }
 
     /* Team: who built what */
@@ -1459,16 +1467,20 @@ article:target .area__problem {
       view-timeline: --credit;
     }
     .credits li > a {
-      --from: -40vw;
-      animation: slide-in var(--ease-settle) both;
+      transform-origin: 0 50%;
+      animation: open-width var(--ease-settle) both;
       animation-timeline: --credit;
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 0% cover 30%;
     }
-    .credits li > span {
-      --from: 40vw;
-      animation: slide-in var(--ease-settle) both;
+    .credits li > span a {
+      animation: tip-up var(--ease-settle) both;
       animation-timeline: --credit;
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 40% cover 32%;
+    }
+    .tools dl > div {
+      animation: tip-up var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
     }
 
     @media (min-width: 64rem) {
@@ -1545,6 +1557,48 @@ article:target .area__problem {
         --from: 67vw;
       }
     }
+  }
+}
+@keyframes open-width {
+  from {
+    transform: scaleX(0.45);
+    opacity: 0.25;
+  }
+}
+@keyframes open-sheet {
+  from {
+    clip-path: inset(0 calc(var(--gutter) * 0.85) round 3rem);
+  }
+  to {
+    clip-path: inset(0 0px round 0rem);
+  }
+}
+@keyframes open-door {
+  from {
+    clip-path: inset(38% 0 38% 62% round 8rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0% round 0rem);
+  }
+}
+@keyframes tip-up {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) translateY(3rem) rotateX(-42deg);
+  }
+}
+@keyframes write-name {
+  from {
+    clip-path: inset(-20% -5% -20% 105%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+@keyframes come-forward {
+  from {
+    opacity: 0.12;
+    transform: translateX(3rem);
   }
 }
 @keyframes drift {

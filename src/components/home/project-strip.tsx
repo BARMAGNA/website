@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
 import { Reel } from "@/components/home/reel";
+import { CutText } from "@/components/ui/cut-text";
 import { projectSection } from "@/constants/layout-data";
 import { projects } from "@/constants/projects-data";
 import { projectPage } from "@/constants/projects-page-data";
@@ -18,13 +19,15 @@ export function ProjectStrip() {
         <div className="reel__track">
           <header className="reel__intro">
             <h2 id="projects-title">
-              {projectSection.heading.map((line) => (
-                <span key={line} className="slide">
-                  {line}{" "}
-                </span>
+              {projectSection.heading.map((line, index) => (
+                <CutText key={line} as="span" delay={index * 0.3}>
+                  {line}
+                </CutText>
               ))}
             </h2>
-            <p className="lead muted">{projectSection.summary}</p>
+            <CutText soft delay={0.7} className="lead muted">
+              {projectSection.summary}
+            </CutText>
           </header>
           {projects.map((project, index) => {
             const name = fitName(project.title, 9.4);

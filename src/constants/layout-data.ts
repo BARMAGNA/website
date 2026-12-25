@@ -15,6 +15,8 @@ export const brandWordmark = {
 
 export const introData = {
   src: "/intro/barmagna.mp4",
+  // The same film staged for an upright screen.
+  uprightSrc: "/intro/barmagna-portrait.mp4",
   speed: 1.16,
   startLimit: 6000,
   limit: 12000,
@@ -59,6 +61,16 @@ export const navData = [
 
 export const navAction = { label: "Let’s talk", href: "/contact" } as const;
 
+export const footerData = {
+  pages: "Pages",
+  services: "Services",
+  projects: "Projects",
+  contact: "Contact",
+  location: "Based in Egypt",
+  line: "Web products, systems, and digital experiences.",
+  top: "Back to top",
+} as const;
+
 export const teamSection = {
   title: "Meet the team",
   summary:
@@ -73,6 +85,10 @@ export const teamSection = {
     back: "All the team",
     skills: "Works with",
     projects: "Worked on",
+    location: "Based in",
+    projectCount: "Projects",
+    fields: "Kinds of work",
+    others: "The rest of the team",
   },
 } as const;
 

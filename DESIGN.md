@@ -38,7 +38,23 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **The planet.** One dotted planet opens the home page, becomes the dot of the nun in برمجنا, and returns behind the contact section. It is a single canvas for the whole page. Keep it on the home page only, never put reading text over its dots, and keep its routes starting in Cairo.
 
-**Navigation.** A glass bar that never hides. It shrinks after the first 64 px of scroll. Its `view-transition-name` stays on `.nav__bar`: on a parent it would switch the blur off.
+**Navigation.** A glass island in the middle of the page: logo, centred links, button. It is never as wide as the screen (66rem at the top, 55rem after the first 64 px of scroll) and never hides. On the first page it opens from its middle and then fills from the left. Its `view-transition-name` stays on `.nav__bar`: on a parent it would switch the blur off.
+
+**Where you are.** An amber light sits behind the current link and slides to the next one as soon as it is pressed. Inner pages keep their parent lit: a member lights "Meet the team", a project lights "Projects".
+
+**Page changes.** The new page rises over the old one like a sheet with a lit edge, 0.8s. A picture that is on both pages travels between them. The navigation stays live on top.
+
+**Member page.** The picture lives in `ProfileCard`, which tilts and shines with the pointer. Everything we know about the person is beside it on the first screen, and their projects use the real project banners.
+
+**Project pictures.** Every project is shown with its original banner. The drawn sketches in `src/components/sketches` are no longer on any page.
+
+**Arriving.** One order for every page: navigation, large title, sentence, everything else. Large type rises from a cut, letter by letter in `FitText` and word by word in `CutText`. Sentences come into focus word by word (`CutText soft`). Anything after them uses `.follow`. `now` starts with the page; without it the text waits until it is in view. `reveals.tsx` arms this, and the page shows everything if its scripts do not start.
+
+**Buttons.** One component, `Button`, always a pill. `liquid` is the main action and its surface follows the pointer; `charge` is a dark button with a live edge, used for the second action and in the navigation. All of them share one graphics context. The plain shape underneath is the finished button without WebGL or with reduced motion.
+
+**Footer.** One rounded card, shorter than the screen, with the real pages, services, projects and contact details. برمجنا fills from below as the page ends, like the buttons do.
+
+**Film.** Upright screens play their own cut of the intro. Do not crop the wide one.
 
 **Light effects.** Fibres and the laser belong to the home hero on wide screens; the threads and the glass core belong to Who we are. Do not add a third place. Hide an effect that leaves the screen instead of removing it, because freeing graphics memory stalls the page.
 
@@ -50,7 +66,7 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **Motion.** `--ease-fold` for anything that turns, `--ease-out` for anything that settles. Scroll effects use CSS scroll timelines inside `@supports`, so older browsers get the finished state. The page always scrolls natively: sections may hold still while their content moves, but nothing changes the speed or direction of the wheel. Content is never hidden waiting for a script. Reduced motion shows the final state. Phones skip the font-width entrance because it is expensive there.
 
-**Large type moves with the scroll.** Lines come in from alternate sides (`.slide`, `slide-in`) and stop where they fit, always before they reach reading height. Two moving texts must never cross each other. Each section has one movement of its own: the hero lines part, the Arabic name passes behind the planet and then fits, projects are drawn sideways, the services wheel turns over opposite rows of names, badges hang in front of the team title, and long text lights up word by word (`Words`). Do not add the same movement to a neighbouring section.
+**The scroll moves things.** Each section has one movement of its own: the hero lines part, the Arabic name passes behind the planet and then fits, projects are drawn sideways, the services wheel turns over opposite rows of names, badges hang in front of the team title. On the other pages, project names open from narrow to full width, light and coloured sections open to the edges, برمجنا is written from the right, a project banner opens like a door, and long text lights up word by word (`Words`). Movement stops before the text reaches reading height, and two moving texts never cross. Do not add the same movement to a neighbouring section.
 
 **Imagery.** The home page shows each project's banner. Project pages show a working sketch from `src/components/sketches`: small, interactive, and labelled as a sketch rather than a screenshot. Replace one with real product material when it is available.
 

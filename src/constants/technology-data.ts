@@ -1,3 +1,9 @@
+/** Icons in `public/tech` for tools that are not listed below. */
+const otherIcons: Readonly<Record<string, string>> = {
+  Laravel: "laravel",
+  PHP: "php",
+};
+
 export const technologyGroups: readonly {
   label: string;
   logos: readonly { name: string; icon: string }[];
@@ -63,3 +69,12 @@ export const technologyGroups: readonly {
     ],
   },
 ];
+
+/** The icon of a technology, when there is one. "React.js" finds "React". */
+export function getTechnologyIcon(name: string) {
+  const logos = technologyGroups.flatMap((group) => group.logos);
+  return (
+    logos.find((logo) => [logo.name, `${logo.name}.js`].includes(name))?.icon ??
+    otherIcons[name]
+  );
+}

@@ -13,5 +13,4 @@ export const projectPage = {
   live: "Open the live site",
   next: "Next project",
   open: "Open the project",
-  banner: "The project banner",
 } as const;

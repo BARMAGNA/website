@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { StudioCore } from "@/components/about/studio-core";
 import { StudioTerminal, StudioTools } from "@/components/about/studio-live";
 import { StudioWorkflow } from "@/components/about/studio-workflow";
 import { PageFrame } from "@/components/layouts/page-frame";
+import { Button } from "@/components/ui/button";
+import { CutText } from "@/components/ui/cut-text";
 import { FitText } from "@/components/ui/fit-text";
 import {
   aboutAi,
@@ -31,13 +32,17 @@ export default function AboutPage() {
         <header className="about__header wrap">
           <FitText as="h1" lines={aboutData.headingLines} />
           <div>
-            <p className="lead">{aboutData.summary}</p>
-            <p className="muted">{aboutData.location}</p>
+            <CutText soft now delay={0.5} className="lead">
+              {aboutData.summary}
+            </CutText>
+            <p className="muted follow">{aboutData.location}</p>
           </div>
         </header>
         <section className="letters wrap" aria-labelledby="letters-title">
           <div className="letters__intro">
-            <h2 id="letters-title">{nameLetters.title}</h2>
+            <CutText as="h2" id="letters-title">
+              {nameLetters.title}
+            </CutText>
             <p className="muted">{nameLetters.summary}</p>
           </div>
           <div className="letters__sheet">
@@ -73,13 +78,19 @@ export default function AboutPage() {
         <p lang="ar" dir="rtl">
           {nameStory.arabic}
         </p>
-        <p className="verb__note">{nameStory.note}</p>
+        <CutText className="verb__note" delay={0.2}>
+          {nameStory.note}
+        </CutText>
       </section>
       <section className="core" aria-labelledby="core-title">
         <StudioCore />
         <div className="core__copy wrap">
-          <h2 id="core-title">{aboutCore.title}</h2>
-          <p className="lead">{aboutCore.detail}</p>
+          <CutText as="h2" id="core-title">
+            {aboutCore.title}
+          </CutText>
+          <CutText soft delay={0.3} className="lead">
+            {aboutCore.detail}
+          </CutText>
         </div>
         <ul className="wrap">
           {aboutCore.products.map(({ title, detail }) => (
@@ -91,9 +102,9 @@ export default function AboutPage() {
         </ul>
       </section>
       <section className="process" aria-labelledby="process-title">
-        <h2 id="process-title" className="wrap">
+        <CutText as="h2" id="process-title" className="wrap">
           {aboutProcess.title}
-        </h2>
+        </CutText>
         <ol>
           {aboutProcess.steps.map(({ title, detail }) => (
             <li key={title}>
@@ -107,8 +118,12 @@ export default function AboutPage() {
       </section>
       <section className="inside wrap" aria-labelledby="inside-title">
         <div className="inside__copy">
-          <h2 id="inside-title">{aboutStudio.title}</h2>
-          <p className="lead muted">{aboutStudio.detail}</p>
+          <CutText as="h2" id="inside-title">
+            {aboutStudio.title}
+          </CutText>
+          <CutText soft delay={0.3} className="lead muted">
+            {aboutStudio.detail}
+          </CutText>
         </div>
         <StudioTerminal />
         <StudioWorkflow />
@@ -118,7 +133,9 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="principles wrap" aria-labelledby="principles-title">
-        <h2 id="principles-title">{aboutPrinciples.title}</h2>
+        <CutText as="h2" id="principles-title">
+          {aboutPrinciples.title}
+        </CutText>
         <dl>
           {aboutPrinciples.items.map(({ title, detail }) => (
             <div key={title}>
@@ -129,9 +146,9 @@ export default function AboutPage() {
         </dl>
       </section>
       <section className="halves" aria-labelledby="ai-title">
-        <h2 id="ai-title" className="wrap">
+        <CutText as="h2" id="ai-title" className="wrap">
           {aboutAi.title}
-        </h2>
+        </CutText>
         <StudioTools />
         {aboutAi.halves.map(({ title, detail }) => (
           <div key={title}>
@@ -141,9 +158,7 @@ export default function AboutPage() {
         ))}
       </section>
       <p className="about__team wrap">
-        <Link href={aboutData.action.href} className="button">
-          {aboutData.action.label}
-        </Link>
+        <Button href={aboutData.action.href}>{aboutData.action.label}</Button>
       </p>
     </PageFrame>
   );

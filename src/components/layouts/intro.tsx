@@ -34,7 +34,8 @@ export function Intro() {
       limit = window.setTimeout(finish, introData.limit);
     }
 
-    video.src = introData.src;
+    const isUpright = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+    video.src = isUpright ? introData.uprightSrc : introData.src;
     video.playbackRate = introData.speed;
     video.play().catch((error: DOMException) => {
       // Aborted only means this effect is being run again.
@@ -54,7 +55,9 @@ export function Intro() {
       skip.removeEventListener("click", finish);
       window.removeEventListener("keydown", onKey);
       // React runs effects twice in development, so only a real exit ends it.
-      window.setTimeout(() => !video.isConnected && finish());
+      window.setTimeout(() => {
+        if (!video.isConnected) delete root.dataset.intro;
+      });
     };
   }, []);
 

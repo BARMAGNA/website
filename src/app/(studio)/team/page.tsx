@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
 import { Portrait } from "@/components/team/portrait";
+import { CutText } from "@/components/ui/cut-text";
 import { teamSection } from "@/constants/layout-data";
 import {
   getProjectCredits,
@@ -19,8 +20,12 @@ export default function TeamPage() {
   return (
     <PageFrame className="team">
       <header className="team__header wrap">
-        <h1>{teamSection.title}</h1>
-        <p className="lead muted">{teamSection.summary}</p>
+        <CutText as="h1" now>
+          {teamSection.title}
+        </CutText>
+        <CutText soft now delay={0.4} className="lead muted">
+          {teamSection.summary}
+        </CutText>
       </header>
       <ul className="screen">
         {publicMembers.map((member) => (
@@ -50,7 +55,9 @@ export default function TeamPage() {
         aria-labelledby="credits"
       >
         <div className="wrap">
-          <h2 id="credits">{teamSection.credits}</h2>
+          <CutText as="h2" id="credits">
+            {teamSection.credits}
+          </CutText>
           <ul>
             {projects.map((project) => (
               <li key={project.id}>

@@ -8,7 +8,8 @@ const narrowest = stops[0];
 const widest = stops[stops.length - 1];
 const tracking = -0.022;
 
-function lineLength(text: string, width: number) {
+/** The length of a line in em when it is drawn at `width`. */
+export function lineLength(text: string, width: number) {
   const upper = Math.max(
     1,
     stops.findIndex((stop) => stop >= width),
