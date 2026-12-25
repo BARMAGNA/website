@@ -3,13 +3,101 @@
     "id": "mohamed-mahmoud",
     "name": "Mohamed Mahmoud",
     "role": "Full-stack developer",
+    "lead": true,
     "location": "Cairo, Egypt",
-    "bio": "I connect the experience people see with the systems that make it work. My work spans expressive interfaces, backend services and data-driven business workflows.",
+    "bio": "I lead the team and connect the experience people see with the systems that make it work. I build interfaces, backend services and business systems, and I also direct 3D motion graphics, films and images. I publish news online and I am starting a gaming channel.",
     "avatar": {
       "src": "https://res.cloudinary.com/skv3wekt/image/upload/mohamed-mahmoud-avatar.webp",
       "alt": "Portrait of Mohamed Mahmoud"
     },
     "skills": ["React", "Next.js", "TypeScript", "Laravel", "Express"],
+    "expertise": [
+      {
+        "title": "Interfaces",
+        "summary": "What people see, and how it feels to use.",
+        "skills": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "Redux Toolkit",
+          "Zustand"
+        ]
+      },
+      {
+        "title": "Backend and data",
+        "summary": "The services, rules and data behind the screen.",
+        "skills": [
+          "Node.js",
+          "Express",
+          "Laravel",
+          "PHP",
+          "NestJS",
+          "REST APIs",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Prisma",
+          "Supabase",
+          "Docker"
+        ]
+      },
+      {
+        "title": "3D and motion",
+        "summary": "Scenes, characters and interfaces that move.",
+        "skills": [
+          "Blender",
+          "Three.js",
+          "WebGL",
+          "GSAP",
+          "Motion",
+          "3D motion graphics",
+          "Interactive 3D for the web"
+        ]
+      },
+      {
+        "title": "Film and images",
+        "summary": "From the first idea to the finished cut.",
+        "skills": [
+          "Directing",
+          "Storyboards",
+          "Video editing",
+          "Sound design",
+          "Image creation",
+          "Visual direction"
+        ]
+      },
+      {
+        "title": "AI workflows",
+        "summary": "AI in the loop, with a person deciding.",
+        "skills": [
+          "Claude Code",
+          "Codex",
+          "Cursor",
+          "MCP and plugins",
+          "Prompt design",
+          "Image generation",
+          "Video generation"
+        ]
+      },
+      {
+        "title": "Leading and teaching",
+        "summary": "Helping other developers build well.",
+        "skills": [
+          "Technical leadership",
+          "Mentoring",
+          "Code review",
+          "System design",
+          "Clean code",
+          "Technical documentation"
+        ]
+      }
+    ],
     "socials": [
       {
         "label": "GitHub",

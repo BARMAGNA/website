@@ -46,6 +46,10 @@ This section describes what the site does now. Where it differs from a **[PROPOS
 
 **Member page.** The picture lives in `ProfileCard`, which tilts and shines with the pointer. Everything we know about the person is beside it on the first screen, and their projects use the real project banners.
 
+**The team leader.** `lead: true` in `members.json` puts a member in the middle of every row of the team, larger, on amber, with a "Team leader" label.
+
+**More about a member.** `expertise` (groups of skills) becomes a stack of coloured sheets. It is optional, so a member without it simply gets a shorter page. Write only what the member confirmed.
+
 **Project pictures.** Every project is shown with its original banner. The drawn sketches in `src/components/sketches` are no longer on any page.
 
 **Arriving.** One order for every page: navigation, large title, sentence, everything else. Large type rises from a cut, letter by letter in `FitText` and word by word in `CutText`. Sentences come into focus word by word (`CutText soft`). Anything after them uses `.follow`. `now` starts with the page; without it the text waits until it is in view. `reveals.tsx` arms this, and the page shows everything if its scripts do not start.

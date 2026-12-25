@@ -5,19 +5,21 @@ import {
   type LanyardMember,
 } from "@/components/ui/team-lanyard-rail";
 import { teamSection } from "@/constants/layout-data";
-import { publicMembers } from "@/constants/projects-data";
+import { teamInRow } from "@/constants/projects-data";
 
 // Long enough for the ribbons to cross the title before a badge starts.
 const drops = [118, 132, 112, 125, 134, 116];
 
-const items = publicMembers.map<LanyardMember>((member, index) => ({
+const items = teamInRow.map<LanyardMember>((member, index) => ({
   id: member.id,
   name: member.name,
   role: member.role ?? "",
   image: member.avatar?.src,
   bio: member.bio ?? undefined,
   links: [{ label: teamSection.viewProfile, href: `/team/${member.id}` }],
-  drop: drops[index % drops.length],
+  lead: member.lead ? teamSection.lead : undefined,
+  // The leader's badge is scaled up from the rail, ribbon included.
+  drop: member.lead ? 92 : drops[index % drops.length],
 }));
 
 /** The team as badges hanging from a rail, in front of the title. */
