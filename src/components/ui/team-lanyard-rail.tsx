@@ -27,6 +27,8 @@ export interface LanyardMember {
   links?: LanyardLink[];
   /** Team colour: chart token 1–5 for the ribbon and the badge band. */
   tone?: 1 | 2 | 3 | 4 | 5;
+  /** Names the leader's rank. Their badge is larger, on an amber ribbon. */
+  lead?: string;
   /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
   drop?: number;
 }
@@ -66,7 +68,8 @@ const BASE_W = 148;
 const MAX_W = 208;
 const MIN_RAIL_W = 100;
 const EM = 11.2;
-const RAIL_PITCH_MIN = 1.16;
+const LEAD_SCALE = 1.2;
+const RAIL_PITCH_MIN = 1.2;
 const CAROUSEL_PITCH = 1.2;
 const GAP = 0.07;
 const PERSPECTIVE = 900;
@@ -172,7 +175,13 @@ function geometry(W: number, items: LanyardMember[]) {
     clipH * 0.62 +
     H / 2 -
     pivotY;
-  const bottom = Math.max(0, ...cardTops.map((top) => top + H));
+  const bottom = Math.max(
+    0,
+    ...cardTops.map(
+      (top, i) =>
+        pivotY + (top + H - pivotY) * (items[i]?.lead ? LEAD_SCALE : 1),
+    ),
+  );
   return {
     W,
     H,
@@ -234,6 +243,8 @@ function layoutTargets(
 }
 
 type Sim = {
+  /** How large each badge is drawn. */
+  size: number[];
   x: number[];
   vx: number[];
   px: number[];
@@ -266,6 +277,7 @@ type Sim = {
 
 function emptySim(): Sim {
   return {
+    size: [],
     x: [],
     vx: [],
     px: [],
@@ -314,7 +326,7 @@ function spring(
 }
 
 function badgeWidth(s: Sim, W: number, i: number) {
-  return W * (1 + 0.08 * (s.pop[i] ?? 0));
+  return W * (1 + 0.08 * (s.pop[i] ?? 0)) * (s.size[i] ?? 1);
 }
 
 function minGap(s: Sim, W: number, a: number, b: number) {
@@ -339,9 +351,11 @@ type EdgeGeometry = {
 function cardEdge(s: Sim, g: EdgeGeometry, i: number, side: 1 | -1) {
   const theta = ((s.sw[i] ?? 0) * Math.PI) / 180;
   const psi = (((s.beta[i] ?? 0) + (s.rz[i] ?? 0)) * Math.PI) / 180;
-  const scale = 1 + 0.08 * (s.pop[i] ?? 0);
+  const scale = (1 + 0.08 * (s.pop[i] ?? 0)) * (s.size[i] ?? 1);
+  const size = s.size[i] ?? 1;
   const clipDepth =
-    (g.clipTops[i] ?? 0) + (s.st[i] ?? 0) - 4 * (s.lift[i] ?? 0) - g.pivotY;
+    ((g.clipTops[i] ?? 0) + (s.st[i] ?? 0) - 4 * (s.lift[i] ?? 0) - g.pivotY) *
+    size;
   const offset = (g.cardTops[i] ?? 0) - (g.clipTops[i] ?? 0);
   const cx = (s.x[i] ?? 0) - clipDepth * Math.sin(theta);
   const half = (g.W / 2) * scale * Math.cos(psi) * side;
@@ -504,6 +518,11 @@ const BadgeFaces = React.memo(function BadgeFaces({
         <span className="mt-[0.15em] line-clamp-2 w-full text-center text-[0.8em] leading-snug text-balance text-muted-foreground">
           {item.role}
         </span>
+        {item.lead && (
+          <span className="mt-[0.45em] block rounded-full bg-amber px-[0.8em] py-[0.2em] text-[0.8em] leading-tight font-semibold text-graphite">
+            {item.lead}
+          </span>
+        )}
         {item.team && (
           <span className="mt-[0.5em] block w-full truncate text-center text-[0.6em] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {item.team}
@@ -626,7 +645,11 @@ export function TeamLanyardRail({
   });
   const [innerActive, setInnerActive] = React.useState(null as number | null);
   const [innerFlipped, setInnerFlipped] = React.useState(null as number | null);
-  const [focusIndex, setFocusIndex] = React.useState(0);
+  const leadIndex = Math.max(
+    0,
+    items.findIndex(({ lead }) => lead),
+  );
+  const [focusIndex, setFocusIndex] = React.useState(leadIndex);
   const [reduced, setReduced] = React.useState(false);
   const [interacted, setInteracted] = React.useState(false);
   const playing = autoplay && !interacted;
@@ -662,7 +685,7 @@ export function TeamLanyardRail({
     geo,
     reduced,
     count,
-    carouselIndex: 0,
+    carouselIndex: leadIndex,
     cyclic: false,
     activeControlled: false,
     flippedControlled: false,
@@ -746,7 +769,7 @@ export function TeamLanyardRail({
     const g = live.current.geo;
     const slot = slots.current[i];
     if (!slot) return;
-    slot.style.transform = `translate3d(${((s.x[i] ?? 0) - g.W / 2).toFixed(2)}px,0,0)`;
+    slot.style.transform = `translate3d(${((s.x[i] ?? 0) - g.W / 2).toFixed(2)}px,0,0) scale(${s.size[i] ?? 1})`;
     const sw = s.sw[i] ?? 0;
     const swing = swings.current[i];
     if (swing) swing.style.transform = `rotate(${sw.toFixed(3)}deg)`;
@@ -1051,6 +1074,7 @@ export function TeamLanyardRail({
     L.cyclic = total > 0;
     const fresh = s.x.length !== count || s.carousel !== size.carousel;
     s.carousel = size.carousel;
+    s.size = items.map(({ lead }) => (lead ? LEAD_SCALE : 1));
     for (let i = 0; i < count; i++) {
       const tx = (xs[i] ?? 0) + (size.carousel ? pointer.current.swipe : 0);
       if (!fresh && total > 0) {
@@ -1113,7 +1137,7 @@ export function TeamLanyardRail({
       s[key].length = count;
     if (fresh) for (let i = 0; i < count; i++) paint(i);
     kick();
-  }, [size, active, flipped, count, paint, kick]);
+  }, [size, active, flipped, count, paint, kick, items]);
 
   React.useEffect(() => {
     if (reduced) kick();
@@ -1263,10 +1287,12 @@ export function TeamLanyardRail({
     let best = null as number | null;
     let distance = Infinity;
     for (let i = 0; i < live.current.count; i++) {
-      if (y > (g.cardTops[i] ?? 0) + g.H + Math.max(0, s.st[i] ?? 0) + 8)
-        continue;
+      const scale = s.size[i] ?? 1;
+      const depth =
+        (g.cardTops[i] ?? 0) + g.H + Math.max(0, s.st[i] ?? 0) - g.pivotY;
+      if (y > g.pivotY + depth * scale + 8) continue;
       const d = Math.abs(x - (s.x[i] ?? 0));
-      if (d < g.W / 2 + 6 && d < distance) {
+      if (d < (g.W * scale) / 2 + 6 && d < distance) {
         best = i;
         distance = d;
       }
@@ -1473,7 +1499,9 @@ export function TeamLanyardRail({
   const showingBack = current !== null && current === flipped;
   const primaryLink = showingBack ? person?.links?.[0] : undefined;
   const centerIndex = size.carousel ? (active ?? focusIndex) : null;
-  const line1 = person ? `${person.name} — ${person.role}` : caption;
+  const line1 = person
+    ? `${person.name} — ${[person.lead, person.role].filter(Boolean).join(", ")}`
+    : caption;
   const line2 = person ? (showingBack ? labels.back : labels.flip) : "";
 
   return (
@@ -1590,8 +1618,10 @@ export function TeamLanyardRail({
         </div>
 
         {items.map((item, i) => {
-          const tone =
-            TONES[((item.tone ?? (i % 5) + 1) - 1) % TONES.length] ?? TONES[0];
+          const tone = item.lead
+            ? "text-amber"
+            : (TONES[((item.tone ?? (i % 5) + 1) - 1) % TONES.length] ??
+              TONES[0]);
           const isActive = active === i;
           const isFlipped = flipped === i;
           const strap = g.straps[i] ?? 0;
@@ -1606,11 +1636,19 @@ export function TeamLanyardRail({
                 slots.current[i] = node;
               }}
               data-lanyard={i}
+              data-lead={item.lead ? "" : undefined}
               className={`pointer-events-none absolute left-0 top-0 ${tone}`}
               style={{
                 width: W,
                 height: g.height,
-                zIndex: isFlipped ? 40 : isActive ? 30 : 10 + i,
+                transformOrigin: `${W / 2}px ${g.pivotY}px`,
+                zIndex: isFlipped
+                  ? 40
+                  : isActive
+                    ? 30
+                    : item.lead
+                      ? 20
+                      : 10 + i,
                 visibility: ready ? undefined : "hidden",
               }}
             >
@@ -1790,7 +1828,9 @@ export function TeamLanyardRail({
                     data-flipped={isFlipped ? "true" : "false"}
                     data-active={isActive || undefined}
                     tabIndex={i === (active ?? focusIndex) ? 0 : -1}
-                    aria-label={`${item.name}, ${item.role}`}
+                    aria-label={[item.name, item.lead, item.role]
+                      .filter(Boolean)
+                      .join(", ")}
                     aria-describedby={`${uid}-caption`}
                     aria-pressed={isFlipped}
                     className="pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring"

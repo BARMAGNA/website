@@ -79,6 +79,7 @@ export const teamSection = {
   badges: "Team badges",
   caption: "Select a badge to see the person behind it.",
   viewProfile: "View profile",
+  lead: "Team leader",
   action: { label: "Meet the team", href: "/team" },
   credits: "Who built what",
   profile: {
@@ -88,6 +89,7 @@ export const teamSection = {
     location: "Based in",
     projectCount: "Projects",
     fields: "Kinds of work",
+    expertise: "Everything I bring",
     others: "The rest of the team",
   },
 } as const;

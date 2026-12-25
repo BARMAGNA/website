@@ -8,13 +8,15 @@ import { teamSection } from "@/constants/layout-data";
 import {
   getProjectCredits,
   projects,
-  publicMembers,
+  teamInRow,
 } from "@/constants/projects-data";
 
 export const metadata: Metadata = {
   title: teamSection.title,
   description: teamSection.summary,
 };
+
+const leadAt = teamInRow.findIndex(({ lead }) => lead);
 
 export default function TeamPage() {
   return (
@@ -28,8 +30,13 @@ export default function TeamPage() {
         </CutText>
       </header>
       <ul className="screen">
-        {publicMembers.map((member) => (
-          <li key={member.id}>
+        {teamInRow.map((member, index) => (
+          <li
+            key={member.id}
+            data-lead={member.lead ? "" : undefined}
+            // The screen folds both ways from its flat middle panel.
+            data-fold={(index > leadAt ? index - 1 : index) % 2 ? "out" : "in"}
+          >
             <Link href={`/team/${member.id}`}>
               <ViewTransition
                 name={`member-${member.id}`}
@@ -43,6 +50,9 @@ export default function TeamPage() {
                 />
               </ViewTransition>
               <span className="screen__name">
+                {member.lead && (
+                  <span className="rank">{teamSection.lead}</span>
+                )}
                 <strong>{member.name}</strong>
                 <span>{member.role}</span>
               </span>

@@ -1,5 +1,12 @@
 /** Icons in `public/tech` for tools that are not listed below. */
 const otherIcons: Readonly<Record<string, string>> = {
+  HTML: "html5",
+  CSS: "css",
+  JavaScript: "javascript",
+  Express: "express",
+  NestJS: "nestjs",
+  "Claude Code": "claude",
+  Cursor: "cursor",
   Laravel: "laravel",
   PHP: "php",
 };

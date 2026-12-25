@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { type CSSProperties, ViewTransition } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
 import { Portrait } from "@/components/team/portrait";
 import { CutText } from "@/components/ui/cut-text";
@@ -35,6 +35,24 @@ export async function generateMetadata({
   };
 }
 
+function Skill({ name, index }: { name: string; index: number }) {
+  const icon = getTechnologyIcon(name);
+  return (
+    <li className="skill" style={{ "--i": index } as CSSProperties}>
+      {icon && (
+        <Image
+          src={`/tech/${icon}.svg`}
+          alt=""
+          width={20}
+          height={20}
+          unoptimized
+        />
+      )}
+      {name}
+    </li>
+  );
+}
+
 export default async function TeamMemberPage({
   params,
 }: PageProps<"/team/[member]">) {
@@ -65,12 +83,19 @@ export default async function TeamMemberPage({
           share="morph"
           default="none"
         >
-          <div className="member__card">
+          <div
+            className="member__card"
+            data-lead={member.lead ? "" : undefined}
+          >
             <ProfileCard
               name={member.name}
-              title={member.role ?? ""}
+              title={
+                member.lead
+                  ? `${teamSection.lead}, ${member.role?.toLowerCase()}`
+                  : (member.role ?? "")
+              }
               avatarUrl={member.avatar?.src}
-              backdropColor="#192722"
+              backdropColor={member.lead ? "#6b4617" : "#192722"}
               tiltStrength={9}
               parallax={6}
               radius={20}
@@ -83,6 +108,9 @@ export default async function TeamMemberPage({
             {profile.back}
           </Link>
           <FitText as="h1" lines={[member.name.split(" ")]} />
+          {member.lead && (
+            <span className="rank follow">{teamSection.lead}</span>
+          )}
           {member.role && (
             <CutText soft now delay={0.45} className="lead">
               {member.role}
@@ -102,26 +130,12 @@ export default async function TeamMemberPage({
             </dl>
           )}
           {member.skills.length > 0 && (
-            <section className="member__skills follow" aria-labelledby="skills">
+            <section className="member__skills" aria-labelledby="skills">
               <h2 id="skills">{profile.skills}</h2>
               <ul>
-                {member.skills.map((skill) => {
-                  const icon = getTechnologyIcon(skill);
-                  return (
-                    <li key={skill}>
-                      {icon && (
-                        <Image
-                          src={`/tech/${icon}.svg`}
-                          alt=""
-                          width={20}
-                          height={20}
-                          unoptimized
-                        />
-                      )}
-                      {skill}
-                    </li>
-                  );
-                })}
+                {member.skills.map((skill, index) => (
+                  <Skill key={skill} name={skill} index={index} />
+                ))}
               </ul>
             </section>
           )}
@@ -143,6 +157,28 @@ export default async function TeamMemberPage({
           )}
         </header>
       </div>
+      {!!member.expertise?.length && (
+        <section className="sheets" aria-labelledby="expertise">
+          <CutText as="h2" id="expertise" className="wrap">
+            {profile.expertise}
+          </CutText>
+          <ol>
+            {member.expertise.map(({ title, summary, skills }, index) => (
+              <li key={title} style={{ "--index": index } as CSSProperties}>
+                <div className="wrap" data-reveal="">
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
+                  <ul>
+                    {skills.map((skill, order) => (
+                      <Skill key={skill} name={skill} index={order} />
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {contributions.length > 0 && (
         <section
           className="member__projects ground ground--ivory"
@@ -204,6 +240,9 @@ export default async function TeamMemberPage({
                     />
                   </ViewTransition>
                   <strong>{other.name}</strong>
+                  {other.lead && (
+                    <span className="rank">{teamSection.lead}</span>
+                  )}
                   <span className="muted">{other.role}</span>
                 </Link>
               </li>
